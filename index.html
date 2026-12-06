@@ -275,8 +275,35 @@
       var castReady = false;
       var sending = false;
       var pendingRec = null; /* recording being sent, until the TV shows it */
+      var lastStart = 0;
+      var prevMsId = null;   /* the TV's playback id before a send, to spot the new one */
       var sendTimer = null;
       var dragging = false;  /* the position slider is being moved */
+      /* Stall watch: after a start or a jump, if the TV hasn't moved on within
+         10 seconds, reload right at that spot (then try the lighter stream). */
+      var watch = null;
+      function armWatch(target) { watch = { target: Math.max(0, target || 0), t0: Date.now(), tries: 0 }; }
+      function checkWatch(p) {
+        if (!watch) return;
+        var now = p.currentTime || 0;
+        if (now > watch.target + 2) { watch = null; setStatus(""); return; }
+        if (p.playerState === "PAUSED" || p.isPaused) { watch.t0 = Date.now(); return; }
+        if (Date.now() - watch.t0 < 10000) return;
+        var rec = onTvRec, target = watch.target;
+        watch.tries++;
+        watch.t0 = Date.now() + 15000; /* give the reload time before checking again */
+        if (!rec) { watch = null; return; }
+        if (watch.tries === 1) {
+          setStatus("Still loading\u2026 trying again.");
+          reloadAt(rec, target, rec.url);
+        } else if (watch.tries === 2 && rec.sd && rec.sd !== rec.url) {
+          setStatus("Still loading\u2026 switching to the lighter stream.");
+          reloadAt(rec, target, rec.sd);
+        } else {
+          watch = null;
+          setStatus("The TV is slow to load this part. Wait a moment, or press \u201C1 min back\u201D.", true);
+        }
+      }
 
       function fmt(sec) {
         sec = Math.max(0, Math.floor(sec || 0));
@@ -519,7 +546,19 @@
           }
         }, 500);
       }
-      setInterval(function () { try { if (!mutedForStart && !sending && mediaSession()) applyTracks(); } catch (e) {} }, 4000);
+      /* Only steps in if the TV has actually switched to another audio track;
+         never while it is loading, so it can't interrupt a start or a jump. */
+      setInterval(function () {
+        try {
+          var ms = mediaSession();
+          if (mutedForStart || sending || watch || !ms || ms.playerState !== "PLAYING") return;
+          var active = ms.activeTrackIds || [];
+          var audio = tracksOf(ms, chrome.cast.media.TrackType.AUDIO);
+          var orig = originalAudio(ms);
+          var activeAudio = audio.filter(function (tr) { return active.indexOf(tr.trackId) >= 0; });
+          if (orig && activeAudio.length && activeAudio[0].trackId !== orig.trackId) applyTracks();
+        } catch (e) {}
+      }, 5000);
 
       /* ----- draw the screen from the TV's real state ----- */
       function isPlaying(p) {
@@ -530,7 +569,10 @@
       }
       function render() {
         var loaded = tvLoaded();
-        if (sending && loaded && loaded === pendingRec) finishSend();
+        if (sending && loaded && loaded === pendingRec) {
+          var cur = mediaSession();
+          if (!prevMsId || (cur && cur.mediaSessionId !== prevMsId)) finishSend();
+        }
         if (loaded) onTvRec = loaded;
         else if (!sending) onTvRec = null;
 
@@ -549,6 +591,7 @@
         if (!here) return;
 
         var p = tv().player;
+        checkWatch(p);
         var dur = p.duration || viewing.durSec || 0;
         if (!dragging) {
           $("seek").max = Math.max(1, Math.floor(dur));
@@ -581,6 +624,7 @@
         if (dur) sec = Math.min(sec, dur - 2);
         p.currentTime = Math.max(0, sec);
         t.control.seek();
+        armWatch(p.currentTime);
         render();
       }
       $("seek").addEventListener("input", function () { dragging = true; $("tCur").textContent = fmt(+this.value); });
@@ -636,6 +680,9 @@
         })();
       }
       function finishSend() {
+        /* A recovery reload keeps its count, so it can't loop forever. */
+        if (watch && watch.tries) watch.t0 = Math.max(watch.t0, Date.now());
+        else armWatch(lastStart);
         sending = false;
         if (sendTimer) { clearTimeout(sendTimer); sendTimer = null; }
         onTvRec = pendingRec;
@@ -652,12 +699,17 @@
         render();
       }
 
-      function load(rec, attempt, startSec) {
+      function reloadAt(rec, sec, url) { load(rec, 1, sec, { url: url, keepSubs: true, quiet: true }); }
+      function load(rec, attempt, startSec, opts) {
+        opts = opts || {};
+        lastStart = startSec || 0;
+        var before = mediaSession();
+        prevMsId = before ? before.mediaSessionId : null;
         var s = session();
         if (!s) { failSend("The TV did not connect. Click “Send to the screen” to try again."); return; }
         sending = true;
         pendingRec = rec;
-        setStatus(attempt ? "Trying again…" : "Sending to the TV…");
+        if (!opts.quiet) setStatus(attempt ? "Trying again…" : "Sending to the TV…");
         if (sendTimer) clearTimeout(sendTimer);
         /* Never stay on "Sending" forever: after 40 seconds with nothing on
            the TV, say so and let him try again. */
@@ -665,9 +717,10 @@
           if (sending && pendingRec === rec) failSend("The TV didn’t start it. Click “Send to the screen” to try again.");
         }, 40000);
         render();
-        subsOn = false; /* subtitles always start off */
-        var info = new chrome.cast.media.MediaInfo(rec.url, "application/x-mpegURL");
-        info.contentUrl = rec.url;
+        if (!opts.keepSubs) subsOn = false; /* subtitles always start off */
+        var url = opts.url || rec.url;
+        var info = new chrome.cast.media.MediaInfo(url, "application/x-mpegURL");
+        info.contentUrl = url;
         info.streamType = chrome.cast.media.StreamType.BUFFERED;
         /* JEM's streams use MP4 segments. A 2018 Chromecast must be told,
            or it never starts playing. */
