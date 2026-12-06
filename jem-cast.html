@@ -82,8 +82,28 @@
       .cast-btn.unavailable { opacity: 0.55; }
 
       /* ---------- local video ---------- */
-      #localWrap { background: #000; border-radius: 14px; overflow: hidden; flex: none; width: 100%; margin: 0 auto; }
+      #localWrap { position: relative; background: #000; border-radius: 14px; overflow: hidden; flex: none; width: 100%; margin: 0 auto; }
       #localWrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain; }
+      #loadOverlay {
+        position: absolute; inset: 0; z-index: 2;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: rgba(0, 0, 0, 0.55); color: #fff; text-align: center; padding: 16px;
+      }
+      .spinner {
+        width: 52px; height: 52px; border-radius: 50%; flex: none;
+        border: 5px solid rgba(255, 255, 255, 0.25); border-top-color: #fff;
+        animation: spin 0.9s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+      .load-msg { font-size: 17px; font-weight: 600; line-height: 1.35; }
+      .retry-btn {
+        min-height: 58px; padding: 12px 34px; border-radius: 999px;
+        background: var(--accent); color: #fff;
+        font-size: 19px; font-weight: 700;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      }
+      .retry-btn:active { filter: brightness(1.15); }
 
       /* ---------- list ---------- */
       main { max-width: 760px; margin: 0 auto; padding: 4px 12px 28px; }
@@ -265,7 +285,7 @@
       <div class="tb-inner">
         <div class="tb-title">
           <h1>Farbrengens</h1>
-          <p id="castStatus">Tap a farbrengen to play it on the TV</p>
+          <p id="castStatus">Tap a farbrengen to watch it on this phone</p>
         </div>
         <button id="castBtn" class="cast-btn" aria-label="Connect to the TV">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM3 12a7 7 0 0 1 7 7h-2.2A5.2 5.2 0 0 0 3 14.2V12zm0 4.6A3.4 3.4 0 0 1 5.4 19H3v-2.4zM3 8.4V10a11 11 0 0 1 11 11h-1.8A9.2 9.2 0 0 0 3 8.4zM4.6 20.4a1.5 1.5 0 1 0 0 .01z"/></svg>
@@ -292,7 +312,12 @@
       </div>
       <div class="pv-inner">
         <div id="localWrap">
-          <video id="localVideo" playsinline preload="metadata" poster=""></video>
+          <video id="localVideo" playsinline preload="auto" poster=""></video>
+          <div id="loadOverlay" hidden>
+            <div class="spinner" id="loadSpinner" aria-hidden="true"></div>
+            <div class="load-msg" id="loadMsg">Loading…</div>
+            <button class="retry-btn" id="btnRetry" hidden>Tap to play</button>
+          </div>
         </div>
         <h2 class="pv-title" id="pbTitle"></h2>
         <p class="pv-sub" id="pbSub"></p>
@@ -513,6 +538,10 @@
       var ccOn = false;
       var triedSd = false;
       var seeking = false;
+      var playWanted = false;     /* local playback was asked for and should be playing */
+      var localUrl = null;        /* stream URL currently loaded on the phone */
+      var localTriedAlt = false;  /* already fell back to the other stream once */
+      var loadTimer = null;       /* watchdog: a load that never starts gets retried / surfaced */
 
       function syncMedia() {
         /* One image only: the video player itself. In cast mode (and before
@@ -589,7 +618,10 @@
       }
       function togglePlay() {
         if (mode === "cast" && remoteController) remoteController.playOrPause();
-        else if (mode === "local") { if (video.paused) video.play(); else video.pause(); }
+        else if (mode === "local") {
+          if (video.paused) attemptPlay();
+          else { playWanted = false; video.pause(); }
+        }
         setTimeout(refreshBar, 60);
       }
       function refreshBar() {
@@ -614,6 +646,25 @@
       video.addEventListener("pause", refreshBar);
       video.addEventListener("loadedmetadata", refreshBar);
       video.addEventListener("ended", refreshBar);
+      /* Loading feedback: spinner while the phone player is buffering, gone
+         the moment it is actually playing. */
+      video.addEventListener("waiting", function () {
+        if (mode === "local" && playWanted) setLoading(true, "Loading…");
+        refreshBar();
+      });
+      video.addEventListener("stalled", function () {
+        if (mode === "local" && playWanted && video.paused) setLoading(true, "Loading…");
+      });
+      video.addEventListener("playing", function () {
+        setLoading(false);
+        clearLoadWatchdog();
+        refreshBar();
+      });
+      video.addEventListener("canplay", function () {
+        if (!video.paused) { setLoading(false); clearLoadWatchdog(); }
+        refreshBar();
+      });
+      video.addEventListener("error", onVideoError);
 
       $("seek").addEventListener("input", function () {
         seeking = true;
@@ -644,6 +695,9 @@
         if (mode === "cast" && remoteController) { try { remoteController.stop(); } catch (e) {} }
         if (mode === "local") { video.pause(); video.removeAttribute("src"); video.load(); }
         current = null; mode = null; ccOn = false;
+        playWanted = false; localUrl = null;
+        clearLoadWatchdog();
+        setLoading(false);
         hideBar();
         setStatus();
       }
@@ -704,51 +758,151 @@
         }
       });
 
-      /* ----- play: cast first, phone as fallback ----- */
+      /* ----- local playback on the phone -----
+         Tapping a farbrengen plays it right here, straight away: no cast
+         session is requested first (that delay also cost the tap gesture
+         iOS needs before it will let a video play with sound, so the old
+         flow could sit "loading" forever). Casting stays one tap away on
+         the Cast to TV button. On the phone the lighter SD stream is used
+         (max ~480p) instead of the HD stream (up to 1080p), so it starts
+         fast; the TV still gets HD. */
       function playRecording(rec) {
         if (current && current.id === rec.id && mode) { /* re-tap: reopen the player screen */
-          if (!isPlaying()) togglePlay();
           showBar();
+          if (mode === "local") { if (video.paused) attemptPlay(); }
+          else if (!isPlaying()) togglePlay();
           return;
         }
         current = rec; triedSd = false; ccOn = false;
-        if (castReady && isCastConnected()) {
-          loadToCast(rec.hd || rec.sd);
-        } else if (castReady) {
-          var ctx = cast.framework.CastContext.getInstance();
-          Promise.resolve(ctx.requestSession()).then(function () {
-            if (isCastConnected()) loadToCast(rec.hd || rec.sd);
-            else playLocal();
-          }, function () { playLocal(); });
+        playLocal();
+      }
+
+      function setLoading(on, msg) {
+        var ov = $("loadOverlay");
+        if (!ov) return;
+        if (on) {
+          ov.hidden = false;
+          $("loadSpinner").style.display = "";
+          $("loadMsg").textContent = msg || "Loading…";
+          $("btnRetry").hidden = true;
         } else {
-          playLocal();
+          ov.hidden = true;
         }
+      }
+      /* Play did not start on its own (browser blocked it, or it stalled):
+         say so plainly and offer one big tap, which is a fresh gesture the
+         browser will accept. */
+      function showPlayPrompt(msg) {
+        var ov = $("loadOverlay");
+        if (!ov) return;
+        ov.hidden = false;
+        $("loadSpinner").style.display = "none";
+        $("loadMsg").textContent = msg;
+        $("btnRetry").hidden = false;
+      }
+      function clearLoadWatchdog() {
+        if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+      }
+      function armLoadWatchdog() {
+        clearLoadWatchdog();
+        loadTimer = setTimeout(function () {
+          loadTimer = null;
+          if (mode !== "local" || !current || !playWanted) return;
+          if (!video.paused && video.readyState >= 2) return; /* playing fine */
+          if (!localTriedAlt) { tryAltStream("Still loading — trying another stream…"); return; }
+          if (video.paused) showPlayPrompt("It is taking a while to start. Tap to play.");
+        }, 12000);
+      }
+      function tryAltStream(msg) {
+        if (!current) return;
+        var alt = localUrl === current.sd ? current.hd : current.sd;
+        if (!alt || alt === localUrl) {
+          if (video.paused) showPlayPrompt("It is taking a while to start. Tap to play.");
+          return;
+        }
+        localTriedAlt = true;
+        setLoading(true, msg);
+        loadLocalSource(alt, true);
+      }
+      function onVideoError() {
+        if (mode !== "local" || !current) return;
+        if (!localTriedAlt) { tryAltStream("Trying another stream…"); return; }
+        clearLoadWatchdog();
+        showPlayPrompt("The video could not load. Check your connection, then tap to play.");
+      }
+      /* Ask the video to play and watch the promise: a rejected play()
+         (autoplay rules, an interrupted load) used to be swallowed, which
+         left the video sitting paused under a spinner forever. */
+      function attemptPlay() {
+        if (!current || mode !== "local") return;
+        playWanted = true;
+        setLoading(true, "Loading…");
+        armLoadWatchdog();
+        var p = null;
+        try { p = video.play(); } catch (e) { p = null; }
+        if (p && p.catch) {
+          p.catch(function () {
+            setTimeout(function () {
+              if (mode === "local" && playWanted && video.paused && !video.ended) {
+                if (video.readyState >= 2) showPlayPrompt("Tap to play.");
+                else setLoading(true, "Loading…");
+              }
+            }, 400);
+          });
+        }
+      }
+      function loadLocalSource(url, keepTime) {
+        var t = keepTime ? (video.currentTime || 0) : 0;
+        localUrl = url;
+        video.preload = "auto";
+        video.src = url;
+        if (t > 0) {
+          var onMeta = function () {
+            video.removeEventListener("loadedmetadata", onMeta);
+            try { video.currentTime = t; } catch (e) {}
+          };
+          video.addEventListener("loadedmetadata", onMeta);
+        }
+        video.load();
+        attemptPlay();
       }
 
       function playLocal() {
         if (!current) return;
         mode = "local";
-        video.pause();
+        playWanted = true;
+        localTriedAlt = false;
+        try { video.pause(); } catch (e) {}
         var old = video.querySelectorAll("track");
         for (var i = 0; i < old.length; i++) old[i].remove();
         video.setAttribute("poster", thumbSrc(current));
-        video.src = current.hd || current.sd;
         if (typeof current.subs === "string" && current.subs.indexOf("http") === 0) {
           var tr = document.createElement("track");
           tr.kind = "subtitles"; tr.label = "English"; tr.srclang = "en";
           tr.src = current.subs;
           video.appendChild(tr);
         }
-        video.load();
+        showBar();
+        setStatus();
+        setLoading(true, "Loading…");
+        /* SD first on the phone: it tops out at 480p, the HD stream runs to
+           1080p and was the slow start. play() is called synchronously in
+           the tap handler (via loadLocalSource) so iOS allows it. */
+        loadLocalSource(current.sd || current.hd, false);
         if (video.textTracks && video.textTracks.length) {
           try { video.textTracks[0].mode = "disabled"; } catch (e) {}
         }
-        showBar();
-        setStatus();
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
-        window.scrollTo({ top: 0, behavior: "smooth" });
       }
+      $("btnRetry").addEventListener("click", function () {
+        if (!current || mode !== "local") return;
+        if (video.error || video.readyState === 0 || !localUrl) {
+          localTriedAlt = false;
+          setLoading(true, "Loading…");
+          loadLocalSource(current.sd || current.hd, true);
+        } else {
+          attemptPlay();
+        }
+      });
 
       /* ----- Google Cast (Web Sender / CAF) ----- */
       var castReady = false;
@@ -771,7 +925,7 @@
         if (current && mode === "cast") el.textContent = "Playing on " + castDeviceName();
         else if (current && mode === "local") el.textContent = "Playing on this phone";
         else if (isCastConnected()) el.textContent = "Connected to " + castDeviceName() + " \u2014 tap a farbrengen";
-        else el.textContent = "Tap a farbrengen to play it on the TV";
+        else el.textContent = "Tap a farbrengen to watch it on this phone";
         var conn = isCastConnected();
         $("castBtn").classList.toggle("connected", conn);
         var pb = $("castBtnPlayer");
@@ -869,6 +1023,9 @@
           req.autoplay = true;
           /* no activeTrackIds: subtitles stay off until the Subtitles button is tapped */
           try { video.pause(); } catch (e) {}
+          playWanted = false;
+          clearLoadWatchdog();
+          setLoading(false);
           mode = "cast";
           showBar();
           setStatus();
