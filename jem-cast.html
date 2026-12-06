@@ -549,6 +549,17 @@
       var localUrl = null;        /* stream URL currently loaded on the phone */
       var localTriedAlt = false;  /* already fell back to the other stream once */
       var loadTimer = null;       /* watchdog: a load that never starts gets retried / surfaced */
+      /* Cast truth state. castConfirmed is set ONLY when the receiver
+         reports a media session for `current` actually loaded (see
+         commitCast); it is never assumed from "a session exists". */
+      var castConfirmed = false;
+      var castLoadedId = null;    /* recording the receiver last confirmed */
+      var castLoadedUrl = null;
+      var castSending = false;    /* a loadMedia is in flight, not yet confirmed */
+      var castLoadSeq = 0;        /* generation counter: stale load callbacks are ignored */
+      var castConfirmTimer = null;
+      var pendingCastSend = false; /* send `current` as soon as a session arrives */
+      var intentionalEnd = false;  /* we ended the session on purpose (disconnect tap) */
 
       function syncMedia() {
         /* One image only: the video player itself. In cast mode (and before
@@ -585,7 +596,7 @@
         if (!current) return;
         var idx = chapterIndexAt(getTime());
         var chName = current.chapters.length > 1 && idx >= 0 ? current.chapters[idx][0] : "";
-        var where = mode === "cast" ? "On the TV" : "On this phone";
+        var where = castSending ? "Sending to the TV…" : mode === "cast" ? (isOnTv() ? "On the TV" : "Not on the TV") : mode === "local" ? "On this phone" : "Not playing";
         $("pbSub").textContent = chName ? where + " \u00B7 " + chName : where + " \u00B7 " + current.section;
       }
       function chapterIndexAt(tSec) {
@@ -656,6 +667,13 @@
       }
       function togglePlay() {
         if (mode === "cast" && remoteController) {
+          if (!hasLiveSession() || !receiverHasCurrent()) {
+            /* The TV is not actually playing this one: pressing play
+               resends it (loadToCast reconnects first if the session is
+               gone) instead of toggling a receiver with nothing loaded. */
+            if (current) { triedSd = false; loadToCast(current.hd || current.sd); }
+            return;
+          }
           remoteController.playOrPause();
           /* Do not flip the icon here: it follows the receiver's real state,
              which arrives through the RemotePlayer change events and the
@@ -739,6 +757,9 @@
         if (mode === "local") { video.pause(); video.removeAttribute("src"); video.load(); }
         current = null; mode = null; ccOn = false;
         playWanted = false; localUrl = null;
+        castLoadSeq++; castSending = false; pendingCastSend = false;
+        castConfirmed = false; castLoadedId = null; castLoadedUrl = null;
+        clearCastConfirm();
         clearLoadWatchdog();
         setLoading(false);
         hideBar();
@@ -811,13 +832,34 @@
          fast; the TV still gets HD. */
       function playRecording(rec) {
         if (current && current.id === rec.id && mode) { /* re-tap: reopen the player screen */
+          if (mode === "cast" && !isOnTv()) {
+            /* It was supposed to be on the TV but the TV is not playing
+               it (dropped session, receiver idle, load never landed):
+               send it again instead of reopening a dead player screen. */
+            showBar();
+            triedSd = false;
+            loadToCast(rec.hd || rec.sd);
+            return;
+          }
           showBar();
           if (mode === "local") { if (video.paused) attemptPlay(); }
           else if (!isPlaying()) togglePlay();
           return;
         }
         current = rec; triedSd = false; ccOn = false;
-        playLocal();
+        castConfirmed = false; castLoadedId = null; castLoadedUrl = null;
+        if (hasLiveSession()) {
+          /* Connected to the TV: the TV MUST switch to this farbrengen.
+             loadMedia on the live session replaces whatever the receiver
+             is playing, every time, not just the first time. The phone
+             keeps its current playback until the TV confirms (see
+             loadToCast), so a failed switch never leaves silence. */
+          showBar();
+          setStatus();
+          loadToCast(rec.hd || rec.sd);
+        } else {
+          playLocal();
+        }
       }
 
       function setLoading(on, msg) {
@@ -947,40 +989,239 @@
         }
       });
 
-      /* ----- Google Cast (Web Sender / CAF) ----- */
+      /* ----- Google Cast (Web Sender / CAF) -----
+         Truth rules for the whole Send to TV flow:
+         - "On the TV" is claimed ONLY when all of these are true at that
+           moment: a cast session is live, the receiver holds a media
+           session for the recording on screen, and that media is loaded
+           (PLAYING / PAUSED / BUFFERING, never IDLE). Anything else (no
+           session, receiver idle, a different recording loaded, a load
+           still in flight) reads "Send to TV", and tapping it (re)sends.
+           A session merely existing was the old bug: CastState can stay
+           CONNECTED long after the receiver has stopped or dropped.
+         - Switching videos always goes through loadMedia() on the live
+           session, which replaces what the receiver is playing, so going
+           back to the list and tapping another farbrengen really does
+           change the TV, repeatedly.
+         - The phone is paused ONLY in commitCast(), after the receiver
+           reports PLAYING for the new recording. While a send is in
+           flight the phone keeps playing; if the send fails, times out,
+           or the receiver goes IDLE, the phone keeps (or starts) playing
+           the recording, so there is never silence on both ends. */
       var castReady = false;
       var remotePlayer = null, remoteController = null;
 
-      function isCastConnected() {
-        try {
-          return castReady && cast.framework.CastContext.getInstance().getCastState() === cast.framework.CastState.CONNECTED;
-        } catch (e) { return false; }
+      function getCastSession() {
+        try { return cast.framework.CastContext.getInstance().getCurrentSession() || null; }
+        catch (e) { return null; }
+      }
+      function getCastState() {
+        try { return cast.framework.CastContext.getInstance().getCastState(); }
+        catch (e) { return null; }
+      }
+      /* A session object existing is not enough: the context must not
+         also be reporting NOT_CONNECTED / NO_DEVICES_AVAILABLE. */
+      function hasLiveSession() {
+        if (!castReady || !getCastSession()) return false;
+        var st = getCastState();
+        if (st && cast.framework.CastState) {
+          if (st === cast.framework.CastState.NOT_CONNECTED || st === cast.framework.CastState.NO_DEVICES_AVAILABLE) return false;
+        }
+        return true;
+      }
+      function isCastConnected() { return hasLiveSession(); }
+      function getMediaSession() {
+        var sess = getCastSession();
+        try { return sess ? sess.getMediaSession() : null; } catch (e) { return null; }
+      }
+      function receiverState() {
+        var ms = getMediaSession();
+        if (ms && ms.playerState) return ms.playerState;
+        if (remotePlayer && remotePlayer.playerState) return remotePlayer.playerState;
+        return null;
+      }
+      function receiverContentId() {
+        var ms = getMediaSession();
+        return ms && ms.media && ms.media.contentId ? ms.media.contentId : null;
+      }
+      /* The receiver is really showing the recording on screen: it holds
+         a media session whose stream is one of this recording's URLs and
+         whose state is not IDLE. */
+      function receiverHasCurrent() {
+        if (!current || !hasLiveSession()) return false;
+        if (!getMediaSession()) return false;
+        var st = receiverState();
+        if (!st || st === "IDLE") return false;
+        var cid = receiverContentId();
+        if (cid && cid !== current.hd && cid !== current.sd) return false;
+        return true;
+      }
+      function isOnTv() {
+        return mode === "cast" && castConfirmed && receiverHasCurrent();
       }
       function castDeviceName() {
         try {
-          var s = cast.framework.CastContext.getInstance().getCurrentSession();
-          var d = s && s.getCastDevice();
+          var sess = getCastSession();
+          var d = sess && sess.getCastDevice();
           return d && d.friendlyName ? d.friendlyName : "the TV";
         } catch (e) { return "the TV"; }
       }
       function setStatus() {
         var el = $("castStatus");
-        if (current && mode === "cast") el.textContent = "Playing on " + castDeviceName();
+        var onTv = isOnTv();
+        if (castSending) el.textContent = "Sending to " + castDeviceName() + "\u2026";
+        else if (current && onTv) el.textContent = "Playing on " + castDeviceName();
         else if (current && mode === "local") el.textContent = "Playing on this phone";
-        else if (isCastConnected()) el.textContent = "Connected to " + castDeviceName() + " \u2014 tap a farbrengen";
+        else if (current && mode === "cast") el.textContent = "Not on the TV \u2014 tap Send to TV";
+        else if (hasLiveSession()) el.textContent = "Connected to " + castDeviceName() + " \u2014 tap a farbrengen";
         else el.textContent = "Tap a farbrengen to watch it on this phone";
-        var conn = isCastConnected();
+        var label = castSending ? "Sending\u2026" : onTv ? "On the TV" : "Send to TV";
         var mb = $("castBtn");
-        mb.classList.toggle("connected", conn);
-        $("castMainLabel").textContent = conn ? "On the TV" : "Send to TV";
-        mb.setAttribute("aria-label", conn ? "On the TV" : "Send to TV");
+        mb.classList.toggle("connected", onTv);
+        $("castMainLabel").textContent = label;
+        mb.setAttribute("aria-label", label);
         var pb = $("castBtnPlayer");
         if (pb) {
-          pb.classList.toggle("connected", conn);
-          $("castPlayerLabel").textContent = conn ? "On the TV" : "Send to TV";
-          pb.setAttribute("aria-label", conn ? "On the TV" : "Send to TV");
+          pb.classList.toggle("connected", onTv);
+          $("castPlayerLabel").textContent = label;
+          pb.setAttribute("aria-label", label);
         }
       }
+
+      /* ----- cast load confirmation -----
+         loadMedia() resolving only means the receiver accepted the
+         request. Playback is confirmed by polling the media session
+         until it reports PLAYING for this recording's stream. */
+      function clearCastConfirm() {
+        if (castConfirmTimer) { clearInterval(castConfirmTimer); castConfirmTimer = null; }
+      }
+      function confirmCastStarted(seq, rec, url) {
+        clearCastConfirm();
+        var tries = 0;
+        castConfirmTimer = setInterval(function () {
+          tries++;
+          if (seq !== castLoadSeq || !castSending) { clearCastConfirm(); return; }
+          if (!hasLiveSession()) { clearCastConfirm(); failCastLoad(seq, rec, "lost"); return; }
+          var cid = receiverContentId();
+          var ours = !cid || cid === rec.hd || cid === rec.sd;
+          var st = receiverState();
+          if (ours && st === "PLAYING" && getMediaSession()) {
+            clearCastConfirm();
+            commitCast(rec, url);
+          } else if (ours && st === "IDLE" && tries > 20) {
+            /* IDLE for ~8s after the load was sent: the receiver is not
+               going to start (a 2018 Chromecast can sit in IDLE/BUFFERING
+               for a few seconds on a cold HLS start, so this is generous
+               on purpose; a hard failure also rejects loadMedia, which
+               lands in the same place sooner). */
+            clearCastConfirm();
+            failCastLoad(seq, rec, "idle");
+          } else if (tries >= 38) { /* ~15 seconds with nothing playing */
+            clearCastConfirm();
+            failCastLoad(seq, rec, "timeout");
+          }
+        }, 400);
+      }
+      function commitCast(rec, url) {
+        castSending = false;
+        castConfirmed = true;
+        castLoadedId = rec.id;
+        castLoadedUrl = url;
+        /* Only now, with the TV really playing this recording, does the
+           phone stop its own playback. */
+        try { video.pause(); } catch (e) {}
+        playWanted = false;
+        clearLoadWatchdog();
+        setLoading(false);
+        mode = "cast";
+        if (!$("playerView").hidden) showBar();
+        else {
+          Object.keys(rowById).forEach(function (k) { rowById[k].classList.remove("playing"); });
+          if (rowById[rec.id]) rowById[rec.id].classList.add("playing");
+        }
+        setStatus();
+        refreshBar();
+      }
+      function failCastLoad(seq, rec, why) {
+        if (seq !== castLoadSeq) return;
+        castSending = false;
+        castConfirmed = false;
+        castLoadedId = null;
+        castLoadedUrl = null;
+        clearCastConfirm();
+        if (current && current.id === rec.id) {
+          var localIsThis = mode === "local" && localUrl && (localUrl === rec.hd || localUrl === rec.sd);
+          if (localIsThis) {
+            /* The phone never stopped playing this recording (the pause
+               only happens on a confirmed TV start), so just keep it. */
+            toast("It did not start on the TV, so it is staying on this phone.");
+            if (video.paused && !video.ended) attemptPlay();
+          } else {
+            mode = null;
+            toast("It did not start on the TV. Playing it on this phone instead.");
+            playLocal();
+          }
+        } else if (mode === "cast") {
+          mode = null;
+        }
+        setStatus();
+        if (current) refreshBar();
+      }
+
+      /* The TV stopped being reachable or stopped playing: drop every
+         "on the TV" claim at once and leave the button as Send to TV so
+         it can reconnect. The recording stays on screen; nothing is
+         silently discarded. */
+      function handleCastGone() {
+        var wasCast = mode === "cast" || castConfirmed || castSending;
+        castLoadSeq++;
+        castSending = false;
+        pendingCastSend = false;
+        castConfirmed = false;
+        castLoadedId = null;
+        castLoadedUrl = null;
+        clearCastConfirm();
+        if (mode === "cast") mode = null;
+        if (wasCast && current) toast("The TV connection ended. Tap Send to TV to reconnect.");
+        setStatus();
+        if (current) refreshBar();
+      }
+      /* A receiver session that (re)appears with media already on it
+         (auto-join after a reload, or a session started outside the
+         button): adopt what the TV is really playing instead of
+         pretending nothing is happening. */
+      function adoptReceiverMedia() {
+        var ms = getMediaSession();
+        if (!ms) return;
+        var cid = receiverContentId();
+        if (!cid) return;
+        var rec = null;
+        Object.keys(RECS).forEach(function (k) {
+          if (RECS[k].hd === cid || RECS[k].sd === cid) rec = RECS[k];
+        });
+        if (!rec) return;
+        var st = receiverState();
+        current = rec;
+        mode = "cast";
+        castConfirmed = !!st && st !== "IDLE";
+        castLoadedId = castConfirmed ? rec.id : null;
+        castLoadedUrl = castConfirmed ? cid : null;
+        setStatus();
+      }
+
+      function requestCastSession() {
+        var ctx = cast.framework.CastContext.getInstance();
+        return Promise.resolve(ctx.requestSession()).then(function () {
+          setStatus();
+          if (pendingCastSend && current && hasLiveSession() && !castSending) {
+            pendingCastSend = false;
+            loadToCast(current.hd || current.sd);
+          } else {
+            pendingCastSend = false;
+          }
+        }, function () { pendingCastSend = false; setStatus(); });
+      }
+
       window.__initCast = function () {
         try {
           var ctx = cast.framework.CastContext.getInstance();
@@ -991,11 +1232,16 @@
           remotePlayer = new cast.framework.RemotePlayer();
           remoteController = new cast.framework.RemotePlayerController(remotePlayer);
           remoteController.addEventListener(cast.framework.RemotePlayerEventType.ANY_CHANGE, function () {
-            if (mode === "cast") refreshBar();
+            if (mode === "cast") {
+              /* Receiver went IDLE (stopped, finished, crashed): it is
+                 no longer playing, whatever the session says. */
+              if (receiverState() === "IDLE" && castConfirmed) {
+                castConfirmed = false; castLoadedId = null; castLoadedUrl = null;
+                setStatus();
+              }
+              refreshBar();
+            }
           });
-          /* Play/pause state changes on the receiver drive the button icon:
-             listen for them by name as well, so a state change is never
-             missed even if an ANY_CHANGE event is coalesced. */
           [
             cast.framework.RemotePlayerEventType.PLAYER_STATE_CHANGED,
             cast.framework.RemotePlayerEventType.IS_PAUSED_CHANGED,
@@ -1006,10 +1252,28 @@
               if (mode === "cast") refreshBar();
             });
           });
-          ctx.addEventListener(cast.framework.CastContextEventType.CAST_STATE_CHANGED, setStatus);
+          ctx.addEventListener(cast.framework.CastContextEventType.CAST_STATE_CHANGED, function () {
+            var st = getCastState();
+            if (st === cast.framework.CastState.NOT_CONNECTED && (mode === "cast" || castSending)) {
+              handleCastGone();
+              return;
+            }
+            setStatus();
+          });
           ctx.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, function (e) {
-            if (e.sessionState === cast.framework.SessionState.SESSION_ENDED && mode === "cast") {
-              current = null; mode = null; hideBar();
+            if (e.sessionState === cast.framework.SessionState.SESSION_ENDED) {
+              if (intentionalEnd) { intentionalEnd = false; setStatus(); return; }
+              handleCastGone();
+              return;
+            }
+            if (e.sessionState === cast.framework.SessionState.SESSION_STARTED ||
+                e.sessionState === cast.framework.SessionState.SESSION_RESUMED) {
+              if (pendingCastSend && current && !castSending) {
+                pendingCastSend = false;
+                loadToCast(current.hd || current.sd);
+              } else {
+                adoptReceiverMedia();
+              }
             }
             setStatus();
           });
@@ -1026,42 +1290,91 @@
         }
       }, 3500);
 
+      /* Health poll: whatever the events missed, the button and the
+         mode are re-checked against the receiver's real state, on the
+         list screen as well as the player screen, so a dropped TV can
+         never sit there still claiming "On the TV". */
+      setInterval(function () {
+        if (!castReady || castSending) return;
+        if (mode === "cast") {
+          if (!hasLiveSession()) { handleCastGone(); return; }
+          if (!receiverHasCurrent()) {
+            if (castConfirmed) {
+              castConfirmed = false; castLoadedId = null; castLoadedUrl = null;
+            }
+            setStatus();
+          } else if (!castConfirmed) {
+            castConfirmed = true;
+            castLoadedId = current ? current.id : null;
+            setStatus();
+          }
+        } else {
+          setStatus();
+        }
+      }, 1500);
+
       function onCastClick(fromPlayer) {
         if (!castReady) {
           toast("To send a video to the TV, open this page in Chrome on the iPhone. You can still tap any farbrengen to watch it on this phone.");
           return;
         }
-        var ctx = cast.framework.CastContext.getInstance();
-        if (isCastConnected()) {
-          /* Already connected but this farbrengen is playing on the phone:
-             tapping Cast on the player screen moves it to the TV. */
-          if (fromPlayer && current && mode === "local") {
-            loadToCast(current.hd || current.sd);
-            return;
-          }
-          var s = ctx.getCurrentSession();
-          if (s) s.endSession(true);
-          if (mode === "cast") { current = null; mode = null; hideBar(); }
+        if (castSending) { toast("Sending to the TV \u2014 one moment\u2026"); return; }
+        if (isOnTv()) {
+          /* Really on the TV with this recording: the tap disconnects,
+             the standard cast behaviour, and the state is cleared here
+             (not left for the session event) so the button is honest
+             the moment it is tapped. */
+          intentionalEnd = true;
+          var sess = getCastSession();
+          if (sess) { try { sess.endSession(true); } catch (e) {} }
+          castConfirmed = false; castLoadedId = null; castLoadedUrl = null;
+          if (mode === "cast") mode = null;
           setStatus();
-        } else {
-          Promise.resolve(ctx.requestSession()).then(function () {
-            setStatus();
-            /* Connected from the player screen: send what is playing to the TV. */
-            if (fromPlayer && current && mode === "local" && isCastConnected()) {
-              loadToCast(current.hd || current.sd);
-            }
-          }, setStatus);
+          if (current) refreshBar();
+          toast("Disconnected from the TV.");
+          return;
         }
+        if (hasLiveSession()) {
+          /* A session exists but the TV is NOT playing this recording
+             (stale, idle, or a different video): resend this recording
+             on that session. This is the reconnect path \u2014 it must
+             never just disconnect or sit there claiming success. */
+          if (current) { triedSd = false; loadToCast(current.hd || current.sd); }
+          else requestCastSession();
+          return;
+        }
+        /* No live session at all: connect, then send what is on screen
+           (the send happens in requestCastSession / SESSION_STARTED). */
+        pendingCastSend = !!current;
+        requestCastSession();
       }
       $("castBtn").addEventListener("click", function () { onCastClick(false); });
       $("castBtnPlayer").addEventListener("click", function () { onCastClick(true); });
 
       function loadToCast(url) {
         var rec = current;
-        if (!rec || !url) { playLocal(); return; }
+        if (!rec || !url) { if (rec) playLocal(); return; }
+        var session = getCastSession();
+        if (!session || !hasLiveSession()) {
+          /* No live session: get one first, then send. Whatever is
+             playing on the phone keeps playing in the meantime. */
+          pendingCastSend = true;
+          if (castReady) requestCastSession();
+          else playLocal();
+          return;
+        }
+        var seq = ++castLoadSeq;
+        castSending = true;
+        castConfirmed = false;
+        /* Resume point only when the phone is playing THIS recording;
+           a different recording starts from the beginning. */
+        var startTime = 0;
+        if (mode === "local" && localUrl && (localUrl === rec.hd || localUrl === rec.sd)) {
+          try { startTime = video.currentTime || 0; } catch (e) {}
+        }
+        setStatus();
+        updateSub();
         try {
-          var session = cast.framework.CastContext.getInstance().getCurrentSession();
-          if (!session) { playLocal(); return; }
           var mediaInfo = new chrome.cast.media.MediaInfo(url, "application/x-mpegURL");
           mediaInfo.streamType = chrome.cast.media.StreamType.BUFFERED;
           var meta = new chrome.cast.media.GenericMediaMetadata();
@@ -1080,26 +1393,38 @@
           }
           var req = new chrome.cast.media.LoadRequest(mediaInfo);
           req.autoplay = true;
-          /* no activeTrackIds: subtitles stay off until the Subtitles button is tapped */
-          try { video.pause(); } catch (e) {}
-          playWanted = false;
-          clearLoadWatchdog();
-          setLoading(false);
-          mode = "cast";
-          showBar();
-          setStatus();
+          if (startTime > 5) req.currentTime = startTime;
+          /* NOTE: the phone is NOT paused here and mode is NOT switched
+             here. Both happen in commitCast(), only after the receiver
+             confirms this recording is PLAYING. Until then the phone
+             keeps playing, so a slow or failed send is never silence. */
+          confirmCastStarted(seq, rec, url);
           Promise.resolve(session.loadMedia(req)).then(function () {
-            refreshBar();
+            if (seq !== castLoadSeq) return;
+            /* Accepted is not playing: confirmation continues in
+               confirmCastStarted until the receiver reports PLAYING. */
+            if (castSending && !castConfirmTimer) confirmCastStarted(seq, rec, url);
           }, function () {
+            if (seq !== castLoadSeq) return;
+            clearCastConfirm();
+            castSending = false;
             if (!triedSd && rec.sd && url !== rec.sd) {
               triedSd = true;
               loadToCast(rec.sd);
             } else {
-              toast("The TV could not play that one. Playing it on this phone instead.");
-              playLocal();
+              failCastLoad(seq, rec, "load");
             }
           });
-        } catch (e) { playLocal(); }
+        } catch (e) {
+          clearCastConfirm();
+          castSending = false;
+          if (!triedSd && rec.sd && url !== rec.sd) {
+            triedSd = true;
+            loadToCast(rec.sd);
+          } else {
+            failCastLoad(seq, rec, "error");
+          }
+        }
       }
 
       setStatus();
