@@ -50,7 +50,6 @@
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         padding-bottom: 0;
       }
-      body.bar-open { padding-bottom: 178px; }
       button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
       /* ---------- header ---------- */
@@ -82,10 +81,7 @@
       .cast-btn.unavailable { opacity: 0.55; }
 
       /* ---------- local video ---------- */
-      #localWrap {
-        position: sticky; top: 0; z-index: 25; background: #000;
-        max-width: 760px; margin: 0 auto;
-      }
+      #localWrap { background: #000; border-radius: 14px; overflow: hidden; }
       #localWrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 
       /* ---------- list ---------- */
@@ -125,50 +121,78 @@
       .row.playing .playdot svg { fill: var(--accent-ink); }
       .foot { max-width: 760px; margin: 0 auto; padding: 4px 20px 30px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
-      /* ---------- player bar ---------- */
-      #playerBar {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-        background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--bar-shadow);
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      /* ---------- player view (its own screen, list hidden) ---------- */
+      #playerView { min-height: 100dvh; background: var(--bg); }
+      .pv-top {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--bg); border-bottom: 1px solid var(--line);
+        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
       }
-      #playerBar .pb-inner { max-width: 760px; margin: 0 auto; }
-      .pb-head { display: flex; align-items: center; gap: 10px; }
-      .pb-head img { width: 54px; height: 31px; border-radius: 5px; object-fit: cover; background: var(--surface2); flex: none; }
-      .pb-head .tt { flex: 1; min-width: 0; }
-      .pb-head .tt .a { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .pb-head .tt .b { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .pb-close { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; color: var(--muted); }
-      .pb-seek { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-height: 36px; }
-      .pb-seek .time { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; }
+      .pv-top-inner { max-width: 560px; margin: 0 auto; }
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 54px; padding: 10px 20px 10px 12px; border-radius: 999px;
+        background: var(--surface); border: 1.5px solid var(--line);
+        font-size: 17px; font-weight: 700; color: var(--ink);
+      }
+      .back-btn svg { width: 26px; height: 26px; fill: var(--accent); flex: none; }
+      .back-btn:active { background: var(--surface2); }
+      .pv-inner {
+        max-width: 560px; margin: 0 auto; text-align: center;
+        padding: 18px 18px calc(30px + env(safe-area-inset-bottom));
+      }
+      .pv-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: var(--surface2); display: block; }
+      .pv-title { font-family: ui-serif, Georgia, serif; font-size: 27px; line-height: 1.2; margin: 18px 0 4px; }
+      .pv-sub { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+      .pb-seek { display: flex; align-items: center; gap: 12px; margin-top: 10px; min-height: 44px; }
+      .pb-seek .time { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 48px; }
       .pb-seek .time.r { text-align: right; }
-      .pb-seek input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 36px; background: transparent; margin: 0; }
-      .pb-seek input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: var(--line); }
+      .pb-seek input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 44px; background: transparent; margin: 0; }
+      .pb-seek input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); }
       .pb-seek input[type="range"]::-webkit-slider-thumb {
-        -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
-        background: var(--accent); margin-top: -8.5px; border: 2.5px solid var(--surface);
+        -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--accent); margin-top: -11px; border: 3px solid var(--surface);
         box-shadow: 0 1px 5px rgba(0,0,0,0.3);
       }
-      .pb-seek input[type="range"]::-moz-range-track { height: 5px; border-radius: 3px; background: var(--line); }
-      .pb-seek input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2.5px solid var(--surface); }
-      .pb-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 2px; }
-      .pb-controls .grp { display: flex; align-items: center; gap: 2px; }
-      .pb-controls .grp:first-child { justify-self: start; }
-      .pb-controls .grp:nth-child(2) { justify-self: center; }
+      .pb-seek input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+      .pb-seek input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
+      /* big centered transport: back 10 - play/pause - forward 10 */
+      .pv-main-controls { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 14px; }
+      .skip-btn {
+        width: 84px; height: 84px; border-radius: 50%; flex: none;
+        background: var(--surface); border: 1.5px solid var(--line);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        color: var(--ink);
+      }
+      .skip-btn svg { width: 34px; height: 34px; fill: currentColor; }
+      .skip-btn .lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+      .skip-btn:active { background: var(--surface2); }
+      .ctl-main {
+        width: 112px; height: 112px; border-radius: 50%; flex: none;
+        background: var(--accent); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      }
+      .ctl-main svg { width: 52px; height: 52px; fill: currentColor; }
+      .ctl-main:active { filter: brightness(1.12); }
+      /* smaller secondary row: chapters + subtitles */
+      .pv-sub-controls { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
       .ctl {
-        min-width: 44px; height: 48px; padding: 0 5px; border-radius: 12px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        min-width: 76px; min-height: 62px; padding: 8px 10px; border-radius: 14px;
+        background: var(--surface); border: 1px solid var(--line);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
         color: var(--ink);
       }
       .ctl svg { width: 24px; height: 24px; fill: currentColor; }
-      .ctl .lbl { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.2px; }
-      .ctl.on { color: var(--accent); }
+      .ctl .lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+      .ctl.on { color: var(--accent); border-color: var(--accent); }
       .ctl.on .lbl { color: var(--accent); }
       .ctl:active { background: var(--surface2); }
-      .ctl-main {
-        width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
-        display: flex; align-items: center; justify-content: center; flex: none;
+      .pv-stop {
+        margin-top: 28px; min-height: 50px; padding: 12px 22px; border-radius: 999px;
+        font-size: 15.5px; font-weight: 600; color: var(--muted);
       }
-      .ctl-main svg { width: 27px; height: 27px; fill: currentColor; }
+      .pv-stop:active { background: var(--surface2); }
 
       /* ---------- chapters sheet ---------- */
       #sheetWrap { position: fixed; inset: 0; z-index: 50; }
@@ -196,19 +220,16 @@
       /* ---------- toast ---------- */
       #toast {
         position: fixed; left: 50%; transform: translateX(-50%);
-        bottom: calc(196px + env(safe-area-inset-bottom)); z-index: 60;
+        bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 60;
         background: var(--ink); color: var(--bg);
         font-size: 14px; font-weight: 600; line-height: 1.35;
         padding: 11px 16px; border-radius: 12px; max-width: min(92vw, 480px); text-align: center;
         box-shadow: 0 8px 28px rgba(0,0,0,0.3);
       }
-      body:not(.bar-open) #toast { bottom: calc(28px + env(safe-area-inset-bottom)); }
-      @media (prefers-reduced-motion: no-preference) {
-        #playerBar { transition: transform 0.22s ease; }
-      }
     </style>
   </head>
   <body>
+    <div id="listView">
     <header>
       <div class="tb-inner">
         <div class="tb-title">
@@ -221,63 +242,64 @@
       </div>
     </header>
 
-    <div id="localWrap" hidden>
-      <video id="localVideo" playsinline preload="metadata" poster=""></video>
-    </div>
-
     <main id="list" aria-label="Farbrengens"></main>
     <p class="foot">Farbrengen videos from JEM &mdash; videos.jem.tv</p>
+    </div><!-- /listView -->
 
-    <div id="playerBar" hidden>
-      <div class="pb-inner">
-        <div class="pb-head">
-          <img id="pbThumb" alt="" />
-          <div class="tt">
-            <div class="a" id="pbTitle"></div>
-            <div class="b" id="pbSub"></div>
-          </div>
-          <button class="pb-close" id="pbStop" aria-label="Stop playing">&#10005;</button>
+    <div id="playerView" hidden>
+      <div class="pv-top">
+        <div class="pv-top-inner">
+          <button id="btnBackToList" class="back-btn" aria-label="Back to the list of farbrengens">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg>
+            <span>All farbrengens</span>
+          </button>
         </div>
+      </div>
+      <div class="pv-inner">
+        <div id="localWrap" hidden>
+          <video id="localVideo" playsinline preload="metadata" poster=""></video>
+        </div>
+        <img id="pbThumb" class="pv-cover" alt="" />
+        <h2 class="pv-title" id="pbTitle"></h2>
+        <p class="pv-sub" id="pbSub"></p>
         <div class="pb-seek">
           <span class="time" id="tCur">0:00</span>
           <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Seek" />
           <span class="time r" id="tDur">0:00</span>
         </div>
-        <div class="pb-controls">
-          <div class="grp">
-            <button class="ctl" id="btnChapters" aria-label="Chapters">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
-              <span class="lbl">Chapters</span>
-            </button>
-            <button class="ctl" id="btnCc" aria-label="Subtitles on or off">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5a1.5 1.5 0 0 0-3 0v3a1.5 1.5 0 0 0 3 0V13H11v.5a3 3 0 0 1-6 0v-3a3 3 0 0 1 6 0v.5zm8 0h-1.5v-.5a1.5 1.5 0 0 0-3 0v3a1.5 1.5 0 0 0 3 0V13H19v.5a3 3 0 0 1-6 0v-3a3 3 0 0 1 6 0v.5z"/></svg>
-              <span class="lbl">Subtitles</span>
-            </button>
-          </div>
-          <div class="grp">
-            <button class="ctl" id="btnPrevCh" aria-label="Previous chapter">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm12.5 0-8 6 8 6z"/></svg>
-              <span class="lbl">Chapter</span>
-            </button>
-            <button class="ctl" id="btnBack" aria-label="Back 10 seconds">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L6.5 5.5 12 10V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-7z"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
-              <span class="lbl">Back</span>
-            </button>
-            <button class="ctl-main" id="btnPlay" aria-label="Play or pause">
-              <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-              <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <button class="ctl" id="btnFwd" aria-label="Forward 10 seconds">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1l5.5 4.5L12 10V6a6 6 0 1 0 6 6h2a8 8 0 1 1-8-7z"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
-              <span class="lbl">Forward</span>
-            </button>
-            <button class="ctl" id="btnNextCh" aria-label="Next chapter">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM5.5 6l8 6-8 6z"/></svg>
-              <span class="lbl">Chapter</span>
-            </button>
-          </div>
-          <div class="grp" style="min-width:48px"></div>
+        <div class="pv-main-controls">
+          <button class="skip-btn" id="btnBack" aria-label="Back 10 seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L6.5 5.5 12 10V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-7z"/></svg>
+            <span class="lbl">Back 10</span>
+          </button>
+          <button class="ctl-main" id="btnPlay" aria-label="Play or pause">
+            <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="skip-btn" id="btnFwd" aria-label="Forward 10 seconds">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1l5.5 4.5L12 10V6a6 6 0 1 0 6 6h2a8 8 0 1 1-8-7z"/></svg>
+            <span class="lbl">Fwd 10</span>
+          </button>
         </div>
+        <div class="pv-sub-controls">
+          <button class="ctl" id="btnPrevCh" aria-label="Previous chapter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm12.5 0-8 6 8 6z"/></svg>
+            <span class="lbl">Prev chapter</span>
+          </button>
+          <button class="ctl" id="btnChapters" aria-label="Chapters">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
+            <span class="lbl">Chapters</span>
+          </button>
+          <button class="ctl" id="btnCc" aria-label="Subtitles on or off">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5a1.5 1.5 0 0 0-3 0v3a1.5 1.5 0 0 0 3 0V13H11v.5a3 3 0 0 1-6 0v-3a3 3 0 0 1 6 0v.5zm8 0h-1.5v-.5a1.5 1.5 0 0 0-3 0v3a1.5 1.5 0 0 0 3 0V13H19v.5a3 3 0 0 1-6 0v-3a3 3 0 0 1 6 0v.5z"/></svg>
+            <span class="lbl">Subtitles</span>
+          </button>
+          <button class="ctl" id="btnNextCh" aria-label="Next chapter">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM5.5 6l8 6-8 6z"/></svg>
+            <span class="lbl">Next chapter</span>
+          </button>
+        </div>
+        <button class="pv-stop" id="pbStop">Stop playing</button>
       </div>
     </div>
 
@@ -368,6 +390,16 @@
         return sorted.slice(rotateAt).concat(sorted.slice(0, rotateAt));
       }
 
+      /* Cover art comes from the real JEM (Cloudinary) URLs in the catalog, so it
+         works when this page is a single file with no local assets folder.
+         If a cover ever fails, swap in a plain placeholder, never a broken icon. */
+      var THUMB_PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%232e2a24'/%3E%3Ccircle cx='160' cy='90' r='30' fill='none' stroke='%23d9b545' stroke-width='3'/%3E%3Cpath d='M152 74l26 16-26 16z' fill='%23d9b545'/%3E%3C/svg%3E";
+      function thumbSrc(rec) { return rec && rec.thumbUrl ? rec.thumbUrl : THUMB_PLACEHOLDER; }
+      function guardThumb(img, rec) {
+        img.onerror = function () { this.onerror = null; this.src = THUMB_PLACEHOLDER; };
+        img.src = thumbSrc(rec);
+      }
+
       /* ----- render the list ----- */
       var listEl = document.getElementById("list");
       var rowById = {};
@@ -387,7 +419,7 @@
           btn.setAttribute("aria-label", "Play " + rec.title);
           var img = document.createElement("img");
           img.className = "thumb";
-          img.src = "assets/thumbs/" + rec.id + ".jpg";
+          guardThumb(img, rec);
           img.alt = "";
           img.loading = "lazy";
           btn.appendChild(img);
@@ -448,20 +480,32 @@
       var triedSd = false;
       var seeking = false;
 
+      function syncMedia() {
+        var local = mode === "local";
+        $("localWrap").hidden = !local;
+        $("pbThumb").hidden = local;
+      }
       function showBar() {
-        $("playerBar").hidden = false;
-        document.body.classList.add("bar-open");
-        $("pbThumb").src = "assets/thumbs/" + current.id + ".jpg";
+        guardThumb($("pbThumb"), current);
         $("pbTitle").textContent = current.title;
         updateSub();
         Object.keys(rowById).forEach(function (k) { rowById[k].classList.remove("playing"); });
         if (rowById[current.id]) rowById[current.id].classList.add("playing");
         updateCcBtn();
+        syncMedia();
+        $("listView").hidden = true;
+        $("playerView").hidden = false;
+        window.scrollTo(0, 0);
       }
       function hideBar() {
-        $("playerBar").hidden = true;
-        document.body.classList.remove("bar-open");
+        $("playerView").hidden = true;
+        $("listView").hidden = false;
         Object.keys(rowById).forEach(function (k) { rowById[k].classList.remove("playing"); });
+      }
+      /* Back returns to the list; whatever is playing keeps playing. */
+      function backToList() {
+        $("playerView").hidden = true;
+        $("listView").hidden = false;
       }
       function updateSub() {
         if (!current) return;
@@ -520,12 +564,13 @@
           slider.max = Math.max(1, Math.floor(dur));
           slider.value = Math.floor(t);
         }
+        syncMedia();
         var playing = isPlaying();
         $("icoPlay").style.display = playing ? "none" : "";
         $("icoPause").style.display = playing ? "" : "none";
         updateSub();
       }
-      setInterval(function () { if (current && !$("playerBar").hidden) refreshBar(); }, 500);
+      setInterval(function () { if (current && !$("playerView").hidden) refreshBar(); }, 500);
       video.addEventListener("timeupdate", refreshBar);
       video.addEventListener("play", refreshBar);
       video.addEventListener("pause", refreshBar);
@@ -555,6 +600,7 @@
         if (idx >= 0 && idx < current.chapters.length - 1) seekTo(current.chapters[idx + 1][1] / 1000);
       });
       $("pbStop").addEventListener("click", stopPlayback);
+      $("btnBackToList").addEventListener("click", backToList);
 
       function stopPlayback() {
         if (mode === "cast" && remoteController) { try { remoteController.stop(); } catch (e) {} }
@@ -623,9 +669,9 @@
 
       /* ----- play: cast first, phone as fallback ----- */
       function playRecording(rec) {
-        if (current && current.id === rec.id && mode) { /* re-tap: just make sure it plays */
+        if (current && current.id === rec.id && mode) { /* re-tap: reopen the player screen */
           if (!isPlaying()) togglePlay();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          showBar();
           return;
         }
         current = rec; triedSd = false; ccOn = false;
