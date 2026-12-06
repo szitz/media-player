@@ -55,19 +55,21 @@
       }
       .back:hover { background: #ebe7de; }
       .back svg { width: 22px; height: 22px; }
+      .head { display: flex; align-items: center; gap: 20px; margin-top: 16px; }
+      .headtxt { flex: 1; min-width: 0; }
       .screen {
-        position: relative; margin-top: 16px; border-radius: 16px; overflow: hidden;
-        background: #111; aspect-ratio: 16 / 9; box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+        position: relative; flex: none; width: 240px; border-radius: 12px; overflow: hidden;
+        background: #111; aspect-ratio: 16 / 9; box-shadow: 0 3px 12px rgba(0,0,0,0.18);
       }
       .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
       .screen .badge {
-        position: absolute; left: 14px; bottom: 14px;
-        display: flex; align-items: center; gap: 8px;
-        background: rgba(0,0,0,0.65); color: #fff; padding: 8px 14px; border-radius: 999px;
-        font-size: 16px; font-weight: 700;
+        position: absolute; left: 8px; bottom: 8px;
+        display: flex; align-items: center; gap: 6px;
+        background: rgba(0,0,0,0.7); color: #fff; padding: 4px 10px; border-radius: 999px;
+        font-size: 13px; font-weight: 700;
       }
-      .screen .badge svg { width: 20px; height: 20px; }
-      .ptitle { margin: 18px 0 2px; font-size: 28px; font-family: Georgia, serif; }
+      .screen .badge svg { width: 16px; height: 16px; }
+      .ptitle { margin: 0 0 2px; font-size: 28px; font-family: Georgia, serif; }
       .psub { margin: 0; font-size: 17px; color: #6f685c; }
       .pstatus { margin: 10px 0 0; font-size: 17px; color: #17538f; min-height: 1.4em; }
       .pstatus.bad { color: #a8321e; }
@@ -107,6 +109,20 @@
       .extra button:disabled { opacity: 0.45; cursor: default; }
       .extra .on { background: #17538f; color: #fff; }
       .extra .on:hover { background: #12447a; }
+
+      .chapters { margin-top: 18px; background: #fff; border-radius: 16px; padding: 14px 10px 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+      .chapters h3 { margin: 0 12px 8px; font-size: 20px; font-family: Georgia, serif; }
+      .ch {
+        display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+        padding: 11px 12px; border-radius: 10px; font-size: 18px;
+      }
+      .ch:hover { background: #f1eee7; }
+      .ch .n { width: 28px; color: #9a9384; font-size: 15px; font-variant-numeric: tabular-nums; }
+      .ch .nm { flex: 1; }
+      .ch .tm { color: #6f685c; font-size: 16px; font-variant-numeric: tabular-nums; }
+      .ch.cur { background: #e6eef6; }
+      .ch.cur .nm { color: #17538f; font-weight: 700; }
+      .chapters .note { margin: 4px 12px 6px; font-size: 15px; color: #6f685c; }
     </style>
   </head>
   <body>
@@ -132,16 +148,20 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg>
           All farbrengens
         </button>
+        <div class="head">
         <div class="screen">
           <img id="poster" alt="" />
           <div class="badge" id="badge" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10z"/></svg>
-            Playing on the TV
+            On the TV
           </div>
         </div>
-        <h2 class="ptitle" id="ptitle"></h2>
-        <p class="psub" id="psub"></p>
-        <p class="pstatus" id="pstatus"></p>
+        <div class="headtxt">
+          <h2 class="ptitle" id="ptitle"></h2>
+          <p class="psub" id="psub"></p>
+          <p class="pstatus" id="pstatus"></p>
+        </div>
+        </div>
 
         <button class="sendbig" id="send">Send to the screen</button>
 
@@ -174,6 +194,11 @@
             <button id="subs">Subtitles: Off</button>
             <button id="stop">Stop</button>
           </div>
+        </div>
+
+        <div class="chapters" id="chapters" hidden>
+          <h3>Chapters</h3>
+          <div id="chList"></div>
         </div>
       </div>
     </div>
@@ -277,7 +302,7 @@
         var grid = document.createElement("div");
         grid.className = "grid";
         sec[3].forEach(function (r) {
-          var rec = { title: r[1], dur: r[2], durSec: r[3] / 1000, hd: r[4], sd: r[5], url: r[4] || r[5], thumb: r[7], section: sec[0] };
+          var rec = { title: r[1], dur: r[2], durSec: r[3] / 1000, hd: r[4], sd: r[5], url: r[4] || r[5], thumb: r[7], chapters: r[8] || [], section: sec[0] };
           ALL.push(rec);
           var b = document.createElement("button");
           b.className = "item";
@@ -300,6 +325,7 @@
         $("ptitle").textContent = rec.title;
         $("psub").textContent = rec.section + " · " + rec.dur;
         setStatus("");
+        buildChapters(rec);
         $("listView").hidden = true;
         $("playerView").hidden = false;
         window.scrollTo(0, 0);
@@ -311,6 +337,45 @@
         render();
       }
       $("btnList").addEventListener("click", openList);
+
+      /* ----- chapters ----- */
+      function buildChapters(rec) {
+        var box = $("chList");
+        box.innerHTML = "";
+        lastCh = -2;
+        var ch = rec.chapters || [];
+        $("chapters").hidden = ch.length < 2;
+        ch.forEach(function (c, i) {
+          var b = document.createElement("button");
+          b.className = "ch";
+          var n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+          var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = c[0];
+          var tm = document.createElement("span"); tm.className = "tm"; tm.textContent = fmt(c[1] / 1000);
+          b.appendChild(n); b.appendChild(nm); b.appendChild(tm);
+          b.addEventListener("click", function () {
+            /* On the TV already: jump there. Not yet: send it, starting there. */
+            if ($("chapters").classList.contains("off")) sendNow(c[1] / 1000);
+            else seekTo(c[1] / 1000);
+          });
+          box.appendChild(b);
+        });
+      }
+      function chapterIndex(rec, sec) {
+        var ch = rec.chapters || [], idx = -1;
+        for (var i = 0; i < ch.length; i++) { if (ch[i][1] <= sec * 1000 + 500) idx = i; else break; }
+        return idx;
+      }
+      var lastCh = -2;
+      function renderChapters(here) {
+        if (!viewing || $("chapters").hidden) return;
+        /* Chapters only jump the TV once this farbrengen is playing there. */
+        $("chapters").classList.toggle("off", !here);
+        var idx = here ? chapterIndex(viewing, tv().player.currentTime || 0) : -1;
+        if (idx === lastCh) return;
+        lastCh = idx;
+        var rows = $("chList").children;
+        for (var i = 0; i < rows.length; i++) rows[i].classList.toggle("cur", i === idx);
+      }
       $("nowOpen").addEventListener("click", function () { if (onTvRec) openPlayer(onTvRec); });
 
       /* ----- Chromecast ----- */
@@ -408,9 +473,15 @@
         var sub = englishSubs(ms);
         if (subsOn && sub) ids.push(sub.trackId);
         if (sameIds(ms.activeTrackIds, ids)) { if (done) done(true); return; }
-        ms.editTracksInfo(new chrome.cast.media.EditTracksInfo(ids),
-          function () { if (done) done(true); },
-          function () { if (done) done(false); });
+        /* Some receivers never answer; don't wait on them forever. */
+        var answered = false;
+        function reply(ok) { if (answered) return; answered = true; if (done) done(ok); }
+        setTimeout(function () { reply(false); }, 4000);
+        try {
+          ms.editTracksInfo(new chrome.cast.media.EditTracksInfoRequest(ids),
+            function () { reply(true); },
+            function () { reply(false); });
+        } catch (e) { reply(false); }
       }
       var mutedForStart = false;
       /* The page has no mute button, so the TV should never stay muted
@@ -431,6 +502,8 @@
       /* After a load: wait for the TV to list its tracks, set them, unmute. */
       function settleAudio() {
         var tries = 0;
+        /* Whatever happens, the sound comes back on within 20 seconds. */
+        setTimeout(unmuteAfterStart, 20000);
         var timer = setInterval(function () {
           tries++;
           var ms = mediaSession();
@@ -446,7 +519,7 @@
           }
         }, 500);
       }
-      setInterval(function () { if (!mutedForStart && mediaSession()) applyTracks(); }, 4000);
+      setInterval(function () { try { if (!mutedForStart && !sending && mediaSession()) applyTracks(); } catch (e) {} }, 4000);
 
       /* ----- draw the screen from the TV's real state ----- */
       function isPlaying(p) {
@@ -467,6 +540,7 @@
 
         if (!viewing) return;
         var here = !!(onTvRec && onTvRec === viewing && loaded);
+        renderChapters(here);
         $("controls").hidden = !here;
         $("badge").hidden = !here;
         $("send").hidden = here;
@@ -540,17 +614,18 @@
       });
 
       /* ----- send ----- */
-      $("send").addEventListener("click", function () {
+      $("send").addEventListener("click", function () { sendNow(0); });
+      function sendNow(startSec) {
         var rec = viewing;
         if (!rec || sending) return;
         if (!castReady) { setStatus("Sending is not available. Open this page in Google Chrome.", true); return; }
-        if (session()) { load(rec, 0); return; }
+        if (session()) { load(rec, 0, startSec); return; }
         /* First time: Chrome shows a small box listing the TVs; pick one. */
         setStatus("Choose the TV in the box that opens…");
-        Promise.resolve(ctx().requestSession()).then(function () { whenConnected(function () { load(rec, 0); }); }, function () {
+        Promise.resolve(ctx().requestSession()).then(function () { whenConnected(function () { load(rec, 0, startSec); }); }, function () {
           setStatus("Not sent. Click “Send to the screen” and choose the TV.", true);
         });
-      });
+      }
 
       /* The session can take a moment to be ready after the TV is picked. */
       function whenConnected(fn) {
@@ -577,7 +652,7 @@
         render();
       }
 
-      function load(rec, attempt) {
+      function load(rec, attempt, startSec) {
         var s = session();
         if (!s) { failSend("The TV did not connect. Click “Send to the screen” to try again."); return; }
         sending = true;
@@ -606,6 +681,7 @@
         info.metadata = meta;
         var req = new chrome.cast.media.LoadRequest(info);
         req.autoplay = true;
+        if (startSec) req.currentTime = startSec;
         /* Muted until the original audio track is set (see settleAudio). */
         mutedForStart = true;
         try { s.setMute(true); } catch (e) {}
@@ -613,16 +689,16 @@
         try { p = s.loadMedia(req); } catch (e) { p = Promise.reject(e); }
         Promise.resolve(p).then(function (err) {
           /* The web sender reports some failures by resolving with an error code. */
-          if (err && pendingRec === rec) { retryOrFail(rec, attempt, err); return; }
+          if (err && pendingRec === rec) { retryOrFail(rec, attempt, err, startSec); return; }
           if (sending && pendingRec === rec) finishSend();
           render();
         }, function (err) {
-          if (pendingRec === rec) retryOrFail(rec, attempt, err);
+          if (pendingRec === rec) retryOrFail(rec, attempt, err, startSec);
         });
       }
-      function retryOrFail(rec, attempt, err) {
+      function retryOrFail(rec, attempt, err, startSec) {
         if (attempt < 1 && session()) {
-          setTimeout(function () { if (pendingRec === rec) load(rec, attempt + 1); }, 1500);
+          setTimeout(function () { if (pendingRec === rec) load(rec, attempt + 1, startSec); }, 1500);
         } else {
           var code = err ? String(err.code || err.description || err) : "";
           failSend("The TV could not play it" + (code ? " (" + code + ")" : "") + ". Click “Send to the screen” to try again.");
