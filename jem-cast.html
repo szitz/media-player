@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131315" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="JEM Cast" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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h9uJ6K/6lND3fT1ZrCS+WsEay+8GANQgphjiJhE96xd/8TXxJ3/8VSc9nLW0xwRB3/qMp2ES6fEAnh5iqVdMITQFllZVibOqRnngnN/1K695w/x7v/fVJz2cz7q94Y2/h3e8491HzPndwzAMi0WPvh+snrYW6rHfGTWFPoSSihbwOdddf/XVL3/53znp4aylPSYI+o4770bO+Zac880l9Sg2ZQMAFzovkXNEyJmRUqZhGI6GNPzlb7/hl096KA+7/egP/3PknN7VL/r5/GiOxaI3z6YohGynaYmhvHgbO4QYb5rNZjffccddJz2UtbRLnqB/9qdehb0ze0DmJ+XM10JimJ25zmUmWQQFM5gTUho4p3wngA+/5S1/cNLDedjtT/70nUiJPzQMw73zxQLDILCDWUNdNWTV6m04C8i1FOiWs+fO4ad/9l+d9HCO3S55gv72//X7MB/6jiJuDZG2uxjZvISkvkHNCNEgoVxqZqREQ04fWMyHB172JZee2H3CE29Cyun+PqUPLhY9FfOjFUwskKq47XNiFKemHTAaAp0OkZ5528dvDy/+wued9HCO3S55gv6r970N00m3TUTPiAHouoAgR1VJqxohC9zIZNUx08Appffc9vHbz936rGef9HAedrviiivwwJmz53Li9/T9gL4fSrXPnJA4a1mvWje/Jg+gKIYxiPPp1quvvnrnhS/8spMezrHbJU/Qb3zjWwDCaTCeHqiGT5JwZwuyNwzpShkyUxqGM2lI7/285zwrv+pV/+akh/Ow25vf/FY85Zabh5zSu/t+ONsvBkopIaUBOSW281Yc9KqwI4SIGDqOCJ876bpTr/+N/3DSwzl2u+QJent7C0T0ZAA3USCOMUjwjeX6WdJ2rRNXQj9zykhDumM+X3z0mmuuwg/8wKVH0G9969uwubkBBn8op3zHYjFgsegxDIVL51rbGVzc4MRyPiPpsW4U6AmB8MRrrz3+0cQn3S55gv727/p+hEDPDpE2J12nMcPm8g6WaFqbRsqV7JTbDheHn9g/3D/poTziVhMSbs/MHyuwo+Joda5IsfP6O2eSwpI1p3IboGe/ZE2HX55ku6QJ+oMffht+6If+WWDOzwyBJt2kegcl87lma4fg0plAyLVk15DSMOT8nn/xoz919uu/4StOejiPuH3Fl345fuN1v322H/r3zedHqe8XLkjJlMNKzJovSZCSYWHC4Gf/0I9+T3jH+y7tuOhLOtruP/7CrwOMGQe6aTKJhBJH3Bx5UryE4/MFM9Iw0ND3h3kY3r1/7qO46spLTyGU9g//u2/Gz917B4aU3rPo+8PFvN9JQ2LLFK/ZNaGmjuVyJFUpsRDkPK0nndo+tflf3/xnl66owiVO0Af7+wCwOe26K4ApUhqUM0Eq1vvTzwiMWi5gGAYMw3BfP6T3vua1bzjpoRy7vfMv34eU8ntTyp9eLBY7/dAjlTQxZmbiiqWLLboUXSeAmZNw7yuZsQ3gMkGfVNs/vw8Gcjfphq08lBzCScc1y5tAhIgSRI8AlsNtMtczxYfhA4tFf8/nP/dZJz2UY7ebb7kJ97/nA3emnD44X8yf2C8WWCwW6LoOFAJD82MAgJGpnPe1WMyx6BfoF4u+X8zTqqoLl1K7pDH0E268GefO7u/tndv/0Llz53nv/AEO9g8wPzzE4mjO/WKBYRjQD33hyDUirUSm9Tml9Me3f+ITB89/wXrOyDvJ9i9e+eM48+D+/tAPbzs4OMrn9w9weHCEw4NDHB0eYjGfF+JdLLDoFzxfHOHw8BCHh4eYHx3xfD7/6D1333c2rOdgtBNrl3Tv/+AP346/93e/hO++51Oh74evBmMjUKhpV7Bj2FKFGH2PxXyB+fyIDo/mH+oX/Y899alPvutNb/q9kx7KWtrfefHn8/xocTik9HIAV3dd0OTd4lvJNX4lYeh7HM2PcHh0hP39g/NHR0c/8S9f9SPve+nLvvqkh3GsdklDDgC4974HsL+////F2P1uzvxNIZRzf4eUsLnZl5T9rhxDkZnR9z0dzo8W8/niV8F4/9Oe+sSTHsLa2tXXXIOPfOzj76PF8Cs54/sC0TSlgdNQjlSbTqdlLmrxmsVigYP5ES3mi/+yWPS//9rX/spJD+HY7TGR6vvFL30hUqbPn0wmP316d+elV15xCqdO7WJ7ZxPTyQTdpCxizpmOjo7S0Xz+nxeL4TsA3P1z//YXT7r7652LL34JmPn6Loaf2dne/AdXXXU67u5u8/b2FmbTGcp5TAE5JxwezXE0n799GNJ3TmP3rh//qf/7ks/+vrR779qLXvR8pJSeO5vNfnhrY/Mrd3d3Nnd3NjGdThSC5JzPZeZfGxK/emd79pEz5w7wS7/0ayfd9bW25z3vOTh9egd7ewdPmc2m/3xrc/Obdne3Tm9vbWI2rdIqEHLKR31Kv5c5/8gN11/7F6/6Vz930l1fS3vMEPRznvO5uPOuv8bNN916XYzd10wm3TdsbsyeOp1MZiGG810XP9B14ddioP9y8803nPvJn/6Fk+7yo9q+4Aueh2EYdkMIX95Nun846eKzZtPpbtfFvpvEj8TY/Wbm/Ma/vuujdz312lvwO2+69EJnV7XHDEFLm23P0Pc9XXfN1Vs7O7vXTiaTLQScTSnf94Ibnz7/4H234y/f/b6T7ubfSrvxCTeg6zos+n62s7Fx9Wxj40oQHc6PDu85c+78Qdd1fPcdd590Ny+3y+1yu9wut8vtcrvcLrfL7XK73C63y+1yu9wut8vtcrvcLrfL7ZJp/z8i5Ovvh9WGUwAAAABJRU5ErkJggg==" />
+    <link rel="icon" href="data:," />
+    <title>JEM Cast</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f5f2;
+        --surface: #ffffff;
+        --surface2: #efede8;
+        --ink: #211d18;
+        --muted: #71695c;
+        --line: #e3ded2;
+        --accent: #17538f;
+        --accent-ink: #ffffff;
+        --gold: #a97e14;
+        --bar-shadow: 0 -6px 24px rgba(30, 25, 15, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131315;
+          --surface: #1e1e21;
+          --surface2: #26262a;
+          --ink: #ece9e1;
+          --muted: #a39b8d;
+          --line: #2e2e33;
+          --accent: #7db3e8;
+          --accent-ink: #0e2237;
+          --gold: #d9b545;
+          --bar-shadow: 0 -6px 24px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        padding-bottom: 0;
+      }
+      body.bar-open { padding-bottom: 178px; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+      /* ---------- header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        padding-top: env(safe-area-inset-top);
+      }
+      .tb-inner {
+        max-width: 760px; margin: 0 auto;
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 16px 10px;
+      }
+      .tb-title { flex: 1; min-width: 0; }
+      .tb-title h1 {
+        margin: 0; font-size: 26px; line-height: 1.1; letter-spacing: 0.2px;
+        font-family: ui-serif, Georgia, "Times New Roman", serif; font-weight: 700;
+      }
+      .tb-title p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cast-btn {
+        flex: none; width: 48px; height: 48px; border-radius: 50%;
+        background: var(--surface); border: 1px solid var(--line);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .cast-btn svg { width: 26px; height: 26px; fill: var(--muted); }
+      .cast-btn.connected { background: var(--accent); border-color: var(--accent); }
+      .cast-btn.connected svg { fill: var(--accent-ink); }
+      .cast-btn.unavailable { opacity: 0.55; }
+
+      /* ---------- local video ---------- */
+      #localWrap {
+        position: sticky; top: 0; z-index: 25; background: #000;
+        max-width: 760px; margin: 0 auto;
+      }
+      #localWrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+
+      /* ---------- list ---------- */
+      main { max-width: 760px; margin: 0 auto; padding: 4px 12px 28px; }
+      .section-title {
+        position: sticky; top: calc(73px + env(safe-area-inset-top)); z-index: 10;
+        background: var(--bg);
+        margin: 18px 0 6px; padding: 8px 4px 6px;
+        font-family: ui-serif, Georgia, serif; font-size: 20px; font-weight: 700;
+        display: flex; align-items: baseline; gap: 10px;
+      }
+      .section-title .count { font-family: -apple-system, sans-serif; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+      .section-title::after { content: ""; flex: 1; border-bottom: 2px solid var(--gold); opacity: 0.45; transform: translateY(-4px); }
+      .row {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        text-align: left; padding: 9px 8px; min-height: 84px;
+        border-radius: 14px;
+      }
+      .row:active { background: var(--surface2); }
+      .row .thumb {
+        flex: none; width: 118px; height: 66px; border-radius: 9px; object-fit: cover;
+        background: var(--surface2);
+      }
+      .row .txt { flex: 1; min-width: 0; }
+      .row .t { font-size: 16.5px; font-weight: 600; line-height: 1.25; }
+      .row .m { margin-top: 4px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+      .row .nowtag { display: none; color: var(--accent); font-weight: 700; }
+      .row.playing { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--accent); }
+      .row.playing .nowtag { display: inline; }
+      .row .playdot {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        border: 1.5px solid var(--line); background: var(--surface);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .row .playdot svg { width: 15px; height: 15px; fill: var(--accent); margin-left: 2px; }
+      .row.playing .playdot { background: var(--accent); border-color: var(--accent); }
+      .row.playing .playdot svg { fill: var(--accent-ink); }
+      .foot { max-width: 760px; margin: 0 auto; padding: 4px 20px 30px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+      /* ---------- player bar ---------- */
+      #playerBar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        background: var(--surface); border-top: 1px solid var(--line); box-shadow: var(--bar-shadow);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      }
+      #playerBar .pb-inner { max-width: 760px; margin: 0 auto; }
+      .pb-head { display: flex; align-items: center; gap: 10px; }
+      .pb-head img { width: 54px; height: 31px; border-radius: 5px; object-fit: cover; background: var(--surface2); flex: none; }
+      .pb-head .tt { flex: 1; min-width: 0; }
+      .pb-head .tt .a { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pb-head .tt .b { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pb-close { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; color: var(--muted); }
+      .pb-seek { display: flex; align-items: center; gap: 10px; margin-top: 6px; min-height: 36px; }
+      .pb-seek .time { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; }
+      .pb-seek .time.r { text-align: right; }
+      .pb-seek input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 36px; background: transparent; margin: 0; }
+      .pb-seek input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: var(--line); }
+      .pb-seek input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+        background: var(--accent); margin-top: -8.5px; border: 2.5px solid var(--surface);
+        box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+      }
+      .pb-seek input[type="range"]::-moz-range-track { height: 5px; border-radius: 3px; background: var(--line); }
+      .pb-seek input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 2.5px solid var(--surface); }
+      .pb-controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 2px; }
+      .pb-controls .grp { display: flex; align-items: center; gap: 2px; }
+      .pb-controls .grp:first-child { justify-self: start; }
+      .pb-controls .grp:nth-child(2) { justify-self: center; }
+      .ctl {
+        min-width: 44px; height: 48px; padding: 0 5px; border-radius: 12px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        color: var(--ink);
+      }
+      .ctl svg { width: 24px; height: 24px; fill: currentColor; }
+      .ctl .lbl { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.2px; }
+      .ctl.on { color: var(--accent); }
+      .ctl.on .lbl { color: var(--accent); }
+      .ctl:active { background: var(--surface2); }
+      .ctl-main {
+        width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center; flex: none;
+      }
+      .ctl-main svg { width: 27px; height: 27px; fill: currentColor; }
+
+      /* ---------- chapters sheet ---------- */
+      #sheetWrap { position: fixed; inset: 0; z-index: 50; }
+      #sheetWrap .dim { position: absolute; inset: 0; background: rgba(10, 8, 5, 0.5); }
+      .sheet {
+        position: absolute; left: 0; right: 0; bottom: 0; max-height: 72vh;
+        background: var(--surface); border-radius: 18px 18px 0 0;
+        padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
+        display: flex; flex-direction: column;
+        max-width: 760px; margin: 0 auto;
+      }
+      .sheet h2 { margin: 8px 20px 4px; font-size: 18px; font-family: ui-serif, Georgia, serif; }
+      .sheet .sub { margin: 0 20px 8px; font-size: 13px; color: var(--muted); }
+      .sheet .list { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+      .ch-row {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        padding: 10px 20px; min-height: 54px;
+      }
+      .ch-row .n { flex: none; width: 26px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .ch-row .nm { flex: 1; font-size: 15.5px; min-width: 0; }
+      .ch-row .st { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .ch-row.cur { background: var(--surface2); }
+      .ch-row.cur .nm { color: var(--accent); font-weight: 700; }
+
+      /* ---------- toast ---------- */
+      #toast {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(196px + env(safe-area-inset-bottom)); z-index: 60;
+        background: var(--ink); color: var(--bg);
+        font-size: 14px; font-weight: 600; line-height: 1.35;
+        padding: 11px 16px; border-radius: 12px; max-width: min(92vw, 480px); text-align: center;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+      }
+      body:not(.bar-open) #toast { bottom: calc(28px + env(safe-area-inset-bottom)); }
+      @media (prefers-reduced-motion: no-preference) {
+        #playerBar { transition: transform 0.22s ease; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="tb-inner">
+        <div class="tb-title">
+          <h1>Farbrengens</h1>
+          <p id="castStatus">Tap a farbrengen to play it on the TV</p>
+        </div>
+        <button id="castBtn" class="cast-btn" aria-label="Connect to the TV">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM3 12a7 7 0 0 1 7 7h-2.2A5.2 5.2 0 0 0 3 14.2V12zm0 4.6A3.4 3.4 0 0 1 5.4 19H3v-2.4zM3 8.4V10a11 11 0 0 1 11 11h-1.8A9.2 9.2 0 0 0 3 8.4zM4.6 20.4a1.5 1.5 0 1 0 0 .01z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="localWrap" hidden>
+      <video id="localVideo" playsinline preload="metadata" poster=""></video>
+    </div>
+
+    <main id="list" aria-label="Farbrengens"></main>
+    <p class="foot">Farbrengen videos from JEM &mdash; videos.jem.tv</p>
+
+    <div id="playerBar" hidden>
+      <div class="pb-inner">
+        <div class="pb-head">
+          <img id="pbThumb" alt="" />
+          <div class="tt">
+            <div class="a" id="pbTitle"></div>
+            <div class="b" id="pbSub"></div>
+          </div>
+          <button class="pb-close" id="pbStop" aria-label="Stop playing">&#10005;</button>
+        </div>
+        <div class="pb-seek">
+          <span class="time" id="tCur">0:00</span>
+          <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Seek" />
+          <span class="time r" id="tDur">0:00</span>
+        </div>
+        <div class="pb-controls">
+          <div class="grp">
+            <button class="ctl" id="btnChapters" aria-label="Chapters">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
+              <span class="lbl">Chapters</span>
+            </button>
+            <button class="ctl" id="btnCc" aria-label="Subtitles on or off">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5a1.5 1.5 0 0 0-3 0v3a1.5 1.5 0 0 0 3 0V13H11v.5a3 3 0 0 1-6 0v-3a3 3 0 0 1 6 0v.5zm8 0h-1.5v-.5a1.5 1.5 0 0 0-3 0v3a1.5 1.5 0 0 0 3 0V13H19v.5a3 3 0 0 1-6 0v-3a3 3 0 0 1 6 0v.5z"/></svg>
+              <span class="lbl">Subtitles</span>
+            </button>
+          </div>
+          <div class="grp">
+            <button class="ctl" id="btnPrevCh" aria-label="Previous chapter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm12.5 0-8 6 8 6z"/></svg>
+              <span class="lbl">Chapter</span>
+            </button>
+            <button class="ctl" id="btnBack" aria-label="Back 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L6.5 5.5 12 10V6a6 6 0 1 1-6 6H4a8 8 0 1 0 8-7z"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
+              <span class="lbl">Back</span>
+            </button>
+            <button class="ctl-main" id="btnPlay" aria-label="Play or pause">
+              <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+              <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="ctl" id="btnFwd" aria-label="Forward 10 seconds">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1l5.5 4.5L12 10V6a6 6 0 1 0 6 6h2a8 8 0 1 1-8-7z"/><text x="12" y="16.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="currentColor" stroke="none">10</text></svg>
+              <span class="lbl">Forward</span>
+            </button>
+            <button class="ctl" id="btnNextCh" aria-label="Next chapter">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM5.5 6l8 6-8 6z"/></svg>
+              <span class="lbl">Chapter</span>
+            </button>
+          </div>
+          <div class="grp" style="min-width:48px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sheetWrap" hidden>
+      <div class="dim" id="sheetDim"></div>
+      <div class="sheet" role="dialog" aria-label="Chapters">
+        <h2>Chapters</h2>
+        <p class="sub" id="sheetSub"></p>
+        <div class="list" id="sheetList"></div>
+      </div>
+    </div>
+
+    <div id="toast" hidden></div>
+
+    <script>
+      window.__onGCastApiAvailable = function (isAvailable) {
+        if (isAvailable && window.__initCast) window.__initCast();
+      };
+    </script>
+    <script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
+    <script>
+      "use strict";
+      const CATALOG=[["Yud Beis Sivan",9,12,[[4636,"A Newly Published Farbrengen!","2:17:15",8235000,"https://deybpcaja6zfo.cloudfront.net/70f55e58-b36b-4803-bdc2-d61148f978e5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/70f55e58-b36b-4803-bdc2-d61148f978e5/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--8E6Tjgc3--/playlists/ltivuuox5b19kc3wx7i1",[["Sheyibaneh Beis Hamikdash",0],["Maamar",153468],["Yifrach Beyomov",1489402],["Sicha 1",1832801],["Hup Cossack",3054834],["Sicha 2",3330867],["Al Achas",4377167],["Sicha 3",4668699],["Nigun Simcha (Ashreinu)",6060098],["Sicha 4",6396730],["Lechatchilah Ariber",6562230],["Ech Ti",6691396],["Sicha 5",6853629],["Nyet Nyet Nikavo",6937862],["Nigun Hachanah",6979795],["Daled Bavos",7123927],["Nye Zhuritzi Chloptzi",7301092],["Sicha 6",7354924],["Hup Cossack",7462157],["We Want Moshiach Now",7546024],["Bracha Achrona",7591391],["Sicha 7",7623723],["Reb Levik's Nigun",7711688],["Sicha 8",7769120],["Dollars to the Mitzvah Tankists",7799620],["Sheyibaneh Beis Hamikdash",8141085]]],[1537,"11 Sivan 5744","2:49:01",10141000,"https://deybpcaja6zfo.cloudfront.net/1f2a7db8-2c83-48ae-b303-924e92bb34fa/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/1f2a7db8-2c83-48ae-b303-924e92bb34fa/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Aw7Ckr_p--/playlists/whqtgpnjsrgi3dqb6mfi",[["Part 1",0],["Part 2",3743732],["Part 3",7479432]]],[1396,"11 Sivan 5746","2:25:04",8704000,"https://deybpcaja6zfo.cloudfront.net/b090b028-aa07-4b7a-a6fc-6de7002ef68f/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/b090b028-aa07-4b7a-a6fc-6de7002ef68f/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--WIIBsQYU--/playlists/ezmcpmw6wcfduf8itxww",[["Farbrengen 11 Sivan 5746",0]]],[4121,"11 Sivan 5747","2:15:06",8106000,"https://deybpcaja6zfo.cloudfront.net/5fdeded9-e44e-4307-aba1-04b448f3da4d/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/5fdeded9-e44e-4307-aba1-04b448f3da4d/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--hlMz3k5r--/playlists/dpvp7wlhlsoa6gxrm957",[["Sicha 1",0],["Ub'yom Simchaschem",1466701],["Sicha 2",2007667],["Nigun Simcha",3460700],["Sicha 3",3912067],["Didan Notzach",5209634],["Sicha 4",5584634],["Nigun Hachanah",7149033],["Daled Bavos",7325165],["Nye Zhuritzi Chloptzi",7516797],["Sheyibaneh Beis Hamikdash",7577496],["Sicha 5",7676628],["Bracha Achrona",7773061],["Dollars to the Mitzvah Tankists",7830227],["Ki V'simcha Teitzeiu",8052027]]]]],["Yud Beis Tammuz",10,12,[[460,"13 Tammuz 5732 - 1972","5:18:51",19131000,"https://deybpcaja6zfo.cloudfront.net/25b533ec-2623-4520-874c-a7f2048b5c2b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/25b533ec-2623-4520-874c-a7f2048b5c2b/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721234685/Group_8976_61a9ee1ab0.jpg",[["Farbrengen 12-13 Tammuz 5732",0]]],[858,"12 Tammuz 5733","3:23:19",12199000,"https://deybpcaja6zfo.cloudfront.net/8e32b612-fc94-4f05-90b3-8f5b300035ac/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8e32b612-fc94-4f05-90b3-8f5b300035ac/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/v1721234685/Group_8975_cc2f9b3836.jpg",[["12 Tammuz 5733, entering farbrengen",0],["12 Tammuz 5733, Farbrengen 1",61900],["12 Tammuz 5733, Farbrengen 2",756600],["12 Tammuz 5733, Farbrengen 3",2675133],["12 Tammuz 5733, Farbrengen 4",4654800],["12 Tammuz 5733, Farbrengen 5",6640433],["12 Tammuz 5733, Farbrengen 6",8613233],["12 Tammuz 5733, Farbrengen 7",10596900]]],[429,"12-13 Tammuz 5737-1977","4:37:26",16646000,"https://deybpcaja6zfo.cloudfront.net/051af3d0-940b-41ee-b56b-7bd388ca5fe5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/051af3d0-940b-41ee-b56b-7bd388ca5fe5/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721234685/Group_8977_e91cf60850.jpg",[["Fabrengen Intro",0],["A Well-Trodden Path",39400],["Padah B’shalom",1153667],["From the Mouths of Infants",1789400],["Yud Beis Tammuz Niggun",2731267],["Vacation to Torah",3273667],["Nodah B’yehudah",5072000],["Niggun Simcha (K’sivah)",5594100],["A New Stage",6141267],["V’elokim Malki Mikedem",7497700],["Say It as It is",7847833],["Vechol Karnei",10417666],["Niggun Simcha",10765333],["Dentist or Mathematician?",10961900],["Yifrach B’yamav",11958433],["Niggun Simcha (Uber A Maaleh)",12322633],["The Key Aspect",12689166],["Rostover Niggun",13263333],["Maamar: Thanksgiving of the Soul",13434800],["Niggun Simcha",14610500],["Appropriate Mentions",15298233],["L’Chatchilah Ariber",15734600],["Niggun Hachana",15956700],["Niggun of Four Stanzas",16127333],["Nye Zhuritzy",16334833],["Utzu Eitza",16394000],["Hoshia Es Amecha",16466167],["Nyet Nyet Nikavoh",16517900],["Bracho Achrona",16609867],["Ki Besimcha",16635934]]],[3771,"Farbrengen 12 Tamuz 5740","1:02:34",3754000,"https://deybpcaja6zfo.cloudfront.net/a2518d29-5e29-4642-81bc-2bd9c5685d17/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a2518d29-5e29-4642-81bc-2bd9c5685d17/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/v1750294749/Group_8974_a471ed9be9.jpg",[["Sicha 1",0],["Podoh Besholom",1251400],["Sicha 2 Part 1",1887933]]],[854,"12 Tammuz 5741 - 1981","3:51:48",13908000,"https://deybpcaja6zfo.cloudfront.net/f877fad8-ce01-4fdf-9f0a-d49eb3357bb2/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f877fad8-ce01-4fdf-9f0a-d49eb3357bb2/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721234685/Group_8978_92fd5a4029.jpg",[["Entrance",0],["Victory for Jewish Observance",39973],["Pada B'Shalom",838338],["Eleven-Year-Old in Prison",1388821],["Ro'eh Yisroel",3492561],["The Eye that Sees",4005207],["Ovo Bigvuros",7284887],["Jewish Children United",7886694],["Nigun Yud-Beis Tammuz",8754328],["Rostover Nigun",8920961],["Maamar \"Havaye Li B'Ozrai\"",9073346],["Yifrach Beyomov",10670846],["Conclusion of Tractate Tamid",11021129],["Nyet Nyet Nikavo",12188659],["The Daughters of Tzelafchad",12296933],["Beinoni",12946582],["Nigun Hachanah",13163599],["Nigun of Four Stanzas",13340642],["Nye Zhuritzi Chlopsi",13560028],["We Want Moshiach Now",13618519],["Nyet Nyet Nikavo",13705172],["Conclusion",13767100],["Ki V'simcha",13793760],["Credits",13811210]]],[868,"13 Tammuz 5742","3:07:10",11230000,"https://deybpcaja6zfo.cloudfront.net/f66f5c26-4796-4112-80f6-7f19f5631198/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f66f5c26-4796-4112-80f6-7f19f5631198/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/v1721316428/Group_89_76_cb2f3b53a0.png",[["13 Tammuz 5742, Farbrengen 1",0],["13 Tammuz 5742, Farbrengen 2",3744500],["13 Tammuz 5742, Farbrengen 3",7488500]]],[873,"12-13 Tammuz 5743 - 1983","4:09:01",14941000,"https://deybpcaja6zfo.cloudfront.net/1424ff5b-e412-4dce-9bf0-f4eadc0808e2/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/1424ff5b-e412-4dce-9bf0-f4eadc0808e2/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721235207/Group_8980_e50aaad916.jpg",[["Open Title",0],["TV Broadcast Intro",8068],["Entering",592035],["Sicha 1: More Than Just a Gathering",618768],["Padah B'Shalom",3437934],["Sicha 2: How to Influence People",4219900],["Ani Amarti",6707933],["Sicha 3: Silence in Schools",7148832],["B'cha Hashem",9874664],["Maamar Nigun",10280830],["Maamar: The Meaning of Thanksgiving",10425395],["Yud Beis Tammuz Nigun",11544160],["Sicha 4: Necessary Condemnation",11938026],["Beinoni",13355759],["Daled Bavos",13550493],["Nye Zhuritzi Chlopsi",13760460],["Sicha 5: Prayer, Torah & Charity",13813859],["Sheyiboneh Beis Hamikdash",13970192],["Sicha 6: No One But God Alone",14144192],["Nyet Nyet Nikavo",14257225],["Sicha 7: Prayer for Moshiach",14339158],["Bracha Achrona",14401290],["Dollars",14419990],["Ki V'Simcha",14768323],["Credits - 12 Tammuz 5743",14806523]]],[1604,"12 Tammuz 5744","4:27:08",16028000,"https://deybpcaja6zfo.cloudfront.net/2675aa80-9a4d-45b6-a3f1-05bb96ce33af/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/2675aa80-9a4d-45b6-a3f1-05bb96ce33af/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--bAo-dXRl--/playlists/qdqvrpu1jynfo5qgqflz",[["Part 1",0],["Part 2",3755201],["Part 3",7501101],["Part 4",10876201],["Part 5",14628701]]],[434,"12-13 Tammuz 5745","4:05:01",14701000,"https://deybpcaja6zfo.cloudfront.net/9742b759-6d2c-4222-9130-52643d99198c/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/9742b759-6d2c-4222-9130-52643d99198c/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721234685/Group_8979_4b9da98482.jpg",[["Sponsor",0],["*The Jew’s Double Identity",33733],["Pada B’Sholom",1042066],["*Nature or Nurture?",1460866],["Niggun Yud Beis Tammuz",3378133],["*This is Called Living!",3786766],["Niggun Simcha",5443799],["*The King Prince",5867432],["Rostover Niggun",8579865],["Maamar “Baruch Hagomel”",8756832],["Yelchu Meichayil",9774265],["If Bilaam Can’t Do It, No One Can!",10552698],["We Want Moshiach Now",11651898],["*A Rebbe, Defined",11812831],["Niggun Hachanah",13401731],["Niggun of Four Stanzas",13572598],["Nye Zhuritzi Chlopsi",13777065],["Sheyiboneh Beis Hamikdosh",13834565],["Nyet Nyet Nikavo",13961665],["*Closing Blessing…",14019498],["*Continuing the Celebration",14170198],["Niggun Rosh Chodesh Kislev",14287331],["“Ki V’simcha Teitzeiu”",14484631],["Credits",14507664]]],[4144,"Farbrengen 12 Tammuz 5747 - WLCC","1:28:13",5293000,"https://deybpcaja6zfo.cloudfront.net/2d35f408-201b-4f8b-be83-2d15e9465305/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/2d35f408-201b-4f8b-be83-2d15e9465305/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--sQu9trZ0--/playlists/rthg0xar7vyemdg5nqsr",[["Sicha 1",0],["Hinei Mah Tov",2099601],["Sicha 2",2474633],["Nigun Yud-Beis Tammuz",3301767],["Sicha 3",3712299],["Hinei Mah Tov",4321732],["Sheyibaneh Beis Hamikdash",4440232],["Nyet Nyet Nikavo",4538464],["Uforatzta",4611464],["Nigun Hachanah",4687897],["Daled Bavos",4835997],["Nye Zhuritzi Chloptzi",5026762],["Bracha Achrona",5083327],["Dollars to the Mitzvah Tankists",5118927],["Ki V'simcha Teitzeiu",5238693]]]]],["Tes Vov Tammuz",10,15,[[1497,"15 Tammuz 5742","2:13:43",8023000,"https://deybpcaja6zfo.cloudfront.net/7e3f839d-136d-4a75-b395-eda18775f7b4/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/7e3f839d-136d-4a75-b395-eda18775f7b4/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--guqjTZfo--/playlists/byjxiknkold2uunkd77b",[["Part 1",0],["Part 2",3739168],["Part 3",7492101]]],[1458,"15 Tammuz 5745","3:20:34",12034000,"https://deybpcaja6zfo.cloudfront.net/cae8d4fa-477c-428f-b52b-a242b4ace1dc/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/cae8d4fa-477c-428f-b52b-a242b4ace1dc/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--ivyA3DkV--/playlists/b4nq8bjb6vxddnh8xraz",[["Part 1",0],["Part 2",3730334],["Part 3",7465499],["Part 4",11202599],["Maariv",11667866]]],[1496,"15 Tammuz 5746","2:20:24",8424000,"https://deybpcaja6zfo.cloudfront.net/04e298c0-6f57-4473-ac1d-65926052aa58/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/04e298c0-6f57-4473-ac1d-65926052aa58/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--iBonijbT--/playlists/uzcz3xqmbwzoxkbxwo8s",[["Part 1",0],["Part 2",3738233],["Part 3",7489965]]],[1459,"15 Tammuz 5747","2:03:59",7439000,"https://deybpcaja6zfo.cloudfront.net/8f4dcb1a-5e8d-42c4-bbff-fc10ecad34d6/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8f4dcb1a-5e8d-42c4-bbff-fc10ecad34d6/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--TXDZrcRt--/playlists/h3sok8hbp1zekoudbxvg",[["Farbrengen 15 Tammuz 5747",0]]]]],["Tes Vov Av",11,15,[[1655,"14 Av 5742","2:20:09",8409000,"https://deybpcaja6zfo.cloudfront.net/b975598e-b301-4d20-95b3-acd0c56849c8/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/b975598e-b301-4d20-95b3-acd0c56849c8/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s---jAYuL7U--/playlists/iyxenjw7hp4hqtzdgdnm",[["Part 1",0],["Part 2",3741533],["Part 3",7489700]]],[1473,"14 Av 5743","3:20:55",12055000,"https://deybpcaja6zfo.cloudfront.net/3b44c217-f151-472e-ba34-abaf47bdfb9f/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/3b44c217-f151-472e-ba34-abaf47bdfb9f/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--SjpUw_EP--/playlists/oalamz4tnn3wtj97at6h",[["Part 1",0],["Part 2",841900],["Part 3",4579799],["Part 4",8316099]]],[1474,"14 Av 5744","3:04:12",11052000,"https://deybpcaja6zfo.cloudfront.net/0f1be9e3-9dc4-4b93-86fd-808e65c9e8d6/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/0f1be9e3-9dc4-4b93-86fd-808e65c9e8d6/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--IZCzgsaK--/playlists/acfttaaq5x0evco5ios8",[["Part 1",0],["Part 2",863334],["Part 3",4595267],["Part 4",8335567]]],[1476,"14 Av 5746","2:45:06",9906000,"https://deybpcaja6zfo.cloudfront.net/e6165842-ee99-4ba6-88c0-537e6181bd4b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/e6165842-ee99-4ba6-88c0-537e6181bd4b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--6dA6IYW3--/v1/playlists/lgmck1urtze6bpwdyzfe",[["Part 1",0],["Part 2",3735500],["Part 3",7466700]]],[4184,"15 Av 5747","2:05:04",7504000,"https://deybpcaja6zfo.cloudfront.net/42267cda-4b21-43ae-b903-e230a53b2545/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/42267cda-4b21-43ae-b903-e230a53b2545/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--AV9rdkX4--/playlists/ipqvmrn2nc76ejfa2agg",[["Sicha 1",0],["Nigun Rikud - Nikolaev",1972368],["Sicha 2",2374834],["Didan Notzach",3489168],["Maamar K'ein Sicha",3700501],["Nigun Klimovitch",4333801],["Sicha 3",4575601],["Odcha Hashem Elokai",5823534],["Sicha 4",6011401],["Nigun Hachanah",6785168],["Daled Bavos",6952035],["Nye Zhuritzi Chloptzi",7139367],["Sheyibaneh Beis Hamikdash",7193367],["Bracha Achrona",7314534],["Dollars to the Mitzvah Tankists",7350934],["Ki V'simcha Teitzeiu",7472568]]]]],["20 Av Farbrengen",11,20,[[495,"20 Av 5731-1971","4:12:45",15165000,"https://deybpcaja6zfo.cloudfront.net/f3a631af-b22c-4800-8898-4c8788b3ea84/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f3a631af-b22c-4800-8898-4c8788b3ea84/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721236149/Group_8976_b028703d99.jpg",[["Reb Levik’s Niggun",0],["*Completion of a Talmudic Tractate, Part 1",179033],["Ki Elokim",1739566],["*The Houses of Shamai and Hillel",2350633],["Niggun Simcha",4664166],["*Completion of a Talmudic Tractate, Part 2",5464466],["Anim Zemiros",6865799],["Safeguarding the Jewish Soul, Part 1",7393632],["Utzu Eitza",11549032],["Safeguarding the Jewish Soul, Part 2",11882299],["Stav Ya Pitu",12374666],["Planning for the New Year",12535299],["V’harikosi Lachem Bracha",12636432],["*Clear and Present Danger",12878799],["Niggun Simcha",14625499],["Credits",15100266]]],[494,"20 Av 5732-1972","5:05:40",18340000,"https://deybpcaja6zfo.cloudfront.net/a472c1cc-230b-4810-8e58-d9a477ba460d/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a472c1cc-230b-4810-8e58-d9a477ba460d/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721236149/Group_8977_0a987c2b63.jpg",[["Restless Souls",0],["Reb Levik’s Nigun",819967],["Difficult for God",1158534],["Nigun Rikud – Nikolaev",2810634],["Heavy Stones",3170501],["B’cha Hashem",5002734],["Soaring Letters",5934367],["Ufaratzta",7431167],["The Wood Offering",7650067],["Nigun Simcha – Reb Michoel Dvorkin",10583367],["A Crucial Ballot",11006767],["Utzu Eitza",15601934],["Lemech and Chanoch",15998367],["V’Harikosi",16773034],["The Power of Conviction",17149867],["Iy Vadye",18112500],["Credits",18239733]]],[1460,"20 Av 5735","2:37:16",9436000,"https://deybpcaja6zfo.cloudfront.net/4f592aa7-b2b8-430c-b795-be2362b9fa13/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4f592aa7-b2b8-430c-b795-be2362b9fa13/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--MN3lBFUA--/playlists/cwhkxhgksnrimqk7vg6r",[["Part 1",0],["Part 2",1929867],["Part 3",3836934],["Part 4",5748300],["Part 5",7733134]]],[1660,"20 Av 5741","4:04:50",14690000,"https://deybpcaja6zfo.cloudfront.net/a6ec4dc7-de0d-415a-b1c9-94351435aebc/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a6ec4dc7-de0d-415a-b1c9-94351435aebc/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--3vnRcOeC--/v1/playlists/iucgnlayktwnievf9dua",[["Part 1",0],["Part 2",3744234],["Part 3",7490034],["Part 4",12213668]]],[3663,"Farbrengen 20 Av 5742","3:50:07",13807000,"https://deybpcaja6zfo.cloudfront.net/d38e52da-a41f-4213-bab0-b5391709b4db/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/d38e52da-a41f-4213-bab0-b5391709b4db/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--v7M0WFYj--/playlists/zxuriq5xpdghwphocipz",[["Sicha 1",0],["Harninu",1919933],["Sicha 2",2398700],["We Want Moshiach Now",3114966],["Sheyibaneh Beis Hamikdash Part 1",3386266],["Sheyibaneh Beis Hamikdash Part 2",3745731],["Sicha 3",3793298],["Nyet Nyet Nikavo",4133764],["Sicha 4",4288097],["Yifrach Beyomov",4806262],["Sicha 5",5090794],["Hoaderes V'hoemuna",5862893],["Sicha 6 Part 1",6098858],["Sicha 6 Part 2",6699390],["Niggun  Rikud",9207457],["Sicha 7 Part 1",9603123],["Sicha 7 Part 2",10077156],["Reb Levik's Niggun",11762590],["Sicha 8",11973290],["V'harikosi Lochem Bracha",12716924],["Lechatchilah Ariber",12795824],["Hup Cossack",13064291],["Tzoma Lecha Nafshi",13154823],["We Want Moshiach Now",13507823]]],[1475,"21 Av 5744","2:30:10",9010000,"https://deybpcaja6zfo.cloudfront.net/dc7743d4-a1ad-4639-8605-962dcd51902d/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/dc7743d4-a1ad-4639-8605-962dcd51902d/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--a9Sdj6S4--/playlists/zdyddoiojx12uly0baes",[["Part 1",0],["Part 2",3755934],["Part 3",7512435]]],[492,"20 Av 5745-1985","3:19:30",11970000,"https://deybpcaja6zfo.cloudfront.net/a7313a96-4288-4697-9360-63f9b1c94faf/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a7313a96-4288-4697-9360-63f9b1c94faf/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721236149/Group_8978_775df686df.jpg",[["Farbrengen Intro",0],["Opened Eyes *",36967],["Yifrach",1766167],["For My Own Good?*",2488300],["Moginainu",4653333],["Summer Mission *",5201700],["Wake Up Yiden",5847700],["Reb Levik’s Nigun",6036400],["Hadran on Taanis and Moed Katan",6183300],["Nigun Simcha",7357033],["Nigun Hisvaadus",7723700],["Lessons in Ahavas Yisroel",8003667],["Charity",10274100],["Sheyiboneh",10647067],["Nyet Nyet",10736734],["Publishing the writings of Rabbi Levi Yitzchok",10777301],["Nigun Hachanah",11092301],["Nigun of Four Stanzas",11251301],["Nigun Nye Zhuritzi Chloptzi",11428468],["Nigun Lechatchila Ariber",11479235],["After Blessing",11606002],["Distribution to “Tankists”",11698735],["Credits",11884902]]],[4740,"20 Av 5746","3:03:01",10981492,"https://deybpcaja6zfo.cloudfront.net/0e94743f-cee5-4711-8140-657a37df5a5c/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/0e94743f-cee5-4711-8140-657a37df5a5c/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--M87QX91E--/playlists/hr0tewfosprlv9rpbld5",[["Sicha 1",0],["We Want Moshiach Now",2368234],["Sicha 2 Part 1",2881134],["Sicha 2 Part 2",3553201],["Chayolei Adoneinu",4986834],["Sicha 3",5428600],["We Want Moshiach Now",6760599],["Tziyon B'mishpat",6835998],["We Want Moshiach Now (Ee Vodye)",7006632],["Sicha 4 Part 1",7120898],["Sicha 4 Part 2",7272731],["To Love A Fellow Jew",8384564],["Didan Notzach",8627164],["Sicha 5",8708197],["Nigun Hachanah",9495063],["Daled Bavos",9665729],["Nye Zhuritzi Chloptzi",9865495],["Sheyibaneh Beis Hamikdash",9919028],["Sicha 6",10030194],["Nyet Nyet Nikavo",10377961],["Lechatchilah Ariber",10424428],["Uforatzta",10565428],["Bracha Achrona",10635560],["Dollars to the Mitzvah Tankists",10663725],["Ki V'simcha Teitzeiu",10890825]]]]],["Rosh Chodesh Elul",11,30,[[513,"30 Av 5742","3:19:51",11991000,"https://deybpcaja6zfo.cloudfront.net/348127b5-379c-493e-b294-f22065adcd87/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/348127b5-379c-493e-b294-f22065adcd87/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721238097/Group_897_8_a24948e7b9.jpg",[["Heads of the Month",0],["Sheyibaneh",1399533],["King in the Field",1698233],["Uv’yom Simchaschem",3988300],["Engineering Light",4178567],["Harninu Leilokim",6970467],["How a Father Acts",7265934],["Sheyibaneh",10215034],["I Am To My Beloved",10368801],["God’s Personal Mitzvah",10920734],["Lechatchila Ariber",11161567],["Avinu Malkeinu",11317500],["Nyet Nyet Nikavo",11397267],["Continuous Gatherings",11480900],["Utzu Eitza",11673233],["Ach Tzaddikim",11726533],["Tzedakah to Tankists",11791333],["Credits",11948933]]],[1477,"30 Av 5746","1:53:32",6812000,"https://deybpcaja6zfo.cloudfront.net/b69f878c-6b30-4fdb-b05c-792e93e451a5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/b69f878c-6b30-4fdb-b05c-792e93e451a5/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--ZuPXflGf--/playlists/pzt4adtkcwiuoj8odp3i",[["Part 1",0],["Part 2",1285699],["Part 3",5028832]]],[4187,"30 Av 5747","2:19:13",8353000,"https://deybpcaja6zfo.cloudfront.net/c401c336-a65a-4323-a351-542ee2b390f5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/c401c336-a65a-4323-a351-542ee2b390f5/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--TBItGKhs--/playlists/orvuk8r7zgs8ygib654j",[["Sicha 1",0],["Hinei Mah Tov",2130068],["Sicha 2",2512568],["Ub'yom Simchaschem",3652501],["Maamar K'ein Sicha",3930468],["Nigun Rikud - Nikolaev",4783235],["Sicha 3",5024501],["Yifrach Beyomov",6241034],["Sicha 4",6517134],["Nigun Hachanah",7742301],["Daled Bavos",7918735],["Nye Zhuritzi Chloptzi",8108968],["Sheyibaneh Beis Hamikdash",8160900],["Bracha Achrona",8262567],["Dollars to the Mitzvah Tankists",8294633],["Ki V'simcha Teitzeiu",8407767]]]]],["Yud Gimmel Elul",12,13,[[1492,"13 Elul 5742","2:26:45",8805000,"https://deybpcaja6zfo.cloudfront.net/e779b85c-200b-407f-b734-7852c51ed885/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/e779b85c-200b-407f-b734-7852c51ed885/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--GvJYU_JO--/playlists/d3uazw3ytokfwzr3a9bh",[["Part 1",0],["Part 2",177733],["Part 3",691499],["Part 4",4434465],["Part 5",8153465]]]]],["Chai Elul",12,18,[[4193,"Farbrengen 18 Elul 5742 - 1982","4:01:46",14506000,"https://deybpcaja6zfo.cloudfront.net/3a2fad9a-ec37-4f95-8772-b2bc6d9c16b8/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/3a2fad9a-ec37-4f95-8772-b2bc6d9c16b8/hls_264/sd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/3a2fad9a-ec37-4f95-8772-b2bc6d9c16b8/text/en.vtt","https://res.cloudinary.com/jemdev/image/upload/s--7ibajwV9--/v1/playlists/by103ddch5zyifct7fka",[["Entering",0],["Shalosh Tenuos",32935],["Avinu Malkeinu",180502],["Maamar K'ein Sicha",270835],["Harninu",988434],["Sicha 1",1490901],["Hu Elokeinu",3977068],["Sicha 2",4342467],["We Want Moshiach Now",6282334],["Sicha 3",6556734],["Ki Anu",8762334],["Sicha 4",9018600],["Sicha 5",11428166],["Reb Levik's Niggun",11526633],["Lechatchilah Ariber",11647265],["Hupp Cossack",11796730],["We Want Moshiach Now",11930262],["Sheyibaneh Beis Hamikdash",11988396],["Nyet Nyet Nikavo",12139362],["Bracha Achrona",12211194],["Sicha 6",12248027],["Sicha 7",13013961],["Dollars to the Mitzvah Tankists",13326928],["Ki V 'simcha Teitzeiu",13534895],["Credits",13544294]]],[4246,"Farbrengen 18 Elul 5746 - 1986","2:53:50",10430000,"https://deybpcaja6zfo.cloudfront.net/3950df4e-b501-416c-b765-26b2ddf09257/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/3950df4e-b501-416c-b765-26b2ddf09257/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1757026100/Group_1597880762_9625f2129b.jpg",[["Farbrengen Sponsor",0],["Sicha 1: The Two Great Luminaries",65668],["Om Ani Chomah",2600402],["Sicha 2: “With Your Whole Being”",3168835],["Aimosai",5570567],["Sicha 3: The Life of Elul",6120734],["Didan Notzach",8310133],["Sicha 4: Action Points",8719799],["Shalosh Tenuos",9326399],["Niggun Hachanah",9575431],["Daled Bavos",9731763],["Nye Zhuritzi Chloptzi",9904263],["Sheyibaneh Beis Hemikdash",9959263],["Bracha Achrona",10070963],["Dollars to the Mitzvah Tankists",10096629],["Ki V'simcha Teitzeiu",10325595],["Credits",10364528]]]]],["Erev Rosh Hashana",12,29,[[4122,"Farbrengen 28 Elul 5732 - JEM","1:52:07",6727000,"https://deybpcaja6zfo.cloudfront.net/7dee67d2-ea51-42d1-89a6-284d2459e96c/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/7dee67d2-ea51-42d1-89a6-284d2459e96c/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/v1757898452/Group_159788_0763_Medium_3d1608a4c9.jpg",[["Sicha 1",0],["Niggun Hisvaadus",479635],["Sicha 2",626635],["B'cho Hashem Chosisi",1197935],["Rostover Niggun",1832634],["Maamar",1893600],["Yemin Hashem",3347400],["Sicha 3",3584099],["Reb Levik's Niggun",4260600],["Sicha 4",4683666],["Ech Du",5374733],["Ee Vadye",5611300],["Sicha 5",5753267],["Ki V'simcha Teitzeiu",6677967]]],[514,"Erev Rosh Hashanah 5741 - 1980","2:45:53",9953000,"https://deybpcaja6zfo.cloudfront.net/20bea9f1-b027-49c4-bead-0f5730f81b21/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/20bea9f1-b027-49c4-bead-0f5730f81b21/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721225420/Group_8972_f3019299f2.jpg",[["Intro",0],["Contribution to Creation",44767],["Uforatzta",2210734],["Beyond The Sunglasses",2724534],["Vaanachnu Amcha",5159801],["Life in Egypt",5727734],["Yemin Hashem",8719301],["Utzu Eitzah",8814334],["Hosheia Es Amecha",8866734],["Ata V’chartanu",8927234],["Avinu Malkeinu",9036701],["A Three-Part Vow",9182601],["Nyet Nyet Nikavo",9700768],["Ki Besimcha",9771935],["Credits",9864635]]],[1018,"28 Elul 5742","2:54:13",10453000,"https://deybpcaja6zfo.cloudfront.net/51f82ce0-1cbd-46dd-9853-2dbd489a3969/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/51f82ce0-1cbd-46dd-9853-2dbd489a3969/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--l5i1WaVQ--/v1/playlists/t2igzxyuahypnkdimfmg",[["Part 1",0],["Part 2",1002466],["Part 3",4755000],["Part 4",8463700]]],[1020,"28 Elul 5743","2:49:24",10164000,"https://deybpcaja6zfo.cloudfront.net/a7467d61-6f5c-48e5-a7fa-d2ede0810fe4/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a7467d61-6f5c-48e5-a7fa-d2ede0810fe4/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--uHaj9avp--/v1/playlists/tqgzicvhrqinndavocpg",[["Part 1",0],["Part 2",3730700],["Part 3",7475134]]],[1481,"28 Elul 5744","2:54:05",10445000,"https://deybpcaja6zfo.cloudfront.net/27317f9d-1dcd-4dfa-9fc1-b30221d1c781/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/27317f9d-1dcd-4dfa-9fc1-b30221d1c781/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--TQg2jH6V--/playlists/blq8tmr9aliywfst5l2w",[["Part 1",0],["Part 2",3155300],["Part 3",6879567]]],[1482,"28 Elul 5745","1:37:34",5854000,"https://deybpcaja6zfo.cloudfront.net/c56a1048-bf13-4653-b698-23694d4b87d2/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/c56a1048-bf13-4653-b698-23694d4b87d2/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Maxqsb-w--/playlists/uoscgb55gujiwpufvvtp",[["Farbrengen",0]]],[1008,"28 Elul 5746","2:26:32",8792000,"https://deybpcaja6zfo.cloudfront.net/44f77ad5-d4c9-47ec-bc15-8977c5de18f2/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/44f77ad5-d4c9-47ec-bc15-8977c5de18f2/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--5reGl3MY--/playlists/qf8wepbwf9s7ouv79dnh",[["Farbrengen",0]]],[4211,"28 Elul 5747","2:23:02",8582000,"https://deybpcaja6zfo.cloudfront.net/492563f7-80c0-4033-82b0-73e8f60fa0db/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/492563f7-80c0-4033-82b0-73e8f60fa0db/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--o3sud_J3--/playlists/aw3xlldvh7myx5wknpux",[["Sicha 1",0],["Uforatzta",1466135],["Sicha 2",2079235],["Ad Mosai",4125202],["Maamar K'ein Sicha",4454235],["Didan Notzach",5384235],["Sicha 3",5602269],["Samach Tesamach",6530302],["Sicha 4",6753168],["Nigun Hachanah",7229233],["Daled Bavos",7390999],["Nye Zhuritzi Chloptzi",7566698],["Yemin Hashem",7647030],["Lechatchilah Ariber",7725995],["Sheyibaneh Beis Hamikdash",7860560],["Nyet Nyet Nikavo",7956692],["Sicha 5",8019292],["Bracha Achrona",8049624],["Dollars to the Mitzvah Tankists",8092624],["Ki V'simcha Teitzeiu",8400057]]]]],["Vov Tishrei",1,6,[[1462,"6 Tishrei 5733","2:29:41",8981000,"https://deybpcaja6zfo.cloudfront.net/442d4491-2ed9-41d4-9991-bec5c4d9daec/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/442d4491-2ed9-41d4-9991-bec5c4d9daec/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--AzHMIB5H--/playlists/cfyfhhsdqgyuzhkvbmhl",[["Part 1",0],["Part 2",3803468],["Part 3",7614403]]],[4865,"6 Tishrei 5741","3:39:01",13141861,"https://deybpcaja6zfo.cloudfront.net/159df738-7c00-4e86-911d-70a33365f703/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/159df738-7c00-4e86-911d-70a33365f703/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--MPeDtyDE--/playlists/r21yodhhknhpgbesb6cv",[["Sicha 1 Part 1",0],["Sicha 1 Part 2",3726833],["Ki Anu",3802266],["Sicha 2 Part 1",5019933],["Sicha 2 Part 2",7450600],["V'Ata Amarta",7605900],["Sicha 3 Part 1",8119233],["Sicha 3 Part 2",11174833],["V'harikosi Lochem Bracha",11442733],["Lechatchilah Ariber",11613832],["Nigun Hachanah",11750332],["Daled Bavos",11907698],["Nye Zhuritzi Chloptzi",12099031],["Sicha 4",12189564],["Nyet Nyet Nikavo",12852897],["Bracha Achrona",12903163],["Ki V'simcha Teitzeiu",12935962]]],[521,"6 Tishrei 5742","3:00:03",10803000,"https://deybpcaja6zfo.cloudfront.net/fd5ce45e-4b69-4cf4-a857-852ade8f9e53/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/fd5ce45e-4b69-4cf4-a857-852ade8f9e53/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721238469/Group_8977_43353f6071.jpg",[["Individual Teshuva",0],["Hu Elokeinu",1573967],["Group Teshuva",2123634],["Reb Levik's Niggun",3596701],["World Teshuva",3997501],["Niggun Simcha",5422568],["Tract on Repentance",5743935],["We Want Moshiach Now",8476035],["In Answer to Your Letter…",8670502],["V’harikosi Lochem Bracha",9314269],["Niggun Hachanah",9462169],["Niggun of Four Stanzas",9626202],["Nye Zhuritzi Chlopsi",9821402],["The Ten Mitzvah Campaigns",9931535],["We Want Moshiach Now",10094635],["Tzoma Lecha Nafshi",10200602],["Lechatchila Ariber",10386502],["Concluding Blessings",10511902],["Nyet Nyet Nikavo",10585302],["After-blessing",10643035],["Credits",10711068]]],[1054,"6 Tishrei 5743","3:28:08",12488000,"https://deybpcaja6zfo.cloudfront.net/4f1963fb-6a53-4967-9685-d7e54ede55ba/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4f1963fb-6a53-4967-9685-d7e54ede55ba/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--En9xcw1z--/v1/playlists/wq0yb2vyg1m79ik6uawb",[["Part 1",0],["Part 2",3726766],["Part 3",7472733],["Part 4",11228600]]],[1082,"6 Tishrei 5744","3:54:45",14085000,"https://deybpcaja6zfo.cloudfront.net/d58245e6-7d35-4fb2-a24a-e9bbaa6447b6/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/d58245e6-7d35-4fb2-a24a-e9bbaa6447b6/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--C1G4GuNw--/v1/playlists/il6lz2onkjcz66jwpkdz",[["Farbrengen",0],["Farbrengen",3589133],["Farbrengen",7339865],["Farbrengen",11089932]]],[1081,"6 Tishrei 5745 - 1984","3:04:33",11073000,"https://deybpcaja6zfo.cloudfront.net/a8fd1782-4c72-448d-a5c6-c0c80037c672/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a8fd1782-4c72-448d-a5c6-c0c80037c672/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721238469/Group_8977_43353f6071.jpg",[["Intro",0],["A Special Gathering for a Special Time",43667],["Reb Levik's Nigun",516867],["Torah and Mitzvot – The Great Unifier",938300],["Hinei Mah Tov",2052300],["Celebrating the Differences",2432400],["Ki Anu",5374467],["All Jews Are Really Refugees",5971700],["Nigun Simcha",7972500],["The Intersection of Torah and Teshuvah",8235200],["Nigun Hachana (AR)",9992700],["Daled Bavos",10159767],["Nye Zhuritzi",10357134],["Sheyibone",10415367],["Bracha Acharonah",10532200],["Dollars",10575033],["Credits",10913300]]],[1471,"6 Tishrei 5747","2:43:12",9792000,"https://deybpcaja6zfo.cloudfront.net/4e56f2e9-c987-42b5-8ba1-b0c1b9534299/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4e56f2e9-c987-42b5-8ba1-b0c1b9534299/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--4pbrI7PT--/playlists/ffynxnirk7yrhtvm5heg",[["Part 1",0],["Part 2",3748533],["Part 3",7480832]]],[1062,"6 Tishrei 5747","2:40:19",9619000,"https://deybpcaja6zfo.cloudfront.net/f1dce2c9-4317-453e-9c05-95806c92b851/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f1dce2c9-4317-453e-9c05-95806c92b851/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Lnh8Ph73--/playlists/fq303mn2zhezil0uuwvo",[["Farbrengen",0]]],[4248,"6 Tishrei 5748","2:59:14",10754000,"https://deybpcaja6zfo.cloudfront.net/73c5ad58-66c8-4b0c-9ece-515623e99f6e/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/73c5ad58-66c8-4b0c-9ece-515623e99f6e/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--N4IndRCf--/playlists/zhlybrpvjrmaueturhda",[["Opening Scenes",0],["Sicha 1",451368],["Samach Tesamach",2488202],["Sicha 2",3090635],["Ub'yom Simchaschem",4323300],["Sicha 3",4734932],["Hu Elokeinu",7192366],["Sicha 4",7796166],["Reb Levik's Nigun",8865932],["Sicha 5",9073099],["Nigun Hachanah",9699966],["Daled Bavos",9862900],["Nye Zhuritzi Chloptzi",10042566],["Lechatchilah Ariber",10097765],["Sheyibaneh Beis Hamikdash",10232565],["Bracha Achrona",10337565],["Dollars to the Mitzvah Tankists",10388765],["Ki V'simcha Teitzeiu",10608065]]],[1727,"6 Tishrei 5748","3:03:02",10982000,"https://deybpcaja6zfo.cloudfront.net/093d91c7-966a-4bd0-aded-9f1a3283df3c/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/093d91c7-966a-4bd0-aded-9f1a3283df3c/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--HqEIv013--/playlists/xwjwknun59ppzpnf3xaa",[["Farbrengen Part 1",0],["Farbrengen Part 2",3746933],["Farbrengen Part 3",7486567]]]]],["Yud Gimmel Tishrei",1,13,[[1118,"13 Tishrei 5733","0:33:39",2019000,"https://deybpcaja6zfo.cloudfront.net/69f5382a-6a6b-4c47-a33f-b05ffe3150d1/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/69f5382a-6a6b-4c47-a33f-b05ffe3150d1/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--R8frIH0w--/playlists/wnhxsz0quespujuwhkyg",[["Farbrengen",0]]],[1119,"13 Tishrei 5741 - 1980","2:21:05",8465000,"https://deybpcaja6zfo.cloudfront.net/87f4faba-5532-4520-8bb7-4e03d10cb940/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/87f4faba-5532-4520-8bb7-4e03d10cb940/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721238962/Group_8976_75c220a3b1.jpg",[["Sponsor",0],["Lechatchilah Ariber",55900],["“In the First Place, Go Over!”",319367],["Vesomachta",2432767],["What Obstacles?",3246100],["Hallelu",4923267],["Rostover Nigun",5165700],["Maamar “BaSukkos Teshvu”",5313300],["Ub’yom Simchaschem",6763567],["Onward To Redemption",7186200],["Nigun Hachanah",7840533],["Nigun of Four Stanzas",8017066],["Nye Zhuritzi Chloptzi",8075099],["Tzoma Lecha Nafshi",8133166],["Nyet, Nyet, Nikavo!",8312499],["Credits",8369266]]],[1465,"12 Tishrei 5744","2:51:48",10308000,"https://deybpcaja6zfo.cloudfront.net/f18ff07c-9b4e-42aa-a5bd-5ec2b0396517/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f18ff07c-9b4e-42aa-a5bd-5ec2b0396517/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Eet6-ntk--/playlists/hgi6klqjrp4q9fcum0qm",[["Part 1",0],["Part 2",2273300],["Part 3",6018400],["Part 4",9757632]]],[1466,"12 Tishrei 5745","2:42:08",9728000,"https://deybpcaja6zfo.cloudfront.net/9a536c59-7a99-4f7a-9e2a-97c4c63a8bbe/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/9a536c59-7a99-4f7a-9e2a-97c4c63a8bbe/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--iHcjBBBQ--/playlists/yl2omx9inmzxwq3keowm",[["Part 1",0],["Part 2",3385567],["Part 3",7109567]]],[1508,"12 Tishrei 5747","2:28:23",8903000,"https://deybpcaja6zfo.cloudfront.net/03edf4ac-551c-4752-b9f5-1bc3cb82a8ed/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/03edf4ac-551c-4752-b9f5-1bc3cb82a8ed/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--6ysaqdcZ--/v1/playlists/q4phxbd8kqgvlimyyysy",[["Farbrengen",0]]],[4253,"12 Tishrei 5748","3:00:41",10841000,"https://deybpcaja6zfo.cloudfront.net/e9ecafb5-d127-494f-80d7-2eec5c73abf7/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/e9ecafb5-d127-494f-80d7-2eec5c73abf7/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--TRre2Z2r--/playlists/snmrluqpwv6s3npdnbmt",[["Opening Scenes",0],["Sicha 1",642001],["Lechatchilah Ariber",1727901],["Maamar K'ein Sicha",2137568],["Nigun Simcha",3347735],["Sicha 2",3746602],["Samach Tesamach",4784702],["Sicha 3",5172202],["Ksiva V'chasima Tovah",6167401],["Sicha 4",6452634],["Nigun Klimovitch",7836399],["Sicha 5",8137299],["Nigun Rikud - Nikolaev",9127666],["Sicha 6",9290298],["Lechatchilah Ariber",9560497],["Nigun Hachanah",9708763],["Daled Bavos",9848863],["Nye Zhuritzi Chloptzi",10008697],["Sheyibaneh Beis Hamikdash",10065263],["Sicha 7",10192929],["Bracha Achrona",10414195],["Dollars to the Mitzvah Tankists",10456161],["Ki V'simcha Teitzeiu",10793661]]]]],["Rosh Chodesh Cheshvan",1,30,[[1464,"30 Tishrei 5743","2:36:23",9383000,"https://deybpcaja6zfo.cloudfront.net/414f1fe6-1e27-4aa4-b437-cb4a0eeda7bd/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/414f1fe6-1e27-4aa4-b437-cb4a0eeda7bd/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--dMKDxZFw--/playlists/ha1dnd8htsrjrab6ermc",[["Part 1",0],["Part 2",3741233],["Part 3",7500434]]],[1469,"30 Tishrei 5746","2:54:00",10440000,"https://deybpcaja6zfo.cloudfront.net/cc58b047-baf6-41c9-baa0-f0302017adb4/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/cc58b047-baf6-41c9-baa0-f0302017adb4/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--D6vW104t--/playlists/ipszivrtaqulhjau8vgz",[["Farbrengen",0],["After Farbrengen",8455200]]]]],["Zayin Cheshvan",2,7,[[3507,"6 Cheshvan 5746","3:01:36",10896000,"https://deybpcaja6zfo.cloudfront.net/bc5516af-57f7-448d-9b2a-62b753a7ad0f/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/bc5516af-57f7-448d-9b2a-62b753a7ad0f/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--bvDpCmPO--/playlists/hcbgat6wjcvgdgbn94tr",[["Farbrengen",0]]]]],["Chof Cheshvan",2,20,[[1467,"19 Cheshvan 5742","1:56:28",6988000,"https://deybpcaja6zfo.cloudfront.net/212a68d7-8e30-45e6-b005-792e345339d5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/212a68d7-8e30-45e6-b005-792e345339d5/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--uTIEbRAr--/playlists/psxianzmdh0dftkpgofv",[["Part 1",0],["Part 2",3742734]]],[1468,"19 Cheshvan 5744","3:30:26",12626000,"https://deybpcaja6zfo.cloudfront.net/7b83de59-7244-486d-97fe-c794a7e1b1e2/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/7b83de59-7244-486d-97fe-c794a7e1b1e2/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--qlVLg3SK--/playlists/ageynwun8ilayypop5aj",[["Part 1",0],["Part 2",2116533],["Part 3",5846932],["Part 4",9584232]]],[544,"20 Cheshvan 5745","3:21:03",12063000,"https://deybpcaja6zfo.cloudfront.net/c8dcd4ad-a1f5-4c92-9a3e-9b621872cb42/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/c8dcd4ad-a1f5-4c92-9a3e-9b621872cb42/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721255926/Group_8976_02686ee876.jpg",[["Sicha 1: Recurring Themes",0],["Nigun Shabbos V’Yom Tov",1934367],["Sicha 2: War of the House of David",2489867],["Aimosai Ka’asi Mar",4714834],["Ma'amar: The Years of Sarah",5244967],["V’yeidu Ki Atah",6243500],["Sicha 3: Jerusalem’s Mountains",6742033],["Nigun Simcha",8607966],["Sicha 4: Sealed Within Earthenware",9007999],["Nigun Simcha (Ashreinu)",9850966],["Sicha 5: Be Good to the Good",10122866],["Nigun Hachana",11321399],["Nigun Arba Bavos",11479632],["Nye Zhuritzi Chloptzi",11648432],["Sheyibaneh Beis Hamikdosh",11701165],["Credits",11964865]]],[3508,"19 Cheshvan 5746","1:04:13",3853000,"https://deybpcaja6zfo.cloudfront.net/80ba982b-f04b-4eca-aef1-87b5de0bb798/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/80ba982b-f04b-4eca-aef1-87b5de0bb798/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--T4msDnM4--/playlists/c4mg1dfywylkn1bypslf",[["Farbrengen Part 1",0]]]]],["Tes - Yud Kislev",3,9,[[545,"10 Kislev 5741","3:13:58",11638000,"https://deybpcaja6zfo.cloudfront.net/e399a178-8c48-4c2e-b754-d5ec8d27ffde/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/e399a178-8c48-4c2e-b754-d5ec8d27ffde/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721256066/Group_8976_d6feca1792.jpg",[["“He Redeemed My Soul in Peace”",0],["· Pada B’Shalom",1754433],["Outside-Inside",2288100],["· We Want Moshiach Now",3339600],["· Rostover Niggun",3761700],["Maamar “Pada B’Shalom”",3915300],["· Mitteler Rebbe’s Kapelye",5580433],["Twilight",5923233],["· V’Ata Amarta",6976266],["The Road to Peace",7277366],["· Niggun Hachana",10845199],["· Daled Bavos",11018866],["· Nye Zhuritzi Chlopzi",11199633],["· Mitteler Rebbe’s Kapelye",11254900],["· Nyet Nyet Nikavo",11477900],["Credits",11567000]]],[1145,"9 Kislev 5744","2:03:37",7417000,"https://deybpcaja6zfo.cloudfront.net/28ab3330-35fd-4552-87cd-9b6633272a5b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/28ab3330-35fd-4552-87cd-9b6633272a5b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--zw3IkleP--/playlists/ndplpbgccgv9rwsv2nnv",[["Farbrengen 9 Kislev 5744 Part #1",0],["Farbrengen 9 Kislev 5744 Part #2",3737900]]],[4319,"9 Kislev 5748","1:47:04",6424000,"https://deybpcaja6zfo.cloudfront.net/1c3164f6-a70d-447e-8997-000f946717bb/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/1c3164f6-a70d-447e-8997-000f946717bb/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--5hohhNnd--/playlists/wnfx3hcpmf3laf8kxkns",[["Sicha 1",0],["Podoh Besholom",1721768],["Sicha 2",2193434],["V'Ata Amarta",3853200],["Sicha 3",4311133],["Nigun Hachanah",5328300],["Daled Bavos",5490333],["Nye Zhuritzi Chloptzi",5679866],["Lechatchilah Ariber",5763066],["Sheyibaneh Beis Hamikdash",5895999],["Sicha 4",6015298],["Bracha Achrona",6129163],["Dollars to the Mitzvah Tankists",6150563],["Podoh Besholom",6376096]]]]],["Yud Zayin Kislev",3,17,[[4877,"17 Kislev 5741","1:06:08",3968600,"https://deybpcaja6zfo.cloudfront.net/d70ca68d-047c-4a6d-9f34-3f594b0313ba/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/d70ca68d-047c-4a6d-9f34-3f594b0313ba/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--m7prlU0Y--/playlists/moazsha4addtp3ekzqt7",[["Sicha 1",0],["Sisu V'simchu",1455700],["Sicha 2",1643633],["Sicha 3",2554066],["L'chaims and Conversations",2876433],["Sicha 4",3026833],["Nigun Hachanah",3354965],["Daled Bavos",3517899],["Nye Zhuritzi Chloptzi",3699998],["We Want Moshiach Now",3756765],["Nyet Nyet Nikavo",3807998],["Bracha Achrona",3815066],["Washing Hands",3839966],["Sicha 5",3859099],["Mincha",3931166]]]]],["Yud Tes Kislev",3,19,[[1146,"19 Kislev 5731","1:58:14",7094000,"https://deybpcaja6zfo.cloudfront.net/83dc1f9a-5474-49e1-a9fb-9d9ba2d70c7b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/83dc1f9a-5474-49e1-a9fb-9d9ba2d70c7b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--A1rAcCXI--/v1/playlists/omq7bas2i0odp6jjp54b",[["Part 1",0],["Part 2",1377301],["Part 3",1470602],["Part 4",3349568],["Part 5",5310203]]],[1153,"19 Kislev 5732","6:01:58",21718000,"https://deybpcaja6zfo.cloudfront.net/382a1e94-8878-4323-be5c-358679a9c2be/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/382a1e94-8878-4323-be5c-358679a9c2be/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--2Kb9OoXS--/v1/playlists/cudvmxnpw4lkqf0mebrl",[["Part 1",0],["Part 2",3771966],["Part 3",7537332],["Part 4",11030767],["Part 5",14851900],["Part 6",18675768]]],[1148,"19 Kislev 5733 - 1972","5:11:19",18679000,"https://deybpcaja6zfo.cloudfront.net/8d3a878d-7477-4cbe-ad84-80e21de72bd4/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8d3a878d-7477-4cbe-ad84-80e21de72bd4/hls_264/sd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8d3a878d-7477-4cbe-ad84-80e21de72bd4/text/en.vtt","https://res.cloudinary.com/jemdev/image/upload/v1721311677/Group_8976_e6654e4d1e.jpg",[["Entering",0],["Nigun Padah Beshalom",173835],["Sicha 1 - Shabbos Mode: Living an Elevated Life",635401],["Nigun Kmofes Hayisi",1594535],["Sicha 2 - One Drop of the King’s Crown Jewel",1959068],["Nigun Simcha (Ashreinu)",3001301],["Sicha 3 - Teaching is not only for Teachers",3406134],["Nigun Kol Dodi",4201234],["Sicha 4 - A Year of Shabbos",4565600],["Klimovitcher Nigun",5816765],["Ma’amar Nigun",6087397],["Ma’amar Padah Beshalom",6241031],["Nigun Becha Hashem",8195198],["Sicha 5 - Tractate Shabbos and Shevi’is. Defending Jewish Law in the Holy Land",8927830],["Nigun Hu Elokeinu",13802596],["Nigun Dubov",13943696],["Nigun Ovoi Bigvuros",14046728],["Nigun Simcha (Noda Biyehuda)",14336828],["Nigun Ech Ti Zimlak",14570160],["Sicha 6 - Creating a Shabbos World",15128726],["Nigun Yemin Hashem",15938858],["Nigun Lechatchila Ariber",16040457],["Sicha 7 - A Home Full of Torah Books",16388322],["Sicha 8 - Soviet Immigrants in the Free World",17148855],["Nigun Tzama Lecha Nafshi",17642254],["Nigun Daled Bavos",17925087],["Nigun Nye Zhuritzi",18450487],["End",18561286],["Credits",18577953]]],[672,"19 Kislev 5737 - 1976","5:14:27",18867000,"https://deybpcaja6zfo.cloudfront.net/4793941d-2332-4f90-bbbf-20c17664f980/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4793941d-2332-4f90-bbbf-20c17664f980/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/v1721311677/Group_8974_3f4ec5257b.jpg",[["Part 1",0],["Part 2",1839700],["Part 3",3745833],["Part 4",5589300],["Part 5",7459800],["Part 6",9342133],["Part 7",11264233],["Part 8",13195400],["Part 9",15067067],["Part 10",16959734]]],[1162,"19 Kislev 5741","4:57:48",17868000,"https://deybpcaja6zfo.cloudfront.net/1c816d88-80ee-48e3-9267-9369f8453161/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/1c816d88-80ee-48e3-9267-9369f8453161/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s----O51pJb--/v1/playlists/qyqt8cad2wi4dwbclido",[["TV Intro",0],["Part 1",1820100],["Part 2",3770700],["Part 3",7553133],["Part 4",11345066],["Part 5",15146032],["Part 6",17086765],["TV Ending",17633931]]],[555,"Farbrengen 19 Kislev 5742 - 1981","4:46:54",17214000,"https://deybpcaja6zfo.cloudfront.net/79f5c93a-f957-4505-811e-5157358953fb/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/79f5c93a-f957-4505-811e-5157358953fb/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721311807/Group_8978_b986599bf1.jpg",[["Intro",0],["Not the Same Old Story",38133],["Pada B'Shalom",1492800],["A Voice with No Echo",2055000],["Ro'eh Yisroel",3357867],["Learning Never Ends",3524867],["Hinei Ma Tov",5267000],["Called to Duty",5532867],["Hu Elokeinu",6151600],["Write for yourselves this Song…",6364233],["Nigun Simcha",8574233],["Architects of Peace",9238166],["Nodah B’Yehudah",12072966],["Full time occupation",12298933],["Nigun Simcha",12337366],["The Road to Peace",12635433],["We Want Moshiach Now",15077700],["Rostover Niggun",15149533],["Maamar Padah Beshalom",15293633],["Nigun Hachanah",16216166],["Nigun of Four Stanzas",16379999],["Nye Zhuritzi Chlopsi",16556132],["In Word and in Deed",16609865],["Reb Levik's Nigun",16943732],["Ki Besimcha",17091932],["Credits",17106899]]],[1163,"19 Kislev 5743","5:35:51",20151000,"https://deybpcaja6zfo.cloudfront.net/c3d10b4a-2222-485f-be3c-3e90d0a07577/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/c3d10b4a-2222-485f-be3c-3e90d0a07577/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--gNK3E3AV--/v1/playlists/zwkaytz3kcox4qeopjaf",[["Part 1",0],["Part 2",3749866],["Part 3",7502833],["Part 4",11243732],["Part 5",15000332],["Part 6",18753665]]],[564,"19 Kislev 5744 - 1983","5:03:11",18191000,"https://deybpcaja6zfo.cloudfront.net/beafc87e-a5f0-42f6-8fd8-77ec01431e42/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/beafc87e-a5f0-42f6-8fd8-77ec01431e42/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721311677/Group_8978_a95e465e39.jpg",[["Entering/Exiting",0],["The Light is Liberated *",34233],["Nigun Pada B’Shalom",2852300],["Not for Jews Only *",3502133],["Nigun Halelu Es Hashem",7144766],["Nigun Simcha",8016333],["Too Good for G-d? *",8359433],["Nigun Ani Amarti",10009166],["Talmudic Analysis",10419666],["Nigun Hisvaadus",13201066],["Nigun Simcha",13404033],["Rostover Nigun",13638933],["Maamar “Zeh HaYom”",13786100],["Nigun Chayolei Adoneinu",15099233],["Be Heard As One Voice *",15386333],["Nigun Hachanah",16193433],["Nigun of Four Stanzas",16362666],["Nye Zhuritzi Chlopsi",16547599],["Who is a Jew?",16602766],["Sheyibone Beis Hamikdash",17467366],["Nyet Nyet Nikavo",17595766],["Preparing the Chanukah Campaign *",17652866],["Nigun Simcha",18050766],["Credits",18078399]]],[1159,"19 Kislev 5745","4:10:18",15018000,"https://deybpcaja6zfo.cloudfront.net/4290785c-235a-4eb6-bff1-d82a617db2a7/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4290785c-235a-4eb6-bff1-d82a617db2a7/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--uEPM54id--/v1/playlists/fqi4skqcbdreldt5bl5o",[["Part 1",0],["Part 2",3756500],["Part 3",7511933],["Part 4",11265568]]],[1155,"19 Kislev 5746","3:28:16",12496000,"https://deybpcaja6zfo.cloudfront.net/da1393d3-19f1-4577-afd9-3c010b673b61/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/da1393d3-19f1-4577-afd9-3c010b673b61/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--PmWeqBHQ--/v1/playlists/yplylwo7fygr7n20lefs",[["Part 1",0],["Part 2",3708967],["Part 3",7431766],["Part 4",11152499]]],[1154,"Farbrengen 19 Kislev 5747","3:50:11",13811000,"https://deybpcaja6zfo.cloudfront.net/3d86e2d8-681f-4e87-a753-0552119a19fb/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/3d86e2d8-681f-4e87-a753-0552119a19fb/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--4JZTUwrm--/v1/playlists/cjz9wranwhasz9nmogla",[["Farbrengen 19 Kislev 5747",0]]],[4362,"19 Kislev 5748","3:10:41",11441000,"https://deybpcaja6zfo.cloudfront.net/03b6413c-49eb-4473-89bc-9090c31cc870/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/03b6413c-49eb-4473-89bc-9090c31cc870/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--bUaEMIam--/v1/playlists/iyhbi2s0naqapmgfkpqk",[["Maamar K'ein Sicha",0],["Ad Mosai",2817135],["Podoh Besholom",3097135],["Sicha 1",3487202],["Nigun Rikud - Nikolaev",6149169],["Sicha 2",7058768],["Zol Shoin Zein Di Geulah",7780467],["Sicha 3",8034134],["Samach Tesamach",9290700],["Sicha 4",9650432],["Nigun Hachanah",10283932],["Daled Bavos",10447265],["Nye Zhuritzi Chloptzi",10627865],["Lechatchilah Ariber",10679965],["Sheyibaneh Beis Hamikdash",10810631],["Sicha 5",10938430],["Bracha Achrona",11091463],["Dollars to the Mitzvah Tankists",11120330],["Ki V'simcha Teitzeiu",11352030]]]]],["Zos Chanukah",4,2,[[4884,"3 Teves 5741","1:48:13",6493427,"https://deybpcaja6zfo.cloudfront.net/eab02974-d35e-43c4-afe8-692109e05687/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/eab02974-d35e-43c4-afe8-692109e05687/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--EoGZIwOZ--/playlists/gnqeeo4t9vbc3uixzll6",[["Sicha 1",0],["Nigun Simcha",1261033],["Sicha 2 Part 1",1923800],["Sicha 2 Part 2",2922766],["Sicha 3",2941565],["We Want Moshiach Now",2951664],["Sicha 4 Part 1",3229631],["Sicha 4 Part 2",3743931],["Haneiros Halalu",5588198],["Nigun Hachanah",5920331],["Daled Bavos",6073996],["Nye Zhuritzi Chloptzi",6264396],["Sicha 5",6322863],["Bracha Achrona",6438630],["Ki V'simcha Teitzeiu",6452562]]],[1214,"3 Teves 5746","2:51:32",10292000,"https://deybpcaja6zfo.cloudfront.net/9f31ced3-25c2-4483-a056-2a2c467c1de7/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/9f31ced3-25c2-4483-a056-2a2c467c1de7/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--NXSDZ_sd--/v1/playlists/cbnpgms4p4xplurnctgl",[["Part 1",0],["Part 2",3651634],["Part 3",7390801]]]]],["Chof Daled Teves",4,24,[[1243,"24 Teves 5741 - 1980","3:09:09",11349000,"https://deybpcaja6zfo.cloudfront.net/8afe08bb-9234-4ebe-bb41-0756c4aba6f5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8afe08bb-9234-4ebe-bb41-0756c4aba6f5/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312035/Group_8976_6c42219a06.jpg",[["Sponsor",0],["Entering",59667],["Sicha 1: *What came first - the Jew or the Torah?",92667],["Niggun V'Elokim Malki Mikedem",1435933],["Sicha 2: *Baal Teshuva from Birth",1930533],["Niggun Kol Dodi",4210133],["Sicha 3: On the Beauty of Large Families",4610265],["Niggun Eimosai Kaosi Mar",6989432],["Sicha 4: Maimonides and the Alter Rebbe",7547697],["Niggun We Want Moshiach Now",10739297],["Niggun Hachona",10815196],["Niggun Daled Bavos",10980828],["Niggun Nye Zhuritsi Chloptsi",11191262],["Bracha Achrona",11268495],["Credits",11282028]]]]],["Rosh Chodesh Shevat",5,1,[[1263,"1 Shevat 5741","1:36:49",5809000,"https://deybpcaja6zfo.cloudfront.net/006cfa93-9637-4672-8377-1ec444c29f1b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/006cfa93-9637-4672-8377-1ec444c29f1b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--7kZixNuZ--/v1/playlists/dzeqhkvslhew3sea1ivg",[["Part 2",0],["Part 3",1943600],["Part 4",3892267],["Part 5",4907267]]]]],["Yud Shevat",5,10,[[1220,"11 Shevat 5731","5:06:04",18364000,"https://deybpcaja6zfo.cloudfront.net/6a9009f6-6a2a-42ad-b909-364e56bce144/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/6a9009f6-6a2a-42ad-b909-364e56bce144/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--lTYHGfML--/playlists/dmchsj7ty0zvwxhwe52e",[["Part 1",0],["Part 2",3701435],["Part 3",6925468],["Part 4",10733768],["Part 5",14562603]]],[687,"10 Shevat 5732 - 1972","5:18:38",19118000,"https://deybpcaja6zfo.cloudfront.net/507fc197-f7cb-41d4-a043-3cd6a1ae23f3/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/507fc197-f7cb-41d4-a043-3cd6a1ae23f3/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312244/Group_8976_9c8410942e.jpg",[["Nigun Hisvaadus",0],["Lesson of Two Rebbes",433467],["Yosisu V’Yismichu",1642500],["A Beautiful World",2065633],["Nigun Simcha",3212800],["Plant It and They Will Come",3732232],["Hu Elokeinu",4728499],["Rostover Nigun",4986832],["Maamar “Basi Legani”",5148932],["Nigun Simcha",6603965],["Protector of Her People",7205532],["Nigun Simcha",8283065],["Siyum on Talmud Tractate Midos",8731298],["Nigun Hisvaadus",10952898],["Protecting the Integrity of Our People Part 1",11343698],["Utzu Eitza",14575098],["Protecting the Integrity of Our People Part 2",15439965],["Utzu Eitza",16390698],["Fund for Torah Scholars",16509498],["Distribution of L’chaim",16597965],["V’harikosi Lochem Bracha",16867798],["Adopt a Brother",17085898],["Nigun Hachanah",17724498],["Ee Vadyedme",17896431],["Kol Sason V’Kol Simcha",17981931],["Ee Vadyedme",18076764],["The Tenth Song",18221764],["Nigun of Four Stanzas",18557764],["Nye Zhuritzi Chlopsi",18801931],["Nyet Nyet Nikavo",18985564],["Credits",19014764]]],[1273,"10 Shevat 5735 - 1975","6:34:40",23680000,"https://deybpcaja6zfo.cloudfront.net/da87dbbe-769f-4346-8567-a54b8c915242/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/da87dbbe-769f-4346-8567-a54b8c915242/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312244/Group_8978_713b0e8f7d.jpg",[["Sponsor",0],["Entering",81266],["Sicha 1: *The Tzaddik's Litmus Test",126400],["Niggun Eimasai Ka'asi Mar",998800],["Sicha 2: *Living Beyond Self",1535333],["Niggun Klimovitch",2488999],["Niggun Yifrach Beyamav",2874933],["Niggun Ashreinu",3218032],["Niggun Vayehi Bimei",3560497],["Niggun",3752297],["Niggun",4202430],["Sicha 3: *One Nation Under God",4491196],["Niggun Hakafos",7035263],["Niggun Teranenah Sefasai",7293362],["Niggun",7397362],["Niggun Simcha",7668329],["Sicha 4: Every Jew a Prince",8135661],["Niggun Simcha",9992994],["Niggun Klimovitch",10156560],["Niggun Hisvaadus",10602326],["Sicha 5: The King's Campaigns",11076725],["Niggun Om Ani Chomah",12673991],["Sicha 6: Siyum on Tractate Sanhedrin",13424624],["Niggun Hu Elokeinu",15534624],["Niggun Yosisu",16079356],["Niggun Hachana (Rostover)",16520356],["Maamar Basi L'Gani",16689323],["Niggun Niggun B'cha Hashem",18765889],["Sicha 7: 25 Years",18930688],["Niggun V'harikosi Lachem Bracha",19191621],["Niggun Didan Notzach",19590520],["Sicha 8: Never Be Intimidated",19790387],["Niggun Napoleon's March (Dollars Distribution)",21463320],["Niggun Hachanah",22850986],["Niggun Daled Bavos",23004152],["Niggun Nye Zhuritzi Chlopsi",23223985],["Sicha 9: Closing Remarks",23315818],["Niggun Uforatztah",23484617],["Bracha Achrona",23570617],["Niggun Uforatztah",23601416],["Credits",23611316]]],[4843,"10 Shevat 5740","3:46:31",13591492,"https://deybpcaja6zfo.cloudfront.net/71290e4a-6cf8-4d0e-b696-a7c94256d932/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/71290e4a-6cf8-4d0e-b696-a7c94256d932/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--bsPlTpCE--/playlists/hteitbls3huxefqhblwf",[["Ubeyom Simchaschem",0],["Didan Notzach",101666],["Chayolei Adoneinu",306198],["Sicha 1 Part 1",726098],["Sicha 1 Part 2",1640498],["Chayolei Adoneinu",1873398],["Sicha 3",1909365],["Yifrach Beyomov",2735499],["Sicha 4 Part 1",2897699],["Sicha 4 Part 2",5370366],["Nigun Simcha (Ashreinu)",6918299],["Sicha 5 Part 1",7540033],["Sicha 5 Part 2",8886600],["Rostover Nigun",9301466],["Maamar",9462532],["Hu Elokeinu",10775532],["Beinoni",11078432],["Meheiro Yishoma",11345098],["Sicha 6",11549232],["V'harikosi Lochem Bracha",12262564],["Ksiva V'chasima Tovah Part 1",12359764],["Ksiva V'chasima Tovah Part 2",12430697],["Didan Notzach",12495963],["Utzu Eitzah",12652896],["Hoshea Es Amecha",12694495],["Prazos Teshev",12735728],["Nigun Hachanah",12799394],["Daled Bavos",12961894],["Nye Zhuritzi Chloptzi",13161827],["Nyet Nyet Nikavo",13221226],["Tzoma Lecha Nafshi",13300125],["Sicha 7",13486459],["Bracha Achrona",13549659],["Ki V'simcha Teitzeiu",13585192]]],[692,"Yud Shevat 5741 - 1981","5:40:22",20422000,"https://deybpcaja6zfo.cloudfront.net/b1064435-7189-49ec-86f5-799764f10ac3/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/b1064435-7189-49ec-86f5-799764f10ac3/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312244/Group_8979_8b3d82d2b6.jpg",[["TV Broadcast Intro",0],["Entering",1671235],["A Tzaddik's Yahrzeit",1750601],["Ufaratza",3354367],["Wear a Fur Coat",4060533],["Amosai Ka’asi Mar",6930765],["In God We Trust",7422830],["Halelu Es Hashem",11355629],["Nigun Simcha",11583928],["Scope vs. Depth",11865594],["Yifrach",15233494],["Maamar Nigun",15330527],["Maamar Basi Ligani",15487127],["Prazos Teshev",17071127],["Transform Darkness",17175692],["Beinoni",19473025],["Nigun Hachana",19654791],["Daled Bavos",19829724],["Nye Zhuritzi Chlopsi",20038691],["We Want Moshiach Now",20098158],["Nyet Nyet Nikavo",20169858],["Conclusion",20204324],["Credits - Farbrengen 10 Shevat 5741",20244724]]],[436,"Yud Shevat 5742 - 1982","3:31:53",12713000,"https://deybpcaja6zfo.cloudfront.net/f7f5c939-12a1-4a6e-a76d-9446ef104988/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f7f5c939-12a1-4a6e-a76d-9446ef104988/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312244/Group_8980_f4a3214022.jpg",[["A Living Legacy",0],["Chayolei Adoneinu",1075700],["Holistic Living",1487800],["Hu Elokeinu",2844000],["Heart of the Nation",3141133],["Nigun Hakafos",4202400],["Beyond Boundaries",4732767],["Nigun Rostov",5527500],["Direct Connection",5683100],["Roeh Yisroel",7075567],["The Spoils of Egypt",7433967],["Nigun Simcha",8833967],["Plugging, Measuring and Tying",9149400],["Veharikosi Lachem Brocha",11405800],["Beinoni",11509800],["Nigun Hachanah",11694567],["Nigun of Four Stanzas",11861067],["Nye Zhuritzi Chlopsi",12048500],["Nyet Nyet Nikavo",12412533],["Reb Levik's Nigun",12458633],["We Want Moshiach Now",12528966],["Conclusion",12572133],["Credits",12623700]]],[681,"10 Shevat 5743 - 1983","1:45:11",6311000,"https://deybpcaja6zfo.cloudfront.net/74da7a68-86c1-401b-850d-ac783eb8045e/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/74da7a68-86c1-401b-850d-ac783eb8045e/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312244/Group_8981_c7c425eacf.jpg",[["Yahrzeit of a Jewish Leader",0],["Yifrach Beyomov",2433600],["America is No Different",3226500],["V’harikosi Lachem Brocha",5095433],["Nigun Hachana",5161500],["Nigun of Four Stanzas",5328267],["Nye Zhuritzy Chloptzi",5517834],["Practical Resolutions",5570634],["L’chatchila Ariber",5884134],["Reb Levik’s Nigun",6046667],["Nyet Nyet Nikavo",6131134],["Credits",6284234]]],[1221,"10 Shevat 5743","4:38:43",16723000,"https://deybpcaja6zfo.cloudfront.net/4402b5d4-8070-4883-b531-02f4cde53a26/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4402b5d4-8070-4883-b531-02f4cde53a26/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--iXkh6Kp1--/playlists/povt2caessh7j9ilemqs",[["Part 1",0],["Part 2",3739001],["Part 3",7480001],["Part 4",11223301],["Part 5",14958335]]],[1225,"10 Shevat 5746","3:36:39",12999000,"https://deybpcaja6zfo.cloudfront.net/104fefed-200c-436a-abee-2126ba1d57a9/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/104fefed-200c-436a-abee-2126ba1d57a9/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--wbEcKGph--/playlists/ggrjz2vf4walnay0bpc0",[["Part 1",0],["Part 2",3723067],["Part 3",7456967],["Part 4",11191366]]],[1472,"10 Shevat 5747","3:24:12",12252000,"https://deybpcaja6zfo.cloudfront.net/4e27958e-5798-4151-a5f2-83c67e85097d/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4e27958e-5798-4151-a5f2-83c67e85097d/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--lO28HsyS--/playlists/xvtg59jpdp5zvrekm1ad",[["Farbrengen",0]]],[1226,"10 Shevat 5747","3:34:23",12863000,"https://deybpcaja6zfo.cloudfront.net/8c737fe2-005c-476b-b07e-a0046b34e308/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8c737fe2-005c-476b-b07e-a0046b34e308/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--ujBTl6t---/playlists/dbzrlk19lupqdoebevj7",[["Part 1",0],["Part 2",3750767],["Part 3",7497633],["Part 4",11231767]]]]],["Tes Vov Shevat",5,15,[[682,"15 Shevat 5741 – 1981","2:59:08",10748000,"https://deybpcaja6zfo.cloudfront.net/cd439aa3-6a1e-409d-ab62-cee553d5598c/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/cd439aa3-6a1e-409d-ab62-cee553d5598c/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312526/15_14ae84380d.jpg",[["Celebrating Potential",0],["Ashreinu",2765767],["Addressed at Sinai",3222334],["Nigun Simcha",5076567],["Marriage Ushers",5667067],["Atah Hokeil",7570134],["“Even the Englishman”",7781334],["We Want Moshiach Now",8952867],["Billions of Pennies",9100067],["Nigun Hachanah",10096834],["Nigun of Four Stanzas",10269201],["Nye Zhuritzi Chlopsi",10453968],["Nyet Nyet Nikavo",10508435],["Ki Besimcha",10609402],["Credits",10666769]]],[1277,"14 Shevat 5744","2:55:59",10559000,"https://deybpcaja6zfo.cloudfront.net/6b102ef2-2bd9-44d9-8726-1e126310e0d6/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/6b102ef2-2bd9-44d9-8726-1e126310e0d6/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--s9UCqp_W--/playlists/fzarbpd2bwv8iafnrx78",[["Part 1",0],["Part 2",3742167],["Part 3",7499235]]],[1296,"14 Shevat 5745","2:30:39",9039000,"https://deybpcaja6zfo.cloudfront.net/274995f6-baee-4add-b9c8-00d3825d377a/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/274995f6-baee-4add-b9c8-00d3825d377a/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--LwS77Xm5--/playlists/itp9pbymgrnuub83vlqk",[["Part 1",0],["Part 2",2013766],["Part 3",5772466]]],[4404,"14 Shevat 5748","2:25:51",8751000,"https://deybpcaja6zfo.cloudfront.net/17068575-fd6f-433b-a7d4-e9f045164e1b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/17068575-fd6f-433b-a7d4-e9f045164e1b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--rS4ERllx--/v1/playlists/vjby7qob5w5tqa5n8ucc",[["Sicha 1",0],["Nigun Rikud - Nikolaev",1396568],["Sicha 2",1982834],["Nigun Hisvaadus",2789768],["Sicha 3",3092101],["Nigun L'shabbos V'yom Tov",4850667],["Sicha 4",5076900],["Chayolei Adoneinu",5906000],["Sicha 5",6269233],["Nigun Simcha (Ashreinu)",7273266],["Sicha 6",7689999],["Nigun Hachanah",7884398],["Daled Bavos",8047364],["Nye Zhuritzi Chloptzi",8227496],["Sheyibaneh Beis Hamikdash",8284696],["Bracha Achrona",8377496],["Dollars to the Mitzvah Tankists",8423695],["Ki V'simcha Teitzeiu",8604360]]]]],["Zayin Adar / Purim Katan",6,7,[[1368,"6 Adar 5745","3:00:30",10830000,"https://deybpcaja6zfo.cloudfront.net/158f2af6-562d-42c1-aba7-8c4739144f07/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/158f2af6-562d-42c1-aba7-8c4739144f07/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--HdfooHRr--/playlists/y83wh2pbjrir9uw0zke0",[["Part 1",0],["Part 2",483799],["Part 3",4200666],["Part 4",7934831]]],[1358,"Purim Katan 5746","3:00:56",10856000,"https://deybpcaja6zfo.cloudfront.net/4e0646e5-4f84-435a-b16c-ce0d9f1e9ddd/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/4e0646e5-4f84-435a-b16c-ce0d9f1e9ddd/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s---E7Vc1Lx--/playlists/e9mpqxu7rztrhxyd5qlf",[["Part 1",0],["Part 2",3751633],["Part 3",7476168]]]]],["Purim",6,14,[[705,"Purim 5732 - 1972","5:25:00",19500000,"https://deybpcaja6zfo.cloudfront.net/670e9fed-e9c1-40d2-a849-2f01b940411d/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/670e9fed-e9c1-40d2-a849-2f01b940411d/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312771/Group_8976_e72c3a3cb7.jpg",[["The Night God Broke the Rules*",0],["Yasisu V’yismichu",2543000],["“My Heart is Awake!”*",2899433],["Vayehi Bimei Achashverosh",4054000],["Come Off Your High Horse*",5032033],["Reb Levik’s Nigun",6386600],["Limited Class Sizes*",6756167],["Kol Dodi",7845434],["Rostover Nigun",8068667],["Maamar “Vekibel Hayehudim”*",8229300],["Nigun Simchah",9841933],["“Light and Joy, Gladness and Glory”*",10531600],["Ech Du",12830800],["Torah Study – the Best Birthday Gift*",13579867],["Hu Elokeinu",14674200],["Who is a Jew*",14895633],["Utzu Eitzah",16100933],["Torah Study – the Key to Successful Shlichus*",16435433],["Yasisu V’yismichu",16928233],["L’chaim Distribution",17165266],["Hupp Cossack",17411866],["The Jewish Woman and Daughter*",17733266],["Nigun Hachanah",18848566],["Nigun of Four Stanzas",19026166],["Nye Zhuritzi Chlopsi",19235933],["Nyet Nyet Nikavo",19376233],["Credits",19414200]]],[706,"Purim 5733 - 1973","4:20:50",15650000,"https://deybpcaja6zfo.cloudfront.net/d68be9df-b887-4fc7-8907-ea1c4d59cc1a/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/d68be9df-b887-4fc7-8907-ea1c4d59cc1a/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312771/Frame_8922_f26681d479.png",[["Intro",0],["Ee Vadyedmi",20400],["Ech Ti Zimlak",312867],["* “Out of the Mouths of Children”",1164400],["K’mofes Hayisi",1733567],["Purim – A Celebration of Exile?",2099600],["Niggun Hisvaadus",3920967],["* All That You Can Be",5152967],["Avo Bigvuros",6245067],["*A Jew is a Jew",7153767],["Niggun Simcha",8837667],["* Why Not “Book of Mordechai”?",9198534],["Niggun Hisvaadus",10059134],["Rostover Niggun",10257167],["Maamar “Ish Yehudi Haya B’Shushan Habirah\"",10421800],["Visomachta B’chagecha",11999633],["Atem Shalom",12522200],["Purim at the Front",12762067],["Napoleon’s March",12983800],["Purim Appeal",13513533],["V’harikosi Lachem Brocha",13659800],["The Inner Meaning of Shushan Purim",14006800],["Niggun Hachanah",14474067],["Niggun of Four Stanzas",14646600],["Nye Zhuritzi Chlopsi",14976933],["Hupp Cossack",15184633],["After-blessing",15459633],["Tzomo Lecha Nafshi",15488433],["Ki B’Simcha Teitzeiu",15527700],["Credits",15614700]]],[1362,"Purim 5740","4:21:58",15718000,"https://deybpcaja6zfo.cloudfront.net/33ca0cd7-3b46-468e-a9fa-28e514f7deb4/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/33ca0cd7-3b46-468e-a9fa-28e514f7deb4/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--kDe4vsY0--/playlists/nhkuxf27uiwghjc4n7ez",[["Part 1",0],["Part 2",1369067],["Part 3",2728767],["Part 4",4097200],["Part 5",5462968],["Part 6",6832068],["Part 7",8179333],["Part 8",9533299],["Part 9",10899299],["Part 10",12267265],["Part 11",13631331],["Part 12",14998564]]],[1363,"Purim 5742","4:21:49",15709000,"https://deybpcaja6zfo.cloudfront.net/f74c859e-b6e8-4912-84d2-c53712a5d513/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f74c859e-b6e8-4912-84d2-c53712a5d513/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--c1eIPxey--/playlists/hqve6xylixpfobktwljy",[["Part 1",0],["Part 2",3735467],["Part 3",7469734],["Part 4",11212901],["Part 5",14971502]]],[1364,"Purim 5743","3:40:53",13253000,"https://deybpcaja6zfo.cloudfront.net/e096a6b2-90b0-4287-8c2c-46901b0e2331/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/e096a6b2-90b0-4287-8c2c-46901b0e2331/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--yjDumKfG--/v1/playlists/yezidrfdo0idkgfatafb",[["Part 1",0],["Part 2",3740933],["Part 3",7463232],["Part 4",11193499]]],[1359,"Purim 5745","3:32:28",12748000,"https://deybpcaja6zfo.cloudfront.net/c2456c91-a23e-49fd-8604-0f2bb39ee33b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/c2456c91-a23e-49fd-8604-0f2bb39ee33b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--6fTHTy44--/v1/playlists/n2bppfnfnxntwjw0omla",[["Part 1",0],["Part 2",2012200],["Part 3",5741366],["Part 4",9306765]]],[1367,"Purim 5746","3:59:59",14399000,"https://deybpcaja6zfo.cloudfront.net/fcc1ae81-2580-4aeb-ba64-5519d565e06d/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/fcc1ae81-2580-4aeb-ba64-5519d565e06d/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--onCaXqF7--/playlists/i4joev0rn5pkik1yatfw",[["Part 1",0],["Part 2",3730833],["Part 3",7467367],["Part 4",11210301]]],[707,"Purim, 5747 – 1987","1:31:31",5491000,"https://deybpcaja6zfo.cloudfront.net/b1d58147-c551-4950-93ed-cbfe474dc5a7/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/b1d58147-c551-4950-93ed-cbfe474dc5a7/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721312771/Frame_8923_7a449cd330.png",[["Intro",0],["Moshiach in Our Time",36000],["Nigun Ad Mosai",2584100],["Unprecedented Strife, Unprecedented Generosity",2864900],["Nigun of Four Stanzas",4675967],["Nigun Nye Zhuritsi Chloptzi",4880667],["Nigun Sheyiboneh",4920467],["From Purim to Passover",5027367],["Dollars to the Mitzvah Tankists",5273234],["Credits",5457067]]],[1360,"Purim 5747","3:36:14",12974000,"https://deybpcaja6zfo.cloudfront.net/abdb7fe8-88f8-4b25-b217-1dfe83e2a867/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/abdb7fe8-88f8-4b25-b217-1dfe83e2a867/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--xUKqC_Og--/playlists/fi00udwpeocumqnnfuoz",[["Farbrengen Purim 5747",0]]]]],["Yud Alef Nissan",7,11,[[715,"11 Nissan 5732 - 1972","4:18:45",15525000,"https://deybpcaja6zfo.cloudfront.net/caad131e-efb1-45d7-9f8e-c6fa65496e2e/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/caad131e-efb1-45d7-9f8e-c6fa65496e2e/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721313325/Group_8976_aebb62836e.jpg",[["* Unity – Vessel for Blessing",0],["Niggun K’mofes Hayisi",526267],["* Born to Toil",936734],["Niggun B’choh Hashem",2406267],["* Man becoming Creator",2925599],["Niggun Hu Elokeinu",4162866],["Defining Toil, Part One",4791566],["Niggun Shamil",6602566],["Defining Toil, Part Two",6966933],["Niggun V’hi She’omdo",8677866],["Maamar Niggun",8924266],["Maamar – “B’yom Ashtei Asor Yom”",9084066],["Niggun B’choh Hashem",11135733],["* 70 Years – 71 Institutions",12084733],["Niggun Simcha",12893033],["Siyum on Tractate Pesachim",13373933],["Credits",15455366]]],[80,"11 Nissan 5733 - 1973","4:18:11",15491000,"https://deybpcaja6zfo.cloudfront.net/08270b31-5301-4356-8120-7498c7cbe4a2/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/08270b31-5301-4356-8120-7498c7cbe4a2/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721313325/Group_8977_c8fe5ecc83.jpg",[["Intro",0],["Barren Trees Will Grow Fruit",86500],["Yifrach Biyamav Tzaddik",1134800],["The Good Homemaker",1865433],["Yifrach Biyamav Tzaddik",4037666],["Living the Exodus",4791399],["Prazos Teshev Yerushalayim",5801999],["Two Stages of Moshiach",6065132],["Vehi She’amdah",8388932],["One Fleeting Moment",8539999],["Al Achas",9939199],["Make It Your Own",10253199],["Ech Du",12035299],["Nodah B’Yehudah",12650699],["Individual Attention",13063099],["Maamar Ki Yishalcha",13469999],["Yifrach Biyamav Tzaddik",14482532],["Never a Moment’s Rest",15119499],["Ufaratzta",15348666],["Credits",15395766]]],[4016,"11 Nissan 5737","4:58:48",17928000,"https://deybpcaja6zfo.cloudfront.net/a52bf346-715b-4a0f-af6c-8a284fb3970b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/a52bf346-715b-4a0f-af6c-8a284fb3970b/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1743650258/Nissan_5737_Thumbnail_Banner_cf8a6c8f44.png",[["Entering Farbrengen",0],["Sicha 1: Gratitude and the Power of the Individual",51201],["Niggun Nodah B'Yehudah",1447301],["Sicha 2: Individual vs. Community in Torah and Society",2199701],["Niggun Aimosai",2948800],["Niggun K'siva V'chasima Tova",3191332],["Niggun Ve'hi Sh'eamdah",3708565],["Niggun Al Achas",3903532],["Niggun Mimitzrayim",4115565],["Niggun Yifrach B'yamav",4290031],["Sicha 3: America Is No Different",4653296],["Niggun Al Achas",5901729],["Niggun Simcha",6146063],["Niggun Hoaderes V'hoemuna",6703730],["Niggun Ki Elokim",7316563],["Niggun Ashreinu - Becho Hashem",7545429],["Niggun V'Chol Karnei",7895061],["Niggun Ech Ti Zimlak",8154161],["Sicha 4: The Seder Must Remain a Time of Joy",8792927],["Niggun Vesamachta",11989326],["Niggun Zol Shoin Zein Di Geulah",12375425],["Niggun Rikud",12562925],["Sicha 5: Ahavas Yisrael and Expansive Giving",13001391],["Niggun Ashreinu",14220891],["Niggun Hachana (Rostover)",14386624],["Maamar Ve'Kacha",14547857],["Niggun Nodah B'Yehudah",15985624],["Sicha 6: Freedom, Even in Exile",16208190],["Niggun Lechatchilah Ariber",17231889],["Niggun Nye Zhuritzi",17371921],["Sicha 7: Empowering Children, Giving with Joy",17475087],["Bracha Achrona",17716687],["Niggun Prazos Teishev",17738187],["Niggun Ki V'simcha Teitzeiu",17781486],["Niggun Al Achas",17802886],["Credits",17862752]]],[4851,"11 Nissan 5740 - 1980","3:44:32",13472457,"https://deybpcaja6zfo.cloudfront.net/b512c4bf-f7f2-40a3-8cad-294c8ad9059b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/b512c4bf-f7f2-40a3-8cad-294c8ad9059b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--zvfbBY4J--/playlists/xhe6jokktcjbiow0r9sn",[["Sicha 1",0],["Va'anachnu Amcha",1249000],["Sicha 2 Part 1",1971233],["Sicha 2 Part 2",3212800],["Al Achas",3792600],["Sicha 3",4180299],["Ribono Shel Olam",5760332],["Sicha 4 Part 1",6165165],["Sicha 4 Part 2",6588764],["Mimitzrayim",8984130],["Rostover Niggun",9206996],["Maamar Part 1",9361296],["Maamar Part 2",10040763],["Vehi Sheomdo",10687496],["Sicha 5",11009562],["Teraneno Sefosai",12063295],["Sicha 6",12397728],["Nigun Hachanah",12922260],["Daled Bavos",13099159],["Nye Zhuritzi Chloptzi",13314125],["Tzomah Lecha Nafshi",13373524]]],[713,"11 Nissan 5741 - 1981","4:18:57",15537000,"https://deybpcaja6zfo.cloudfront.net/2a7a04c7-a53c-4189-a7ce-784186310b68/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/2a7a04c7-a53c-4189-a7ce-784186310b68/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721313325/Group_8979_115b3f31b3.jpg",[["Reciprocal Blessing",0],["Avoi B’Gevuros",830367],["Give this Country a Prayer",1288167],["Roeh Yisrael",3790234],["To Be American",4432501],["V’hi Sheomda",5774601],["America’s Mandate",6062701],["R’ Levik’s Nigun",7570901],["Rostover Nigun",7598234],["Individual Exodus",7749567],["Mimitzrayim",9318567],["Important Reminders",9665867],["R’ Levik’s Nigun",10537100],["The Children’s Torah",10775067],["We Want Moshiach Now",11976967],["“Fats and Blood”",12056834],["Nigun Hachanah",12859701],["Nigun of the Four Stanzas",13035068],["Nye Zhuritzy Chloptzy",13229868],["Tzamah Lecha Nafshi",13283901],["Mimitzrayim",13555968],["For All Jewish Children",13598535],["Ki Veshimcha",13658268],["Credits",13682301],["Bonus",13921934]]],[714,"11 Nissan 5742 - 1982","5:38:50",20330000,"https://deybpcaja6zfo.cloudfront.net/78c38212-b5dd-4eaa-8dee-bac4690d9ee0/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/78c38212-b5dd-4eaa-8dee-bac4690d9ee0/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721313325/Group_8980_facca2cec1.jpg",[["To be Human is to be a Light",0],["Harninu",1375133],["Presidential Blessings",1887000],["Niggun “Halelu”",3546633],["Eighty is Too Early to Retire!",4317666],["Napoleon’s March",6359199],["Come One, Come All",6713032],["Chayolei",8342265],["Compounded Interest",8758432],["Ovo Bigvuros",10881465],["Love for No Reason at All",11319465],["Yifrach",13477732],["“The Knowledge of God will Cover the Earth”",13845999],["Rostover Niggun",16003666],["Maamar “Kimei Tzeitzcha”",16161899],["Mimitzrayim",17312966],["Remembering the Exodus Daily\n– A 614th Commandment?",17404233],["Tanya Distribution",18586033],["Niggun Hachanah",19145633],["Niggun of Four Stanzas",19313966],["Nye Zhuritzi Chlopsi",19523899],["After-blessing",19552932],["Tanya for Women",19574632],["Distribution of Tanyas",19804099],["Credits",20204266]]],[730,"11 Nissan 5743 – 1983","4:08:36",14916000,"https://deybpcaja6zfo.cloudfront.net/f04dade4-19a8-4167-b07f-4ffd0b21c8c4/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/f04dade4-19a8-4167-b07f-4ffd0b21c8c4/hls_264/sd/master.m3u8","embedded","https://res.cloudinary.com/jemdev/image/upload/v1721313325/Group_8981_8fda5bb6ee.jpg",[["Entering",0],["G-d Almighty Comes First",46033],["Ani Amarti",1729566],["Prayers on a Yacht",2288066],["Halelu Es Hashem",4863799],["New Political Winds",5226932],["We Want Moshiach Now",6686965],["Zol Shoin Zein Di Geulah",7048665],["A Fresh Start",7173098],["V’hi She’amdah",8480965],["Niggun Rostov",8549465],["Maamar Kimei Tzeischa",8688532],["Mimitzrayim",10219032],["Separate or the Same?",10450865],["Niggun Simcha",12551365],["All Who Are Needy",12790832],["Niggun Hachana",13736532],["Daled Bavos",13902132],["Nye Zhuritzi",14089532],["Circumventing the Issue",14140999],["Sheyibaneh",14181399],["Beracha Achrona",14310732],["The Point is Charity",14349899],["Credits",14832699]]],[1381,"10 Nissan 5744","4:28:12",16092000,"https://deybpcaja6zfo.cloudfront.net/9ac199f6-1f6f-430f-bafe-f2c03ed9887b/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/9ac199f6-1f6f-430f-bafe-f2c03ed9887b/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--6UnT7Hb5--/playlists/eejj9rditenu5moekkvp",[["Part 1",0],["Part 2",3779500],["Part 3",7526433],["Part 4",11259867],["Part 5",15011400]]],[1382,"10 Nissan 5745","4:09:54",14994000,"https://deybpcaja6zfo.cloudfront.net/eb2dacec-4eb8-4abf-947d-f28070d5d0ee/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/eb2dacec-4eb8-4abf-947d-f28070d5d0ee/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Jf0frtwE--/v1/playlists/hmqkvcwewic2nu6qifvm",[["Part 1",0],["Part 2",3760500],["Part 3",7517700],["Part 4",11269367]]]]],["Yud Gimmel Nissan",7,13,[[1393,"12 Nissan 5742","2:02:47",7367000,"https://deybpcaja6zfo.cloudfront.net/32d95130-03c2-4097-b9b5-146d2b706518/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/32d95130-03c2-4097-b9b5-146d2b706518/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Jsmpu_IY--/playlists/zptxrjwgqvqmdlbqpmop",[["Part 1",0],["Part 2",3737366]]],[1369,"12 Nissan 5745","3:33:13",12793000,"https://deybpcaja6zfo.cloudfront.net/8bb64805-d251-4400-960e-35010d3dc590/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/8bb64805-d251-4400-960e-35010d3dc590/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--uSj64Ud---/playlists/fswxa5f8w52l9vdkn6og",[["Part 1",0],["Part 2",157034],["Part 3",3890734],["Part 4",7620668],["Part 5",11376436]]],[1394,"12 Nissan 5747","2:47:26",10046000,"https://deybpcaja6zfo.cloudfront.net/39d992fd-2a43-47ac-837a-c37dba2fb142/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/39d992fd-2a43-47ac-837a-c37dba2fb142/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--S8OqB_NR--/playlists/k6lns8qogxkumbcyvrgt",[["Farbrengen 12 Nissan 5747",0]]]]],["Pesach Sheini",8,14,[[4069,"Farbrengen Pesach Sheini 5743","3:14:08",11648000,"https://deybpcaja6zfo.cloudfront.net/ef04a271-8689-4f54-9c9a-3930ab6b3000/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/ef04a271-8689-4f54-9c9a-3930ab6b3000/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/v1747406299/Frame_90853_f4be64e59b.jpg",[["Sicha 1",0],["Lechatchilah Ariber",2323500],["Sicha 2",2720000],["Hinei Mah Tov",6271432],["Sicha 3",6458697],["Napoleon's March",7994329],["Sicha 4",8320963],["Lechatchilah Ariber",10290330],["Uforatzta",10464297],["Nigun Hachanah",10558764],["Daled Bavos",10704597],["Nye Zhuritzi Chloptzi",10874262],["Sicha 5",10950095],["Sheyibaneh Beis Hamikdash",11487695],["Bracha Achrona",11611162],["Ki V’simcha Teitzeiu",11639594]]],[1453,"14 Iyar 5744","2:45:26",9926000,"https://deybpcaja6zfo.cloudfront.net/db7ec4c9-5ab8-4aba-a545-ccd8c00025ca/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/db7ec4c9-5ab8-4aba-a545-ccd8c00025ca/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--ToWfRNwj--/playlists/ro5lzd1gyaszmkidzkja",[["Part 1",0],["Part 2",2430167],["Part 3",6179667],["After Farbrengen",9694967]]],[1495,"13 Iyar 5747","1:35:00",5700000,"https://deybpcaja6zfo.cloudfront.net/70fcea0f-6f4d-44a2-900a-0a3bded028a3/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/70fcea0f-6f4d-44a2-900a-0a3bded028a3/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--k_kfmmy_--/playlists/aydbvdwbj94wz1vce7zy",[["Farbrengen",0]]]]],["Lag Ba'Omer",8,18,[[3047,"18 Iyar 5745","2:41:36",9696000,"https://deybpcaja6zfo.cloudfront.net/9d03def7-da19-4529-b669-593d430600f5/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/9d03def7-da19-4529-b669-593d430600f5/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--66iCeRbA--/playlists/awcugezjplbtviufhiqk",[["Farbrengen Part 1",0],["Farbrengen Part 2",3096700],["Farbrengen Part 3",6843599],["Farbrengen Part 4",7234600]]],[1527,"18 Iyar 5746","3:53:08",13988000,"https://deybpcaja6zfo.cloudfront.net/9b8ed524-cc15-46fe-8426-fc0e261216b3/hls_264/hd/master.m3u8","https://deybpcaja6zfo.cloudfront.net/9b8ed524-cc15-46fe-8426-fc0e261216b3/hls_264/sd/master.m3u8",null,"https://res.cloudinary.com/jemdev/image/upload/s--Hw8ksIo5--/v1/playlists/pxzwnem85pzlmxi8n4hc",[["Farbrengen",0]]]]]];
+      // Recording fields: [id, title, durationText, durationMs, hdUrl, sdUrl, subs, thumbUrl, chapters[[name, startMs]]]
+      // Section fields:   [title, hebrewMonthCivil, hebrewDay, recordings]
+
+      var RECS = {};
+      CATALOG.forEach(function (sec) {
+        sec[3].forEach(function (r) {
+          RECS[r[0]] = {
+            id: r[0], title: r[1], dur: r[2], durMs: r[3],
+            hd: r[4], sd: r[5], subs: r[6], thumbUrl: r[7],
+            chapters: r[8], section: sec[0]
+          };
+        });
+      });
+
+      /* ----- order sections like the TV app: upcoming Hebrew date first ----- */
+      function hebDate(offsetDays) {
+        try {
+          var d = new Date(Date.now() + offsetDays * 86400000);
+          var parts = new Intl.DateTimeFormat("en-u-ca-hebrew", { day: "numeric", month: "long", year: "numeric" }).formatToParts(d);
+          var o = {};
+          parts.forEach(function (p) { o[p.type] = p.value; });
+          var day = parseInt(o.day, 10), year = parseInt(o.year, 10);
+          /* Intl reports the Hebrew month as a name ("Kislev", "Adar II"),
+             even with month:"numeric", so map the name to its month number
+             (Tishri = 1 .. Elul = 12, or 13 in a leap year). */
+          var base = {
+            "Tishri": 1, "Tishrei": 1, "Heshvan": 2, "Cheshvan": 2,
+            "Kislev": 3, "Tevet": 4, "Teves": 4, "Shevat": 5, "Shvat": 5,
+            "Adar": 6, "Adar I": 6, "Adar II": 7,
+            "Nisan": 7, "Nissan": 7, "Iyar": 8, "Iyyar": 8, "Sivan": 9,
+            "Tammuz": 10, "Tamuz": 10, "Av": 11, "Elul": 12
+          };
+          var month = base[o.month];
+          if (month == null || isNaN(day) || isNaN(year)) return null;
+          if (hebLeap(year) && month >= 7 && o.month !== "Adar II") month += 1;
+          if (hebLeap(year) && o.month === "Adar") month = 7;
+          return { month: month, day: day, year: year };
+        } catch (e) { return null; }
+      }
+      function hebLeap(year) { return ((7 * year + 1) % 19) < 7; }
+      function civilToIcu(civil, leap) {
+        if (!leap) return civil;
+        if (civil === 6) return 7; /* Adar -> Adar II */
+        if (civil > 6) return civil + 1;
+        return civil;
+      }
+      function rotateSections(sections) {
+        var today = hebDate(0);
+        if (!today) return sections;
+        var anchor = hebDate(-5) || today; /* a date stays on top 5 days after it passes */
+        var sorted = sections.slice().sort(function (a, b) { return (a[1] - b[1]) || (a[2] - b[2]); });
+        var leap = hebLeap(today.year);
+        var rotateAt = -1;
+        for (var i = 0; i < sorted.length; i++) {
+          var s = sorted[i], after;
+          if (anchor.year !== today.year) {
+            after = s[1] === 12 && s[2] >= anchor.day;
+          } else {
+            var sm = civilToIcu(s[1], leap);
+            after = sm > anchor.month || (sm === anchor.month && s[2] >= anchor.day);
+          }
+          if (after) { rotateAt = i; break; }
+        }
+        if (rotateAt <= 0) return sorted;
+        return sorted.slice(rotateAt).concat(sorted.slice(0, rotateAt));
+      }
+
+      /* ----- render the list ----- */
+      var listEl = document.getElementById("list");
+      var rowById = {};
+      rotateSections(CATALOG).forEach(function (sec) {
+        var h = document.createElement("div");
+        h.className = "section-title";
+        h.appendChild(document.createTextNode(sec[0]));
+        var c = document.createElement("span");
+        c.className = "count";
+        c.textContent = sec[3].length + (sec[3].length === 1 ? " farbrengen" : " farbrengens");
+        h.appendChild(c);
+        listEl.appendChild(h);
+        sec[3].forEach(function (r) {
+          var rec = RECS[r[0]];
+          var btn = document.createElement("button");
+          btn.className = "row";
+          btn.setAttribute("aria-label", "Play " + rec.title);
+          var img = document.createElement("img");
+          img.className = "thumb";
+          img.src = "assets/thumbs/" + rec.id + ".jpg";
+          img.alt = "";
+          img.loading = "lazy";
+          btn.appendChild(img);
+          var txt = document.createElement("div");
+          txt.className = "txt";
+          var t = document.createElement("div");
+          t.className = "t";
+          t.textContent = rec.title;
+          var m = document.createElement("div");
+          m.className = "m";
+          var d = document.createElement("span");
+          d.textContent = rec.dur;
+          m.appendChild(d);
+          if (rec.chapters.length > 1) {
+            var chs = document.createElement("span");
+            chs.textContent = rec.chapters.length + " chapters";
+            m.appendChild(chs);
+          }
+          var now = document.createElement("span");
+          now.className = "nowtag";
+          now.textContent = "Now playing";
+          m.appendChild(now);
+          txt.appendChild(t);
+          txt.appendChild(m);
+          btn.appendChild(txt);
+          var dot = document.createElement("span");
+          dot.className = "playdot";
+          dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+          btn.appendChild(dot);
+          btn.addEventListener("click", function () { playRecording(rec); });
+          listEl.appendChild(btn);
+          rowById[rec.id] = btn;
+        });
+      });
+
+      /* ----- helpers ----- */
+      function $(id) { return document.getElementById(id); }
+      function fmt(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+        if (h > 0) return h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.hidden = true; }, 4200);
+      }
+
+      /* ----- player state ----- */
+      var video = $("localVideo");
+      var mode = null;            /* 'cast' | 'local' */
+      var current = null;         /* recording being played */
+      var ccOn = false;
+      var triedSd = false;
+      var seeking = false;
+
+      function showBar() {
+        $("playerBar").hidden = false;
+        document.body.classList.add("bar-open");
+        $("pbThumb").src = "assets/thumbs/" + current.id + ".jpg";
+        $("pbTitle").textContent = current.title;
+        updateSub();
+        Object.keys(rowById).forEach(function (k) { rowById[k].classList.remove("playing"); });
+        if (rowById[current.id]) rowById[current.id].classList.add("playing");
+        updateCcBtn();
+      }
+      function hideBar() {
+        $("playerBar").hidden = true;
+        document.body.classList.remove("bar-open");
+        Object.keys(rowById).forEach(function (k) { rowById[k].classList.remove("playing"); });
+      }
+      function updateSub() {
+        if (!current) return;
+        var idx = chapterIndexAt(getTime());
+        var chName = current.chapters.length > 1 && idx >= 0 ? current.chapters[idx][0] : "";
+        var where = mode === "cast" ? "On the TV" : "On this phone";
+        $("pbSub").textContent = chName ? where + " \u00B7 " + chName : where + " \u00B7 " + current.section;
+      }
+      function chapterIndexAt(tSec) {
+        if (!current || !current.chapters.length) return -1;
+        var t = tSec * 1000, idx = 0;
+        for (var i = 0; i < current.chapters.length; i++) {
+          if (current.chapters[i][1] <= t + 250) idx = i; else break;
+        }
+        return idx;
+      }
+
+      /* ----- unified transport ----- */
+      function getTime() {
+        if (mode === "cast" && remotePlayer) return remotePlayer.currentTime || 0;
+        if (mode === "local") return video.currentTime || 0;
+        return 0;
+      }
+      function getDuration() {
+        if (mode === "cast" && remotePlayer && remotePlayer.duration) return remotePlayer.duration;
+        if (mode === "local" && video.duration) return video.duration;
+        return current ? current.durMs / 1000 : 0;
+      }
+      function isPlaying() {
+        if (mode === "cast" && remotePlayer) return !!remotePlayer.isPlaying;
+        if (mode === "local") return !video.paused && !video.ended;
+        return false;
+      }
+      function seekTo(t) {
+        t = Math.min(Math.max(0, t), Math.max(0, getDuration() - 1));
+        if (mode === "cast" && remotePlayer && remoteController) {
+          remotePlayer.currentTime = t;
+          remoteController.seek();
+        } else if (mode === "local") {
+          try { video.currentTime = t; } catch (e) {}
+        }
+        refreshBar();
+      }
+      function togglePlay() {
+        if (mode === "cast" && remoteController) remoteController.playOrPause();
+        else if (mode === "local") { if (video.paused) video.play(); else video.pause(); }
+        setTimeout(refreshBar, 60);
+      }
+      function refreshBar() {
+        if (!current) return;
+        var dur = getDuration(), t = getTime();
+        $("tCur").textContent = fmt(t);
+        $("tDur").textContent = fmt(dur);
+        if (!seeking) {
+          var slider = $("seek");
+          slider.max = Math.max(1, Math.floor(dur));
+          slider.value = Math.floor(t);
+        }
+        var playing = isPlaying();
+        $("icoPlay").style.display = playing ? "none" : "";
+        $("icoPause").style.display = playing ? "" : "none";
+        updateSub();
+      }
+      setInterval(function () { if (current && !$("playerBar").hidden) refreshBar(); }, 500);
+      video.addEventListener("timeupdate", refreshBar);
+      video.addEventListener("play", refreshBar);
+      video.addEventListener("pause", refreshBar);
+      video.addEventListener("loadedmetadata", refreshBar);
+      video.addEventListener("ended", refreshBar);
+
+      $("seek").addEventListener("input", function () {
+        seeking = true;
+        $("tCur").textContent = fmt(parseFloat(this.value));
+      });
+      $("seek").addEventListener("change", function () {
+        seeking = false;
+        seekTo(parseFloat(this.value));
+      });
+      $("btnPlay").addEventListener("click", togglePlay);
+      $("btnBack").addEventListener("click", function () { seekTo(getTime() - 10); });
+      $("btnFwd").addEventListener("click", function () { seekTo(getTime() + 10); });
+      $("btnPrevCh").addEventListener("click", function () {
+        if (!current || current.chapters.length < 2) return;
+        var t = getTime(), idx = chapterIndexAt(t);
+        if (idx > 0 && t * 1000 - current.chapters[idx][1] <= 3000) idx = idx - 1;
+        seekTo(current.chapters[Math.max(0, idx)][1] / 1000);
+      });
+      $("btnNextCh").addEventListener("click", function () {
+        if (!current || current.chapters.length < 2) return;
+        var idx = chapterIndexAt(getTime());
+        if (idx >= 0 && idx < current.chapters.length - 1) seekTo(current.chapters[idx + 1][1] / 1000);
+      });
+      $("pbStop").addEventListener("click", stopPlayback);
+
+      function stopPlayback() {
+        if (mode === "cast" && remoteController) { try { remoteController.stop(); } catch (e) {} }
+        if (mode === "local") { video.pause(); video.removeAttribute("src"); video.load(); }
+        $("localWrap").hidden = true;
+        current = null; mode = null; ccOn = false;
+        hideBar();
+        setStatus();
+      }
+
+      /* ----- chapters sheet ----- */
+      $("btnChapters").addEventListener("click", function () {
+        if (!current) return;
+        if (current.chapters.length < 2) { toast("This farbrengen has no chapters."); return; }
+        $("sheetSub").textContent = current.title;
+        var list = $("sheetList");
+        list.innerHTML = "";
+        var cur = chapterIndexAt(getTime());
+        current.chapters.forEach(function (ch, i) {
+          var row = document.createElement("button");
+          row.className = "ch-row" + (i === cur ? " cur" : "");
+          var n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+          var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = ch[0];
+          var st = document.createElement("span"); st.className = "st"; st.textContent = fmt(ch[1] / 1000);
+          row.appendChild(n); row.appendChild(nm); row.appendChild(st);
+          row.addEventListener("click", function () {
+            seekTo(ch[1] / 1000);
+            if (!isPlaying()) togglePlay();
+            $("sheetWrap").hidden = true;
+          });
+          list.appendChild(row);
+        });
+        $("sheetWrap").hidden = false;
+        var curEl = list.querySelector(".ch-row.cur");
+        if (curEl) curEl.scrollIntoView({ block: "center" });
+      });
+      $("sheetDim").addEventListener("click", function () { $("sheetWrap").hidden = true; });
+
+      /* ----- subtitles (off by default) ----- */
+      function updateCcBtn() { $("btnCc").classList.toggle("on", ccOn); }
+      $("btnCc").addEventListener("click", function () {
+        if (!current) return;
+        if (!current.subs) { toast("This farbrengen has no subtitles."); return; }
+        if (mode === "cast") {
+          try {
+            var session = cast.framework.CastContext.getInstance().getCurrentSession();
+            var ms = session && session.getMediaSession();
+            var tracks = ms && ms.media && ms.media.tracks ? ms.media.tracks.filter(function (tr) { return tr.type === chrome.cast.media.TrackType.TEXT; }) : [];
+            if (!ms || !tracks.length) { toast("Subtitles are not ready yet. Try again in a moment."); return; }
+            var active = (ms.activeTrackIds || []).slice();
+            var textIds = tracks.map(function (tr) { return tr.trackId; });
+            var anyOn = textIds.some(function (id) { return active.indexOf(id) >= 0; });
+            var next = anyOn ? active.filter(function (id) { return textIds.indexOf(id) < 0; }) : active.concat([textIds[0]]);
+            ms.editTracksInfo(new chrome.cast.media.EditTracksInfo(next), function () {
+              ccOn = !anyOn; updateCcBtn();
+            }, function () { toast("Could not change subtitles."); });
+          } catch (e) { toast("Could not change subtitles."); }
+        } else if (mode === "local") {
+          var tt = video.textTracks && video.textTracks[0];
+          if (!tt) { toast("Subtitles are not ready yet. Try again in a moment."); return; }
+          ccOn = tt.mode !== "showing";
+          tt.mode = ccOn ? "showing" : "disabled";
+          updateCcBtn();
+        }
+      });
+
+      /* ----- play: cast first, phone as fallback ----- */
+      function playRecording(rec) {
+        if (current && current.id === rec.id && mode) { /* re-tap: just make sure it plays */
+          if (!isPlaying()) togglePlay();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        current = rec; triedSd = false; ccOn = false;
+        if (castReady && isCastConnected()) {
+          loadToCast(rec.hd || rec.sd);
+        } else if (castReady) {
+          var ctx = cast.framework.CastContext.getInstance();
+          Promise.resolve(ctx.requestSession()).then(function () {
+            if (isCastConnected()) loadToCast(rec.hd || rec.sd);
+            else playLocal();
+          }, function () { playLocal(); });
+        } else {
+          playLocal();
+        }
+      }
+
+      function playLocal() {
+        if (!current) return;
+        mode = "local";
+        video.pause();
+        var old = video.querySelectorAll("track");
+        for (var i = 0; i < old.length; i++) old[i].remove();
+        video.removeAttribute("poster");
+        video.src = current.hd || current.sd;
+        if (typeof current.subs === "string" && current.subs.indexOf("http") === 0) {
+          var tr = document.createElement("track");
+          tr.kind = "subtitles"; tr.label = "English"; tr.srclang = "en";
+          tr.src = current.subs;
+          video.appendChild(tr);
+        }
+        video.load();
+        if (video.textTracks && video.textTracks.length) {
+          try { video.textTracks[0].mode = "disabled"; } catch (e) {}
+        }
+        $("localWrap").hidden = false;
+        showBar();
+        setStatus();
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ----- Google Cast (Web Sender / CAF) ----- */
+      var castReady = false;
+      var remotePlayer = null, remoteController = null;
+
+      function isCastConnected() {
+        try {
+          return castReady && cast.framework.CastContext.getInstance().getCastState() === cast.framework.CastState.CONNECTED;
+        } catch (e) { return false; }
+      }
+      function castDeviceName() {
+        try {
+          var s = cast.framework.CastContext.getInstance().getCurrentSession();
+          var d = s && s.getCastDevice();
+          return d && d.friendlyName ? d.friendlyName : "the TV";
+        } catch (e) { return "the TV"; }
+      }
+      function setStatus() {
+        var el = $("castStatus");
+        if (current && mode === "cast") el.textContent = "Playing on " + castDeviceName();
+        else if (current && mode === "local") el.textContent = "Playing on this phone";
+        else if (isCastConnected()) el.textContent = "Connected to " + castDeviceName() + " \u2014 tap a farbrengen";
+        else el.textContent = "Tap a farbrengen to play it on the TV";
+        $("castBtn").classList.toggle("connected", isCastConnected());
+      }
+      window.__initCast = function () {
+        try {
+          var ctx = cast.framework.CastContext.getInstance();
+          ctx.setOptions({
+            receiverApplicationId: chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,
+            autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
+          });
+          remotePlayer = new cast.framework.RemotePlayer();
+          remoteController = new cast.framework.RemotePlayerController(remotePlayer);
+          remoteController.addEventListener(cast.framework.RemotePlayerEventType.ANY_CHANGE, function () {
+            if (mode === "cast") refreshBar();
+          });
+          ctx.addEventListener(cast.framework.CastContextEventType.CAST_STATE_CHANGED, setStatus);
+          ctx.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, function (e) {
+            if (e.sessionState === cast.framework.SessionState.SESSION_ENDED && mode === "cast") {
+              current = null; mode = null; hideBar();
+            }
+            setStatus();
+          });
+          castReady = true;
+          setStatus();
+        } catch (e) { castReady = false; }
+      };
+      if (window.cast && window.cast.framework) window.__initCast();
+      setTimeout(function () {
+        if (!castReady) $("castBtn").classList.add("unavailable");
+      }, 3500);
+
+      $("castBtn").addEventListener("click", function () {
+        if (!castReady) {
+          toast("To cast to the TV, open this page in Chrome on the iPhone. You can still tap any farbrengen to watch it on this phone.");
+          return;
+        }
+        var ctx = cast.framework.CastContext.getInstance();
+        if (isCastConnected()) {
+          var s = ctx.getCurrentSession();
+          if (s) s.endSession(true);
+          if (mode === "cast") { current = null; mode = null; hideBar(); }
+          setStatus();
+        } else {
+          Promise.resolve(ctx.requestSession()).then(setStatus, setStatus);
+        }
+      });
+
+      function loadToCast(url) {
+        var rec = current;
+        if (!rec || !url) { playLocal(); return; }
+        try {
+          var session = cast.framework.CastContext.getInstance().getCurrentSession();
+          if (!session) { playLocal(); return; }
+          var mediaInfo = new chrome.cast.media.MediaInfo(url, "application/x-mpegURL");
+          mediaInfo.streamType = chrome.cast.media.StreamType.BUFFERED;
+          var meta = new chrome.cast.media.GenericMediaMetadata();
+          meta.title = rec.title;
+          meta.subtitle = rec.section;
+          meta.images = [new chrome.cast.Image(rec.thumbUrl)];
+          mediaInfo.metadata = meta;
+          if (typeof rec.subs === "string" && rec.subs.indexOf("http") === 0) {
+            var track = new chrome.cast.media.Track(1, chrome.cast.media.TrackType.TEXT);
+            track.trackContentId = rec.subs;
+            track.trackContentType = "text/vtt";
+            track.subtype = chrome.cast.media.TextTrackType.SUBTITLES;
+            track.name = "English";
+            track.language = "en-US";
+            mediaInfo.tracks = [track];
+          }
+          var req = new chrome.cast.media.LoadRequest(mediaInfo);
+          req.autoplay = true;
+          /* no activeTrackIds: subtitles stay off until the Subtitles button is tapped */
+          mode = "cast";
+          $("localWrap").hidden = true;
+          showBar();
+          setStatus();
+          Promise.resolve(session.loadMedia(req)).then(function () {
+            refreshBar();
+          }, function () {
+            if (!triedSd && rec.sd && url !== rec.sd) {
+              triedSd = true;
+              loadToCast(rec.sd);
+            } else {
+              toast("The TV could not play that one. Playing it on this phone instead.");
+              playLocal();
+            }
+          });
+        } catch (e) { playLocal(); }
+      }
+
+      setStatus();
+    </script>
+  </body>
+</html>
