@@ -42,6 +42,7 @@
         }
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
@@ -81,8 +82,8 @@
       .cast-btn.unavailable { opacity: 0.55; }
 
       /* ---------- local video ---------- */
-      #localWrap { background: #000; border-radius: 14px; overflow: hidden; }
-      #localWrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+      #localWrap { background: #000; border-radius: 14px; overflow: hidden; flex: none; width: 100%; margin: 0 auto; }
+      #localWrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain; }
 
       /* ---------- list ---------- */
       main { max-width: 760px; margin: 0 auto; padding: 4px 12px 28px; }
@@ -122,13 +123,29 @@
       .foot { max-width: 760px; margin: 0 auto; padding: 4px 20px 30px; font-size: 12.5px; color: var(--muted); text-align: center; }
 
       /* ---------- player view (its own screen, list hidden) ---------- */
-      #playerView { min-height: 100dvh; background: var(--bg); }
+      #playerView { height: 100dvh; max-height: 100dvh; overflow: hidden; background: var(--bg); }
+      #playerView:not([hidden]) { display: flex; flex-direction: column; }
       .pv-top {
-        position: sticky; top: 0; z-index: 30;
+        flex: none; z-index: 30;
         background: var(--bg); border-bottom: 1px solid var(--line);
-        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+        padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
       }
-      .pv-top-inner { max-width: 560px; margin: 0 auto; }
+      .pv-top-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .pv-cast-btn {
+        flex: none; display: inline-flex; align-items: center; gap: 8px;
+        min-height: 54px; padding: 10px 16px; border-radius: 999px;
+        background: var(--accent); border: 1.5px solid var(--accent);
+        color: var(--accent-ink); font-size: 16px; font-weight: 700;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+      }
+      .pv-cast-btn svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+      .pv-cast-btn:active { filter: brightness(1.12); }
+      .pv-cast-btn.connected { background: var(--surface); border-color: var(--accent); color: var(--accent); box-shadow: none; }
+      .pv-cast-btn.unavailable { opacity: 0.75; }
+      @media (max-width: 390px) {
+        .back-btn { font-size: 15px; padding: 10px 14px 10px 10px; min-width: 0; }
+        .pv-cast-btn { font-size: 15px; padding: 10px 12px; }
+      }
       .back-btn {
         display: inline-flex; align-items: center; gap: 8px;
         min-height: 54px; padding: 10px 20px 10px 12px; border-radius: 999px;
@@ -138,13 +155,14 @@
       .back-btn svg { width: 26px; height: 26px; fill: var(--accent); flex: none; }
       .back-btn:active { background: var(--surface2); }
       .pv-inner {
+        flex: 1; min-height: 0; width: 100%;
         max-width: 560px; margin: 0 auto; text-align: center;
-        padding: 18px 18px calc(30px + env(safe-area-inset-bottom));
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        display: flex; flex-direction: column; overflow: hidden;
       }
-      .pv-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; background: var(--surface2); display: block; }
-      .pv-title { font-family: ui-serif, Georgia, serif; font-size: 27px; line-height: 1.2; margin: 18px 0 4px; }
-      .pv-sub { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
-      .pb-seek { display: flex; align-items: center; gap: 12px; margin-top: 10px; min-height: 44px; }
+      .pv-title { font-family: ui-serif, Georgia, serif; font-size: 24px; line-height: 1.2; margin: 10px 0 2px; }
+      .pv-sub { margin: 0 0 2px; font-size: 14px; color: var(--muted); }
+      .pb-seek { display: flex; align-items: center; gap: 12px; margin-top: 4px; min-height: 40px; flex: none; }
       .pb-seek .time { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 48px; }
       .pb-seek .time.r { text-align: right; }
       .pb-seek input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 44px; background: transparent; margin: 0; }
@@ -157,7 +175,7 @@
       .pb-seek input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
       .pb-seek input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); }
       /* big centered transport: back 10 - play/pause - forward 10 */
-      .pv-main-controls { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 14px; }
+      .pv-main-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 6px; flex: none; }
       .skip-btn {
         width: 84px; height: 84px; border-radius: 50%; flex: none;
         background: var(--surface); border: 1.5px solid var(--line);
@@ -176,7 +194,7 @@
       .ctl-main svg { width: 52px; height: 52px; fill: currentColor; }
       .ctl-main:active { filter: brightness(1.12); }
       /* smaller secondary row: chapters + subtitles */
-      .pv-sub-controls { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+      .pv-sub-controls { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; flex: none; }
       .ctl {
         min-width: 76px; min-height: 62px; padding: 8px 10px; border-radius: 14px;
         background: var(--surface); border: 1px solid var(--line);
@@ -189,8 +207,21 @@
       .ctl.on .lbl { color: var(--accent); }
       .ctl:active { background: var(--surface2); }
       .pv-stop {
-        margin-top: 28px; min-height: 50px; padding: 12px 22px; border-radius: 999px;
+        margin: 10px auto 0; min-height: 44px; padding: 8px 22px; border-radius: 999px; flex: none;
         font-size: 15.5px; font-weight: 600; color: var(--muted);
+      }
+      /* short screens: shrink the single video and the big buttons so every control fits with no scrolling */
+      @media (max-height: 740px) {
+        .pv-inner { padding-top: 8px; }
+        #localWrap { width: 82%; }
+        .pv-title { font-size: 21px; margin-top: 7px; }
+        .ctl-main { width: 88px; height: 88px; }
+        .ctl-main svg { width: 42px; height: 42px; }
+        .skip-btn { width: 68px; height: 68px; }
+        .skip-btn svg { width: 28px; height: 28px; }
+        .pv-sub-controls { margin-top: 10px; }
+        .ctl { min-height: 52px; }
+        .pv-stop { margin-top: 6px; min-height: 40px; }
       }
       .pv-stop:active { background: var(--surface2); }
 
@@ -253,13 +284,16 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg>
             <span>All farbrengens</span>
           </button>
+          <button id="castBtnPlayer" class="pv-cast-btn" aria-label="Cast to the TV">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM3 12a7 7 0 0 1 7 7h-2.2A5.2 5.2 0 0 0 3 14.2V12zm0 4.6A3.4 3.4 0 0 1 5.4 19H3v-2.4zM3 8.4V10a11 11 0 0 1 11 11h-1.8A9.2 9.2 0 0 0 3 8.4zM4.6 20.4a1.5 1.5 0 1 0 0 .01z"/></svg>
+            <span id="castPlayerLabel">Cast to TV</span>
+          </button>
         </div>
       </div>
       <div class="pv-inner">
-        <div id="localWrap" hidden>
+        <div id="localWrap">
           <video id="localVideo" playsinline preload="metadata" poster=""></video>
         </div>
-        <img id="pbThumb" class="pv-cover" alt="" />
         <h2 class="pv-title" id="pbTitle"></h2>
         <p class="pv-sub" id="pbSub"></p>
         <div class="pb-seek">
@@ -481,12 +515,16 @@
       var seeking = false;
 
       function syncMedia() {
-        var local = mode === "local";
-        $("localWrap").hidden = !local;
-        $("pbThumb").hidden = local;
+        /* One image only: the video player itself. In cast mode (and before
+           local playback starts) its poster shows the cover art in the same
+           single box; there is no separate cover image. */
+        $("localWrap").hidden = false;
+        if (current) {
+          var p = thumbSrc(current);
+          if (video.getAttribute("poster") !== p) video.setAttribute("poster", p);
+        }
       }
       function showBar() {
-        guardThumb($("pbThumb"), current);
         $("pbTitle").textContent = current.title;
         updateSub();
         Object.keys(rowById).forEach(function (k) { rowById[k].classList.remove("playing"); });
@@ -605,7 +643,6 @@
       function stopPlayback() {
         if (mode === "cast" && remoteController) { try { remoteController.stop(); } catch (e) {} }
         if (mode === "local") { video.pause(); video.removeAttribute("src"); video.load(); }
-        $("localWrap").hidden = true;
         current = null; mode = null; ccOn = false;
         hideBar();
         setStatus();
@@ -694,7 +731,7 @@
         video.pause();
         var old = video.querySelectorAll("track");
         for (var i = 0; i < old.length; i++) old[i].remove();
-        video.removeAttribute("poster");
+        video.setAttribute("poster", thumbSrc(current));
         video.src = current.hd || current.sd;
         if (typeof current.subs === "string" && current.subs.indexOf("http") === 0) {
           var tr = document.createElement("track");
@@ -706,7 +743,6 @@
         if (video.textTracks && video.textTracks.length) {
           try { video.textTracks[0].mode = "disabled"; } catch (e) {}
         }
-        $("localWrap").hidden = false;
         showBar();
         setStatus();
         var p = video.play();
@@ -736,7 +772,14 @@
         else if (current && mode === "local") el.textContent = "Playing on this phone";
         else if (isCastConnected()) el.textContent = "Connected to " + castDeviceName() + " \u2014 tap a farbrengen";
         else el.textContent = "Tap a farbrengen to play it on the TV";
-        $("castBtn").classList.toggle("connected", isCastConnected());
+        var conn = isCastConnected();
+        $("castBtn").classList.toggle("connected", conn);
+        var pb = $("castBtnPlayer");
+        if (pb) {
+          pb.classList.toggle("connected", conn);
+          $("castPlayerLabel").textContent = conn ? "On the TV" : "Cast to TV";
+          pb.setAttribute("aria-label", conn ? "Connected to the TV" : "Cast to the TV");
+        }
       }
       window.__initCast = function () {
         try {
@@ -763,24 +806,42 @@
       };
       if (window.cast && window.cast.framework) window.__initCast();
       setTimeout(function () {
-        if (!castReady) $("castBtn").classList.add("unavailable");
+        if (!castReady) {
+          $("castBtn").classList.add("unavailable");
+          var pb0 = $("castBtnPlayer");
+          if (pb0) pb0.classList.add("unavailable");
+        }
       }, 3500);
 
-      $("castBtn").addEventListener("click", function () {
+      function onCastClick(fromPlayer) {
         if (!castReady) {
           toast("To cast to the TV, open this page in Chrome on the iPhone. You can still tap any farbrengen to watch it on this phone.");
           return;
         }
         var ctx = cast.framework.CastContext.getInstance();
         if (isCastConnected()) {
+          /* Already connected but this farbrengen is playing on the phone:
+             tapping Cast on the player screen moves it to the TV. */
+          if (fromPlayer && current && mode === "local") {
+            loadToCast(current.hd || current.sd);
+            return;
+          }
           var s = ctx.getCurrentSession();
           if (s) s.endSession(true);
           if (mode === "cast") { current = null; mode = null; hideBar(); }
           setStatus();
         } else {
-          Promise.resolve(ctx.requestSession()).then(setStatus, setStatus);
+          Promise.resolve(ctx.requestSession()).then(function () {
+            setStatus();
+            /* Connected from the player screen: send what is playing to the TV. */
+            if (fromPlayer && current && mode === "local" && isCastConnected()) {
+              loadToCast(current.hd || current.sd);
+            }
+          }, setStatus);
         }
-      });
+      }
+      $("castBtn").addEventListener("click", function () { onCastClick(false); });
+      $("castBtnPlayer").addEventListener("click", function () { onCastClick(true); });
 
       function loadToCast(url) {
         var rec = current;
@@ -807,8 +868,8 @@
           var req = new chrome.cast.media.LoadRequest(mediaInfo);
           req.autoplay = true;
           /* no activeTrackIds: subtitles stay off until the Subtitles button is tapped */
+          try { video.pause(); } catch (e) {}
           mode = "cast";
-          $("localWrap").hidden = true;
           showBar();
           setStatus();
           Promise.resolve(session.loadMedia(req)).then(function () {
