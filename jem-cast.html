@@ -609,9 +609,40 @@
         return current ? current.durMs / 1000 : 0;
       }
       function isPlaying() {
-        if (mode === "cast" && remotePlayer) return !!remotePlayer.isPlaying;
+        if (mode === "cast") return castIsPlaying();
         if (mode === "local") return !video.paused && !video.ended;
         return false;
+      }
+      /* Real playing state on the TV. cast.framework.RemotePlayer has no
+         "isPlaying" property (reading it always gave undefined, so the
+         button stayed on the play icon while the TV was playing). The
+         receiver's actual state lives in playerState / isPaused, with the
+         live media session as a second source for the same state. */
+      function castIsPlaying() {
+        if (!remotePlayer) return false;
+        var state = remotePlayer.playerState;
+        if (!state) {
+          try {
+            var session = cast.framework.CastContext.getInstance().getCurrentSession();
+            var ms = session && session.getMediaSession();
+            if (ms) state = ms.playerState;
+          } catch (e) {}
+        }
+        if (state === "PLAYING") return true;
+        if (state === "PAUSED" || state === "IDLE") return false;
+        /* BUFFERING or no state reported: fall back to isPaused. */
+        if (typeof remotePlayer.isPaused === "boolean") {
+          return !!remotePlayer.isMediaLoaded && !remotePlayer.isPaused;
+        }
+        return !!remotePlayer.isPlaying;
+      }
+      /* The icon always follows the real playback state above, never an
+         optimistic flip on tap: playing shows pause, paused shows play. */
+      function updatePlayIcon() {
+        var playing = isPlaying();
+        $("icoPlay").style.display = playing ? "none" : "";
+        $("icoPause").style.display = playing ? "" : "none";
+        $("btnPlay").setAttribute("aria-label", playing ? "Pause" : "Play");
       }
       function seekTo(t) {
         t = Math.min(Math.max(0, t), Math.max(0, getDuration() - 1));
@@ -624,7 +655,14 @@
         refreshBar();
       }
       function togglePlay() {
-        if (mode === "cast" && remoteController) remoteController.playOrPause();
+        if (mode === "cast" && remoteController) {
+          remoteController.playOrPause();
+          /* Do not flip the icon here: it follows the receiver's real state,
+             which arrives through the RemotePlayer change events and the
+             refresh poll. Re-check a few times while the TV responds, in
+             case a change event is missed. */
+          [120, 450, 1000, 2000].forEach(function (ms) { setTimeout(refreshBar, ms); });
+        }
         else if (mode === "local") {
           if (video.paused) attemptPlay();
           else { playWanted = false; video.pause(); }
@@ -642,9 +680,7 @@
           slider.value = Math.floor(t);
         }
         syncMedia();
-        var playing = isPlaying();
-        $("icoPlay").style.display = playing ? "none" : "";
-        $("icoPause").style.display = playing ? "" : "none";
+        updatePlayIcon();
         updateSub();
       }
       setInterval(function () { if (current && !$("playerView").hidden) refreshBar(); }, 500);
@@ -956,6 +992,19 @@
           remoteController = new cast.framework.RemotePlayerController(remotePlayer);
           remoteController.addEventListener(cast.framework.RemotePlayerEventType.ANY_CHANGE, function () {
             if (mode === "cast") refreshBar();
+          });
+          /* Play/pause state changes on the receiver drive the button icon:
+             listen for them by name as well, so a state change is never
+             missed even if an ANY_CHANGE event is coalesced. */
+          [
+            cast.framework.RemotePlayerEventType.PLAYER_STATE_CHANGED,
+            cast.framework.RemotePlayerEventType.IS_PAUSED_CHANGED,
+            cast.framework.RemotePlayerEventType.IS_MEDIA_LOADED_CHANGED
+          ].forEach(function (type) {
+            if (!type) return;
+            remoteController.addEventListener(type, function () {
+              if (mode === "cast") refreshBar();
+            });
           });
           ctx.addEventListener(cast.framework.CastContextEventType.CAST_STATE_CHANGED, setStatus);
           ctx.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, function (e) {
