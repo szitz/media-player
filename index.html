@@ -249,6 +249,8 @@
       var onTvRec = null;    /* recording loaded on the TV */
       var castReady = false;
       var sending = false;
+      var pendingRec = null; /* recording being sent, until the TV shows it */
+      var sendTimer = null;
       var dragging = false;  /* the position slider is being moved */
 
       function fmt(sec) {
@@ -327,8 +329,9 @@
           var control = new cast.framework.RemotePlayerController(player);
           window.__tv = { player: player, control: control };
           control.addEventListener(cast.framework.RemotePlayerEventType.ANY_CHANGE, render);
-          ctx().addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, render);
+          ctx().addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, function () { safeUnmute(); render(); });
           castReady = true;
+          safeUnmute();
           render();
         } catch (e) { castReady = false; }
       };
@@ -338,15 +341,33 @@
       }, 4000);
 
       /* Which recording the TV really has loaded (also after a page reload). */
+      function matchRec() {
+        var ms = mediaSession();
+        var m = ms && ms.media ? ms.media : null;
+        var ids = m ? [m.contentId, m.contentUrl] : [];
+        for (var i = 0; i < ALL.length; i++) {
+          if (ids.indexOf(ALL[i].hd) >= 0 || ids.indexOf(ALL[i].sd) >= 0) return ALL[i];
+        }
+        /* Some receivers report the address differently: fall back to the title. */
+        var title = (m && m.metadata && m.metadata.title) || (tv() && tv().player.title) || "";
+        if (title) {
+          var hits = ALL.filter(function (r) { return r.title === title; });
+          if (pendingRec && hits.indexOf(pendingRec) >= 0) return pendingRec;
+          if (onTvRec && hits.indexOf(onTvRec) >= 0) return onTvRec;
+          if (hits.length) return hits[0];
+        }
+        return null;
+      }
+      /* Which recording the TV is showing right now, judged from the TV's own
+         state, never from whether a "done" message arrived. */
       function tvLoaded() {
         var t = tv();
         if (!t || !session() || !t.player.isMediaLoaded) return null;
+        var m = matchRec();
+        if (m) return m;
         var ms = mediaSession();
-        var id = ms && ms.media ? (ms.media.contentId || ms.media.contentUrl) : null;
-        if (id) {
-          for (var i = 0; i < ALL.length; i++) if (ALL[i].hd === id || ALL[i].sd === id) return ALL[i];
-        }
-        return onTvRec;
+        if (!ms || !ms.media || ms.playerState === "IDLE") return null;
+        return pendingRec || onTvRec;
       }
 
       /* ----- original audio only -----
@@ -392,6 +413,15 @@
           function () { if (done) done(false); });
       }
       var mutedForStart = false;
+      /* The page has no mute button, so the TV should never stay muted
+         except during the few seconds of a start (e.g. after a reload). */
+      function safeUnmute() {
+        setTimeout(function () {
+          var s = session(), t = tv();
+          if (!s || mutedForStart || sending) return;
+          if (t && t.player.isMuted) { try { s.setMute(false); } catch (e) {} }
+        }, 1500);
+      }
       function unmuteAfterStart() {
         if (!mutedForStart) return;
         mutedForStart = false;
@@ -427,6 +457,7 @@
       }
       function render() {
         var loaded = tvLoaded();
+        if (sending && loaded && loaded === pendingRec) finishSend();
         if (loaded) onTvRec = loaded;
         else if (!sending) onTvRec = null;
 
@@ -513,19 +544,51 @@
         var rec = viewing;
         if (!rec || sending) return;
         if (!castReady) { setStatus("Sending is not available. Open this page in Google Chrome.", true); return; }
-        if (session()) { load(rec); return; }
+        if (session()) { load(rec, 0); return; }
         /* First time: Chrome shows a small box listing the TVs; pick one. */
         setStatus("Choose the TV in the box that opens…");
-        Promise.resolve(ctx().requestSession()).then(function () { load(rec); }, function () {
+        Promise.resolve(ctx().requestSession()).then(function () { whenConnected(function () { load(rec, 0); }); }, function () {
           setStatus("Not sent. Click “Send to the screen” and choose the TV.", true);
         });
       });
 
-      function load(rec) {
+      /* The session can take a moment to be ready after the TV is picked. */
+      function whenConnected(fn) {
+        var tries = 0;
+        (function wait() {
+          if (session() || tries++ > 15) { fn(); return; }
+          setTimeout(wait, 200);
+        })();
+      }
+      function finishSend() {
+        sending = false;
+        if (sendTimer) { clearTimeout(sendTimer); sendTimer = null; }
+        onTvRec = pendingRec;
+        pendingRec = null;
+        setStatus("");
+        settleAudio();
+      }
+      function failSend(msg) {
+        sending = false;
+        pendingRec = null;
+        if (sendTimer) { clearTimeout(sendTimer); sendTimer = null; }
+        unmuteAfterStart();
+        setStatus(msg, true);
+        render();
+      }
+
+      function load(rec, attempt) {
         var s = session();
-        if (!s) { setStatus("The TV did not connect. Try again.", true); return; }
+        if (!s) { failSend("The TV did not connect. Click “Send to the screen” to try again."); return; }
         sending = true;
-        setStatus("Sending to the TV…");
+        pendingRec = rec;
+        setStatus(attempt ? "Trying again…" : "Sending to the TV…");
+        if (sendTimer) clearTimeout(sendTimer);
+        /* Never stay on "Sending" forever: after 40 seconds with nothing on
+           the TV, say so and let him try again. */
+        sendTimer = setTimeout(function () {
+          if (sending && pendingRec === rec) failSend("The TV didn’t start it. Click “Send to the screen” to try again.");
+        }, 40000);
         render();
         subsOn = false; /* subtitles always start off */
         var info = new chrome.cast.media.MediaInfo(rec.url, "application/x-mpegURL");
@@ -546,18 +609,24 @@
         /* Muted until the original audio track is set (see settleAudio). */
         mutedForStart = true;
         try { s.setMute(true); } catch (e) {}
-        Promise.resolve(s.loadMedia(req)).then(function () {
-          sending = false;
-          onTvRec = rec;
-          setStatus("");
-          settleAudio();
+        var p;
+        try { p = s.loadMedia(req); } catch (e) { p = Promise.reject(e); }
+        Promise.resolve(p).then(function (err) {
+          /* The web sender reports some failures by resolving with an error code. */
+          if (err && pendingRec === rec) { retryOrFail(rec, attempt, err); return; }
+          if (sending && pendingRec === rec) finishSend();
           render();
-        }, function () {
-          sending = false;
-          unmuteAfterStart();
-          setStatus("The TV could not play it. Click “Send to the screen” to try again.", true);
-          render();
+        }, function (err) {
+          if (pendingRec === rec) retryOrFail(rec, attempt, err);
         });
+      }
+      function retryOrFail(rec, attempt, err) {
+        if (attempt < 1 && session()) {
+          setTimeout(function () { if (pendingRec === rec) load(rec, attempt + 1); }, 1500);
+        } else {
+          var code = err ? String(err.code || err.description || err) : "";
+          failSend("The TV could not play it" + (code ? " (" + code + ")" : "") + ". Click “Send to the screen” to try again.");
+        }
       }
     </script>
   </body>
