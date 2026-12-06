@@ -7,89 +7,176 @@
     <link rel="icon" href="data:," />
     <style>
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       body {
         margin: 0; background: #f4f2ed; color: #1d1b17;
         font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         font-size: 18px;
       }
       button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+      svg { display: block; fill: currentColor; }
 
-      /* Top bar: what is picked, and the one button. */
-      .bar {
+      /* ---------- list page ---------- */
+      .top {
         position: sticky; top: 0; z-index: 5;
         background: #fff; border-bottom: 1px solid #ddd8cc;
         box-shadow: 0 2px 10px rgba(0,0,0,0.06);
       }
-      .bar-in {
-        max-width: 1000px; margin: 0 auto; padding: 16px 20px;
-        display: flex; align-items: center; gap: 20px;
+      .top-in {
+        max-width: 1000px; margin: 0 auto; padding: 14px 20px;
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
       }
-      .picked { flex: 1; min-width: 0; }
-      .picked .lbl { font-size: 14px; color: #6f685c; text-transform: uppercase; letter-spacing: 0.06em; }
-      .picked .name { font-size: 24px; font-weight: 700; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .picked .status { font-size: 16px; color: #17538f; margin-top: 4px; min-height: 1.3em; }
-      .picked .status.bad { color: #a8321e; }
-      #send {
-        flex: none; padding: 18px 34px; border-radius: 14px;
-        background: #17538f; color: #fff; font-size: 24px; font-weight: 700;
-        box-shadow: 0 4px 14px rgba(23,83,143,0.35);
+      .top h1 { margin: 0; flex: 1; font-size: 28px; font-family: Georgia, serif; }
+      .nowbar {
+        display: flex; align-items: center; gap: 12px;
+        background: #e6eef6; border-radius: 12px; padding: 8px 8px 8px 14px;
       }
-      #send:hover { background: #12447a; }
-      #send:disabled { background: #b9c4cf; box-shadow: none; cursor: default; }
-      .tv { display: none; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-      .tv.on { display: flex; }
-      .tv .time { font-size: 17px; font-variant-numeric: tabular-nums; color: #3d382f; margin-right: 6px; }
-      .tv .gap { width: 14px; }
-      .tv .vol { font-size: 16px; color: #6f685c; min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
-      .tv button:disabled { opacity: 0.45; cursor: default; }
-      #pause { background: #17538f; color: #fff; min-width: 96px; }
-      #pause:hover { background: #12447a; }
-      .tv button {
-        padding: 10px 22px; border-radius: 10px; background: #ebe7de;
-        font-size: 18px; font-weight: 700;
-      }
-      .tv button:hover { background: #ddd8cc; }
-
-      /* The list. */
-      main { max-width: 1000px; margin: 0 auto; padding: 10px 20px 60px; }
-      .sec { font-size: 22px; font-weight: 700; margin: 28px 4px 10px; font-family: Georgia, serif; }
+      .nowbar .txt { font-size: 16px; color: #17538f; font-weight: 600; max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .nowbar button { background: #17538f; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 10px; font-size: 17px; }
+      .hint { max-width: 1000px; margin: 14px auto 0; padding: 0 24px; font-size: 17px; color: #6f685c; }
+      main { max-width: 1000px; margin: 0 auto; padding: 4px 20px 60px; }
+      .sec { font-size: 22px; font-weight: 700; margin: 26px 4px 10px; font-family: Georgia, serif; }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
       .item {
         display: block; text-align: left; background: #fff; border-radius: 14px; overflow: hidden;
         border: 3px solid transparent; box-shadow: 0 1px 4px rgba(0,0,0,0.08);
       }
-      .item:hover { border-color: #c9d6e4; }
-      .item.sel { border-color: #17538f; }
+      .item:hover { border-color: #17538f; }
       .item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #2e2a24; }
       .item .t { padding: 10px 14px 2px; font-size: 19px; font-weight: 700; }
       .item .d { padding: 0 14px 12px; font-size: 15px; color: #6f685c; }
+
+      /* ---------- player page ---------- */
+      .pv { max-width: 860px; margin: 0 auto; padding: 18px 20px 50px; }
+      .back {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 18px 10px 12px; border-radius: 999px; background: #fff;
+        border: 1px solid #ddd8cc; font-size: 18px; font-weight: 700;
+      }
+      .back:hover { background: #ebe7de; }
+      .back svg { width: 22px; height: 22px; }
+      .screen {
+        position: relative; margin-top: 16px; border-radius: 16px; overflow: hidden;
+        background: #111; aspect-ratio: 16 / 9; box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      }
+      .screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .screen .badge {
+        position: absolute; left: 14px; bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(0,0,0,0.65); color: #fff; padding: 8px 14px; border-radius: 999px;
+        font-size: 16px; font-weight: 700;
+      }
+      .screen .badge svg { width: 20px; height: 20px; }
+      .ptitle { margin: 18px 0 2px; font-size: 28px; font-family: Georgia, serif; }
+      .psub { margin: 0; font-size: 17px; color: #6f685c; }
+      .pstatus { margin: 10px 0 0; font-size: 17px; color: #17538f; min-height: 1.4em; }
+      .pstatus.bad { color: #a8321e; }
+      .sendbig {
+        display: block; width: 100%; margin-top: 18px; padding: 22px; border-radius: 16px;
+        background: #17538f; color: #fff; font-size: 26px; font-weight: 700;
+        box-shadow: 0 4px 16px rgba(23,83,143,0.35);
+      }
+      .sendbig:hover { background: #12447a; }
+      .sendbig:disabled { background: #9fb3c8; box-shadow: none; cursor: default; }
+
+      .controls { margin-top: 18px; background: #fff; border-radius: 16px; padding: 18px 22px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+      .seekrow { display: flex; align-items: center; gap: 14px; }
+      .seekrow .tm { font-size: 17px; font-variant-numeric: tabular-nums; color: #3d382f; min-width: 64px; }
+      .seekrow .tm.r { text-align: right; }
+      input[type=range] { flex: 1; height: 28px; accent-color: #17538f; cursor: pointer; }
+      .btnrow { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 14px 0 6px; }
+      .skip {
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+        padding: 8px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; color: #3d382f;
+      }
+      .skip:hover { background: #ebe7de; }
+      .skip svg { width: 34px; height: 34px; }
+      .pp {
+        width: 84px; height: 84px; border-radius: 50%;
+        background: #17538f; color: #fff; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 14px rgba(23,83,143,0.35);
+      }
+      .pp:hover { background: #12447a; }
+      .pp svg { width: 44px; height: 44px; }
+      .volrow { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+      .volrow svg { width: 28px; height: 28px; color: #3d382f; flex: none; }
+      .volrow .pct { font-size: 16px; color: #6f685c; min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
+      .extra { display: flex; gap: 12px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+      .extra button { padding: 10px 20px; border-radius: 10px; background: #ebe7de; font-size: 17px; font-weight: 700; }
+      .extra button:hover { background: #ddd8cc; }
+      .extra button:disabled { opacity: 0.45; cursor: default; }
+      .extra .on { background: #17538f; color: #fff; }
+      .extra .on:hover { background: #12447a; }
     </style>
   </head>
   <body>
-    <div class="bar">
-      <div class="bar-in">
-        <div class="picked">
-          <div class="lbl">Chosen farbrengen</div>
-          <div class="name" id="name">Click a farbrengen below</div>
-          <div class="status" id="status"></div>
-          <div class="tv" id="tv">
-            <span class="time" id="time">0:00</span>
-            <button id="back" title="Back 1 minute">&#9664;&#9664; 1 min</button>
-            <button id="pause">Pause</button>
-            <button id="fwd" title="Forward 1 minute">1 min &#9654;&#9654;</button>
-            <span class="gap"></span>
-            <button id="volDown" title="Quieter">Volume &minus;</button>
-            <span class="vol" id="vol"></span>
-            <button id="volUp" title="Louder">Volume +</button>
-            <span class="gap"></span>
-            <button id="subs" title="Subtitles">Subtitles: Off</button>
+    <!-- ===== list page ===== -->
+    <div id="listView">
+      <div class="top">
+        <div class="top-in">
+          <h1>Farbrengens</h1>
+          <div class="nowbar" id="nowbar" hidden>
+            <span class="txt" id="nowTxt"></span>
+            <button id="nowOpen">Open player</button>
+          </div>
+        </div>
+      </div>
+      <p class="hint">Click a farbrengen to open it.</p>
+      <main id="list"></main>
+    </div>
+
+    <!-- ===== player page ===== -->
+    <div id="playerView" hidden>
+      <div class="pv">
+        <button class="back" id="btnList">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z"/></svg>
+          All farbrengens
+        </button>
+        <div class="screen">
+          <img id="poster" alt="" />
+          <div class="badge" id="badge" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10z"/></svg>
+            Playing on the TV
+          </div>
+        </div>
+        <h2 class="ptitle" id="ptitle"></h2>
+        <p class="psub" id="psub"></p>
+        <p class="pstatus" id="pstatus"></p>
+
+        <button class="sendbig" id="send">Send to the screen</button>
+
+        <div class="controls" id="controls" hidden>
+          <div class="seekrow">
+            <span class="tm" id="tCur">0:00</span>
+            <input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Position" />
+            <span class="tm r" id="tDur">0:00</span>
+          </div>
+          <div class="btnrow">
+            <button class="skip" id="back" aria-label="Back 1 minute">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6 8.5 6V6l-8.5 6z"/></svg>
+              1 min back
+            </button>
+            <button class="pp" id="pp" aria-label="Pause">
+              <svg id="icoPause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+              <svg id="icoPlay" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="skip" id="fwd" aria-label="Forward 1 minute">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+              1 min forward
+            </button>
+          </div>
+          <div class="volrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06A9 9 0 0 0 14 3.23z"/></svg>
+            <input type="range" id="vol" min="0" max="100" step="1" value="50" aria-label="Volume" />
+            <span class="pct" id="volPct">50%</span>
+          </div>
+          <div class="extra">
+            <button id="subs">Subtitles: Off</button>
             <button id="stop">Stop</button>
           </div>
         </div>
-        <button id="send" disabled>Send to the screen</button>
       </div>
     </div>
-    <main id="list"></main>
 
     <script>
       window.__onGCastApiAvailable = function (ok) { if (ok && window.__initCast) window.__initCast(); };
@@ -157,15 +244,28 @@
       }
 
       var PLACEHOLDER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%232e2a24'/%3E%3C/svg%3E";
-      var chosen = null;
+      var ALL = [];          /* every recording, for matching what the TV is playing */
+      var viewing = null;    /* recording open on the player page */
+      var onTvRec = null;    /* recording loaded on the TV */
       var castReady = false;
+      var sending = false;
+      var dragging = false;  /* the position slider is being moved */
 
+      function fmt(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60;
+        return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x;
+      }
       function setStatus(msg, bad) {
-        $("status").textContent = msg || "";
-        $("status").className = "status" + (bad ? " bad" : "");
+        $("pstatus").textContent = msg || "";
+        $("pstatus").className = "pstatus" + (bad ? " bad" : "");
+      }
+      function setImg(img, src) {
+        img.onerror = function () { this.onerror = null; this.src = PLACEHOLDER; };
+        img.src = src || PLACEHOLDER;
       }
 
-      /* ----- the list ----- */
+      /* ----- list page ----- */
       var list = $("list");
       rotateSections(CATALOG).forEach(function (sec) {
         var h = document.createElement("div");
@@ -175,34 +275,47 @@
         var grid = document.createElement("div");
         grid.className = "grid";
         sec[3].forEach(function (r) {
-          var rec = { title: r[1], dur: r[2], url: r[4] || r[5], thumb: r[7], section: sec[0] };
+          var rec = { title: r[1], dur: r[2], durSec: r[3] / 1000, hd: r[4], sd: r[5], url: r[4] || r[5], thumb: r[7], section: sec[0] };
+          ALL.push(rec);
           var b = document.createElement("button");
           b.className = "item";
           var img = document.createElement("img");
           img.alt = "";
           img.loading = "lazy";
-          img.onerror = function () { this.onerror = null; this.src = PLACEHOLDER; };
-          img.src = rec.thumb || PLACEHOLDER;
+          setImg(img, rec.thumb);
           var t = document.createElement("div"); t.className = "t"; t.textContent = rec.title;
           var d = document.createElement("div"); d.className = "d"; d.textContent = rec.dur;
           b.appendChild(img); b.appendChild(t); b.appendChild(d);
-          b.addEventListener("click", function () {
-            var old = list.querySelector(".item.sel");
-            if (old) old.classList.remove("sel");
-            b.classList.add("sel");
-            chosen = rec;
-            $("name").textContent = rec.title + " · " + rec.section;
-            $("send").disabled = false;
-            setStatus(castReady ? "Now click “Send to the screen.”" : "");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
+          b.addEventListener("click", function () { openPlayer(rec); });
           grid.appendChild(b);
         });
         list.appendChild(grid);
       });
 
-      /* ----- sending to the Chromecast ----- */
+      function openPlayer(rec) {
+        viewing = rec;
+        setImg($("poster"), rec.thumb);
+        $("ptitle").textContent = rec.title;
+        $("psub").textContent = rec.section + " · " + rec.dur;
+        setStatus("");
+        $("listView").hidden = true;
+        $("playerView").hidden = false;
+        window.scrollTo(0, 0);
+        render();
+      }
+      function openList() {
+        $("playerView").hidden = true;
+        $("listView").hidden = false;
+        render();
+      }
+      $("btnList").addEventListener("click", openList);
+      $("nowOpen").addEventListener("click", function () { if (onTvRec) openPlayer(onTvRec); });
+
+      /* ----- Chromecast ----- */
       function ctx() { return cast.framework.CastContext.getInstance(); }
+      function session() { try { return ctx().getCurrentSession(); } catch (e) { return null; } }
+      function mediaSession() { var s = session(); try { return s ? s.getMediaSession() : null; } catch (e) { return null; } }
+      function tv() { return window.__tv || null; }
 
       window.__initCast = function () {
         try {
@@ -213,23 +326,27 @@
           var player = new cast.framework.RemotePlayer();
           var control = new cast.framework.RemotePlayerController(player);
           window.__tv = { player: player, control: control };
-          control.addEventListener(cast.framework.RemotePlayerEventType.ANY_CHANGE, showTv);
-          ctx().addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, showTv);
+          control.addEventListener(cast.framework.RemotePlayerEventType.ANY_CHANGE, render);
+          ctx().addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, render);
           castReady = true;
-          showTv();
+          render();
         } catch (e) { castReady = false; }
       };
       if (window.cast && window.cast.framework) window.__initCast();
       setTimeout(function () {
-        if (!castReady) setStatus("Sending is not available. Open this file in Google Chrome.", true);
+        if (!castReady && !$("playerView").hidden) setStatus("Sending is not available. Open this page in Google Chrome.", true);
       }, 4000);
 
-      function session() { try { return ctx().getCurrentSession(); } catch (e) { return null; } }
-
-      function fmt(sec) {
-        sec = Math.max(0, Math.floor(sec || 0));
-        var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), x = sec % 60;
-        return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (x < 10 ? "0" : "") + x;
+      /* Which recording the TV really has loaded (also after a page reload). */
+      function tvLoaded() {
+        var t = tv();
+        if (!t || !session() || !t.player.isMediaLoaded) return null;
+        var ms = mediaSession();
+        var id = ms && ms.media ? (ms.media.contentId || ms.media.contentUrl) : null;
+        if (id) {
+          for (var i = 0; i < ALL.length; i++) if (ALL[i].hd === id || ALL[i].sd === id) return ALL[i];
+        }
+        return onTvRec;
       }
 
       /* ----- original audio only -----
@@ -239,7 +356,6 @@
          only then unmuted, so the other tracks are never heard. A check every
          few seconds switches back if the TV ever changes track on its own. */
       var subsOn = false;
-      function mediaSession() { var s = session(); try { return s ? s.getMediaSession() : null; } catch (e) { return null; } }
       function tracksOf(ms, type) {
         var all = ms && ms.media && ms.media.tracks ? ms.media.tracks : [];
         return all.filter(function (tr) { return tr.type === type; });
@@ -256,14 +372,6 @@
         var t = tracksOf(ms, chrome.cast.media.TrackType.TEXT);
         return t.filter(function (tr) { return /^en/i.test(tr.language || "") || /english/i.test(tr.name || ""); })[0] || null;
       }
-      function wantedTracks(ms) {
-        var ids = [];
-        var a = originalAudio(ms);
-        if (a) ids.push(a.trackId);
-        var sub = englishSubs(ms);
-        if (subsOn && sub) ids.push(sub.trackId);
-        return ids;
-      }
       function sameIds(x, y) {
         x = (x || []).slice().sort(); y = (y || []).slice().sort();
         return x.length === y.length && x.every(function (v, i) { return v === y[i]; });
@@ -273,8 +381,11 @@
         var ms = mediaSession();
         /* If the original track can't be identified, leave the TV alone
            rather than risk switching the sound off. */
-        if (!ms || !originalAudio(ms)) { if (done) done(false); return; }
-        var ids = wantedTracks(ms);
+        var a = ms ? originalAudio(ms) : null;
+        if (!a) { if (done) done(false); return; }
+        var ids = [a.trackId];
+        var sub = englishSubs(ms);
+        if (subsOn && sub) ids.push(sub.trackId);
         if (sameIds(ms.activeTrackIds, ids)) { if (done) done(true); return; }
         ms.editTracksInfo(new chrome.cast.media.EditTracksInfo(ids),
           function () { if (done) done(true); },
@@ -307,61 +418,101 @@
       }
       setInterval(function () { if (!mutedForStart && mediaSession()) applyTracks(); }, 4000);
 
-      /* The controls appear only while something is on the TV. */
-      function showTv() {
-        var tv = window.__tv;
-        var on = !!(tv && session() && tv.player.isMediaLoaded);
-        $("tv").classList.toggle("on", on);
-        if (!on) return;
-        var p = tv.player;
-        $("pause").textContent = p.isPaused ? "Play" : "Pause";
-        $("time").textContent = fmt(p.currentTime) + " / " + fmt(p.duration);
-        $("vol").textContent = Math.round((p.volumeLevel || 0) * 100) + "%";
+      /* ----- draw the screen from the TV's real state ----- */
+      function isPlaying(p) {
+        var st = p.playerState;
+        if (st === "PAUSED" || st === "IDLE") return false;
+        if (st === "PLAYING" || st === "BUFFERING") return true;
+        return !p.isPaused;
+      }
+      function render() {
+        var loaded = tvLoaded();
+        if (loaded) onTvRec = loaded;
+        else if (!sending) onTvRec = null;
+
+        /* list page: a bar to get back to what is on the TV */
+        $("nowbar").hidden = !onTvRec;
+        if (onTvRec) $("nowTxt").textContent = "On the TV: " + onTvRec.title;
+
+        if (!viewing) return;
+        var here = !!(onTvRec && onTvRec === viewing && loaded);
+        $("controls").hidden = !here;
+        $("badge").hidden = !here;
+        $("send").hidden = here;
+        $("send").disabled = sending;
+        $("send").textContent = sending ? "Sending…" : (onTvRec ? "Play this on the screen instead" : "Send to the screen");
+        if (!here) return;
+
+        var p = tv().player;
+        var dur = p.duration || viewing.durSec || 0;
+        if (!dragging) {
+          $("seek").max = Math.max(1, Math.floor(dur));
+          $("seek").value = Math.floor(p.currentTime || 0);
+          $("tCur").textContent = fmt(p.currentTime);
+        }
+        $("tDur").textContent = fmt(dur);
+        var playing = isPlaying(p);
+        $("icoPlay").style.display = playing ? "none" : "";
+        $("icoPause").style.display = playing ? "" : "none";
+        $("pp").setAttribute("aria-label", playing ? "Pause" : "Play");
+        if (document.activeElement !== $("vol")) {
+          var v = Math.round((p.volumeLevel || 0) * 100);
+          $("vol").value = v;
+          $("volPct").textContent = v + "%";
+        }
         var hasSubs = !!englishSubs(mediaSession());
         $("subs").disabled = !hasSubs;
         $("subs").textContent = hasSubs ? (subsOn ? "Subtitles: On" : "Subtitles: Off") : "No subtitles";
+        $("subs").className = hasSubs && subsOn ? "on" : "";
       }
-      setInterval(showTv, 1000);
+      setInterval(render, 500);
 
-      function seekBy(sec) {
-        var tv = window.__tv;
-        if (!tv || !tv.player.isMediaLoaded) return;
-        var p = tv.player;
-        var t = (p.currentTime || 0) + sec;
-        if (p.duration) t = Math.min(t, p.duration - 2);
-        p.currentTime = Math.max(0, t);
-        tv.control.seek();
+      /* ----- controls ----- */
+      function seekTo(sec) {
+        var t = tv();
+        if (!t || !t.player.isMediaLoaded) return;
+        var p = t.player;
+        var dur = p.duration || (viewing && viewing.durSec) || 0;
+        if (dur) sec = Math.min(sec, dur - 2);
+        p.currentTime = Math.max(0, sec);
+        t.control.seek();
+        render();
       }
-      function volumeBy(step) {
-        var tv = window.__tv;
-        if (!tv) return;
-        var p = tv.player;
-        var v = Math.round(((p.volumeLevel || 0) + step) * 10) / 10;
-        p.volumeLevel = Math.min(1, Math.max(0, v));
-        tv.control.setVolumeLevel();
-        showTv();
-      }
-      $("pause").addEventListener("click", function () { if (window.__tv) window.__tv.control.playOrPause(); });
-      $("back").addEventListener("click", function () { seekBy(-60); });
-      $("fwd").addEventListener("click", function () { seekBy(60); });
-      $("volDown").addEventListener("click", function () { volumeBy(-0.1); });
-      $("volUp").addEventListener("click", function () { volumeBy(0.1); });
+      $("seek").addEventListener("input", function () { dragging = true; $("tCur").textContent = fmt(+this.value); });
+      $("seek").addEventListener("change", function () { dragging = false; seekTo(+this.value); });
+      $("back").addEventListener("click", function () { var t = tv(); if (t) seekTo((t.player.currentTime || 0) - 60); });
+      $("fwd").addEventListener("click", function () { var t = tv(); if (t) seekTo((t.player.currentTime || 0) + 60); });
+      $("pp").addEventListener("click", function () {
+        var t = tv();
+        if (!t) return;
+        t.control.playOrPause();
+        [200, 700, 1500].forEach(function (ms) { setTimeout(render, ms); });
+      });
+      $("vol").addEventListener("input", function () {
+        var t = tv();
+        $("volPct").textContent = this.value + "%";
+        if (!t) return;
+        t.player.volumeLevel = (+this.value) / 100;
+        t.control.setVolumeLevel();
+      });
       $("subs").addEventListener("click", function () {
         subsOn = !subsOn;
         applyTracks();
-        showTv();
+        render();
       });
       $("stop").addEventListener("click", function () {
         var s = session();
         if (s) s.endSession(true);
+        onTvRec = null;
         setStatus("Stopped.");
-        $("tv").classList.remove("on");
+        render();
       });
 
+      /* ----- send ----- */
       $("send").addEventListener("click", function () {
-        if (!chosen) return;
-        if (!castReady) { setStatus("Sending is not available. Open this file in Google Chrome.", true); return; }
-        var rec = chosen;
+        var rec = viewing;
+        if (!rec || sending) return;
+        if (!castReady) { setStatus("Sending is not available. Open this page in Google Chrome.", true); return; }
         if (session()) { load(rec); return; }
         /* First time: Chrome shows a small box listing the TVs; pick one. */
         setStatus("Choose the TV in the box that opens…");
@@ -373,7 +524,9 @@
       function load(rec) {
         var s = session();
         if (!s) { setStatus("The TV did not connect. Try again.", true); return; }
+        sending = true;
         setStatus("Sending to the TV…");
+        render();
         subsOn = false; /* subtitles always start off */
         var info = new chrome.cast.media.MediaInfo(rec.url, "application/x-mpegURL");
         info.contentUrl = rec.url;
@@ -394,12 +547,16 @@
         mutedForStart = true;
         try { s.setMute(true); } catch (e) {}
         Promise.resolve(s.loadMedia(req)).then(function () {
-          setStatus("Playing on the TV: " + rec.title);
+          sending = false;
+          onTvRec = rec;
+          setStatus("");
           settleAudio();
-          showTv();
+          render();
         }, function () {
+          sending = false;
           unmuteAfterStart();
           setStatus("The TV could not play it. Click “Send to the screen” to try again.", true);
+          render();
         });
       }
     </script>
